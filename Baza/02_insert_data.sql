@@ -110,7 +110,7 @@ VALUES
 
 
 
-INSERT INTO resurs (id_resurs, naziv, tip, kolicina, opis)
+INSERT INTO Resurs (id_resurs, naziv, tip, kolicina, opis)
 VALUES
 (1, 'Anketni formular', 'Papirni materijal', 500, 'Formular za prikupljanje odgovora pacijenata'),
 (2, 'Tablet uređaj', 'Elektronski resurs', 25, 'Uređaj za popunjavanje digitalnih testova'),
@@ -220,7 +220,7 @@ VALUES
 
 
 
-INSERT INTO alat (id_alat, naziv, tip, stanje, opis, Laboratorija_id_laboratorija)
+INSERT INTO Alat (id_alat, naziv, tip, stanje, opis, Laboratorija_id_laboratorija)
 VALUES
 (1, 'Laptop za testiranje', 'Računar', 'ispravan', 'Laptop za prikaz digitalnih psiholoških testova', 1),
 (2, 'Tablet za upitnike', 'Tablet', 'ispravan', 'Tablet za popunjavanje digitalnih anketa', 1),
@@ -327,7 +327,7 @@ VALUES
 (103, 'Panel za odgovore', 'Merni uređaj', 'ispravan', 'Panel sa tasterima za beleženje odgovora pacijenta', 53);
 
 
-INSERT INTO ekspriment (id_ekspriment, naziv, opis, cilj, tip, trajanje, br_ucesnika, oblast, hipoteza)
+INSERT INTO Ekspriment (id_ekspriment, naziv, opis, cilj, tip, trajanje, br_ucesnika, oblast, hipoteza)
 VALUES
 (1, 'Test pažnje u mirnom okruženju', 'Ispitivanje pažnje pacijenata u kontrolisanim uslovima', 'Procena nivoa koncentracije', 'Laboratorijski', 45, 20, 'Kognitivna psihologija', 'Mirno okruženje poboljšava pažnju'),
 (2, 'Test pažnje uz buku', 'Ispitivanje pažnje uz prisustvo zvučnih distraktora', 'Procena uticaja buke na pažnju', 'Laboratorijski', 50, 25, 'Kognitivna psihologija', 'Buka smanjuje koncentraciju'),
@@ -436,7 +436,7 @@ VALUES
 (105, 'Završna procena kognitivnog učinka', 'Objedinjuje zadatke pažnje, pamćenja i reakcije', 'Procena opšteg kognitivnog učinka', 'Laboratorijski', 60, 30, 'Kognitivna psihologija', 'Viši učinak prati bolja koncentracija');
 
 
-INSERT INTO istrazivac (id_istrazivac, ime, prezime, email, zvanje, oblast, kvalifikacije, iskustvo)
+INSERT INTO Istrazivac (id_istrazivac, ime, prezime, email, zvanje, oblast, kvalifikacije, iskustvo)
 VALUES
 (1, 'Marko', 'Petrovic', 'marko.petrovic1@lab.rs', 'Docent', 'Kognitivna', 'Doktor psihologije', '5 godina'),
 (2, 'Ana', 'Nikolic', 'ana.nikolic2@lab.rs', 'Profesor', 'Klinička', 'Doktor psihologije', '12 godina'),
@@ -545,7 +545,7 @@ VALUES
 (105, 'Marina', 'Stevanovic', 'marina.stevanovic105@lab.rs', 'Asistent', 'Psihometrija', 'Master psihologije', '3 godine');
 
 
-INSERT INTO dizajner (id_istrazivac, oblast_dizajna, specijalizacija)
+INSERT INTO Dizajner (id_istrazivac, oblast_dizajna, specijalizacija)
 VALUES
 (1, 'Kognitivna psihologija', 'Eksperimenti pažnje'),
 (2, 'Klinička psihologija', 'Dizajn upitnika'),
@@ -619,7 +619,7 @@ VALUES
 (70, 'Psihometrija', 'Skaliranje odgovora');
 
 
-INSERT INTO izvodjac (id_istrazivac, sertifikat, dozvola_za_sprovodjenje)
+INSERT INTO Izvodjac (id_istrazivac, sertifikat, dozvola_za_sprovodjenje)
 VALUES
 (36, 'Rad sa pacijentima', 'Da'),
 (37, 'Kliničko testiranje', 'Da'),
@@ -694,7 +694,7 @@ VALUES
 
 
 
-INSERT INTO pacijent (id_pacijent, ime, prezime, dob, pol)
+INSERT INTO Pacijent (id_pacijent, ime, prezime, dob, pol)
 VALUES
 (1, 'Luka', 'Petrovic', '1998-03-12', 'Muski'),
 (2, 'Ana', 'Nikolic', '2001-07-25', 'Zenski'),
@@ -802,162 +802,162 @@ VALUES
 (104, 'Igor', 'Lazic', '2003-05-19', 'Muski'),
 (105, 'Tara', 'Kostic', '1999-02-02', 'Zenski');
 
-INSERT INTO izvodjenje (rb_izvodjenja, datum, trajanje, status, beleske, id_ekspriment, id_laboratorija)
+INSERT INTO Izvodjenje (rb_izvodjenja, datum, trajanje, status, beleske, id_ekspriment, id_laboratorija)
 VALUES
-(1, '2026-02-07', '2 sata', 'završeno uspešno', 'Planirano više sesija u okviru istog izvođenja', 1, 57),
-(2, '2026-04-17', '4 sata', 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 1, 76),
-(1, '2026-02-14', '4 sata', 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 2, 94),
-(1, '2026-05-29', '2 sata', 'otkazano', 'Pacijenti raspoređeni u više sesija', 3, 26),
-(1, '2026-01-17', '2 sata', 'planirano', 'Korišćeni digitalni testovi i upitnici', 4, 63),
-(2, '2026-04-28', '2 sata', 'započeto', 'Planirano više sesija u okviru istog izvođenja', 4, 82),
-(1, '2026-06-13', '2 sata', 'započeto', 'Potrebna naknadna obrada rezultata', 5, 100),
-(2, '2026-03-21', '4 sata', 'završeno uspešno', 'Zabeležene manje organizacione napomene', 5, 14),
-(1, '2026-06-25', '4 sata', 'završeno uspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 6, 32),
-(4, '2026-02-13', '4 sata', 'planirano', 'Korišćeni digitalni testovi i upitnici', 6, 89),
-(1, '2026-05-04', '4 sata', 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 7, 69),
-(1, '2026-02-19', '4 sata', 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 8, 1),
-(1, '2026-02-18', '2 sata', 'planirano', 'Zabeležene manje organizacione napomene', 9, 38),
-(3, '2026-04-23', '4 sata', 'završeno uspešno', 'Pacijenti raspoređeni u više sesija', 9, 76),
-(1, '2026-04-17', '2 sata', 'započeto', 'Pacijenti raspoređeni u više sesija', 10, 75),
-(1, '2026-06-13', '4 sata', 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 11, 7),
-(1, '2026-05-27', '2 sata', 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 12, 44),
-(1, '2026-03-26', '4 sata', 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 13, 81),
-(1, '2026-06-06', '2 sata', 'planirano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 14, 13),
-(4, '2026-03-21', '4 sata', 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 14, 70),
-(1, '2026-03-09', '4 sata', 'započeto', 'Planirano više sesija u okviru istog izvođenja', 15, 50),
-(4, '2026-05-08', '2 sata', 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 15, 2),
-(1, '2026-02-04', '4 sata', 'završeno uspešno', 'Zabeležene manje organizacione napomene', 16, 87),
-(1, '2026-04-13', '2 sata', 'završeno neuspešno', 'Pacijenti raspoređeni u više sesija', 17, 19),
-(1, '2026-06-30', '4 sata', 'otkazano', 'Korišćeni digitalni testovi i upitnici', 18, 56),
-(1, '2026-02-22', '4 sata', 'planirano', 'Potrebna naknadna obrada rezultata', 19, 93),
-(1, '2026-04-17', '4 sata', 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 20, 25),
-(1, '2026-04-03', '4 sata', 'završeno uspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 21, 62),
-(1, '2026-03-31', '4 sata', 'završeno neuspešno', 'Planirano više sesija u okviru istog izvođenja', 22, 99),
-(1, '2026-06-04', '4 sata', 'otkazano', 'Zabeležene manje organizacione napomene', 23, 31),
-(3, '2026-06-11', '4 sata', 'započeto', 'Pacijenti raspoređeni u više sesija', 23, 69),
-(1, '2026-05-17', '4 sata', 'planirano', 'Pacijenti raspoređeni u više sesija', 24, 68),
-(1, '2026-02-14', '2 sata', 'započeto', 'Korišćeni digitalni testovi i upitnici', 25, 105),
-(2, '2026-03-31', '4 sata', 'završeno uspešno', 'Planirano više sesija u okviru istog izvođenja', 25, 19),
-(1, '2026-06-08', '4 sata', 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 26, 37),
-(2, '2026-06-25', '2 sata', 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 26, 56),
-(1, '2026-03-07', '2 sata', 'završeno neuspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 27, 74),
-(1, '2026-01-22', '4 sata', 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 28, 6),
-(1, '2026-02-19', '4 sata', 'planirano', 'Planirano više sesija u okviru istog izvođenja', 29, 43),
-(1, '2026-04-18', '4 sata', 'započeto', 'Zabeležene manje organizacione napomene', 30, 80),
-(1, '2026-03-15', '4 sata', 'završeno uspešno', 'Pacijenti raspoređeni u više sesija', 31, 12),
-(1, '2026-02-08', '4 sata', 'završeno neuspešno', 'Korišćeni digitalni testovi i upitnici', 32, 49),
-(1, '2026-06-23', '4 sata', 'otkazano', 'Potrebna naknadna obrada rezultata', 33, 86),
-(3, '2026-06-03', '4 sata', 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 33, 19),
-(1, '2026-02-19', '4 sata', 'planirano', 'Rezultati će biti objedinjeni nakon svih sesija', 34, 18),
-(2, '2026-02-13', '4 sata', 'započeto', 'Pacijenti raspoređeni u više sesija', 34, 37),
-(1, '2026-03-18', '4 sata', 'započeto', 'Izvođenje sprovedeno u kontrolisanim uslovima', 35, 55),
-(1, '2026-06-19', '4 sata', 'završeno uspešno', 'Planirano više sesija u okviru istog izvođenja', 36, 92),
-(3, '2026-04-17', '4 sata', 'otkazano', 'Zabeležene manje organizacione napomene', 36, 26),
-(1, '2026-02-18', '4 sata', 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 37, 24),
-(1, '2026-05-25', '4 sata', 'otkazano', 'Pacijenti raspoređeni u više sesija', 38, 61),
-(1, '2026-05-15', '2 sata', 'planirano', 'Korišćeni digitalni testovi i upitnici', 39, 98),
-(1, '2026-03-29', '2 sata', 'započeto', 'Potrebna naknadna obrada rezultata', 40, 30),
-(1, '2026-01-30', '2 sata', 'završeno uspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 41, 67),
-(3, '2026-05-28', '4 sata', 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 41, 105),
-(1, '2026-05-26', '4 sata', 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 42, 104),
-(1, '2026-05-11', '4 sata', 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 43, 36),
-(3, '2026-03-26', '4 sata', 'započeto', 'Zabeležene manje organizacione napomene', 43, 74),
-(1, '2026-06-14', '4 sata', 'planirano', 'Zabeležene manje organizacione napomene', 44, 73),
-(1, '2026-07-05', '2 sata', 'započeto', 'Pacijenti raspoređeni u više sesija', 45, 5),
-(2, '2026-05-11', '4 sata', 'završeno uspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 45, 24),
-(1, '2026-06-25', '4 sata', 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 46, 42),
-(1, '2026-05-05', '2 sata', 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 47, 79),
-(2, '2026-03-02', '4 sata', 'otkazano', 'Zabeležene manje organizacione napomene', 47, 98),
-(1, '2026-04-06', '2 sata', 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 48, 11),
-(1, '2026-06-09', '2 sata', 'planirano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 49, 48),
-(1, '2026-06-20', '2 sata', 'započeto', 'Planirano više sesija u okviru istog izvođenja', 50, 85),
-(2, '2026-03-07', '4 sata', 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 50, 104),
-(1, '2026-04-04', '2 sata', 'završeno uspešno', 'Zabeležene manje organizacione napomene', 51, 17),
-(1, '2026-06-30', '4 sata', 'završeno neuspešno', 'Pacijenti raspoređeni u više sesija', 52, 54),
-(2, '2026-03-30', '4 sata', 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 52, 73),
-(1, '2026-06-05', '4 sata', 'otkazano', 'Korišćeni digitalni testovi i upitnici', 53, 91),
-(1, '2026-05-11', '4 sata', 'planirano', 'Potrebna naknadna obrada rezultata', 54, 23),
-(1, '2026-02-03', '4 sata', 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 55, 60),
-(1, '2026-04-25', '4 sata', 'završeno uspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 56, 97),
-(3, '2026-02-14', '2 sata', 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 56, 30),
-(1, '2026-06-24', '2 sata', 'završeno neuspešno', 'Planirano više sesija u okviru istog izvođenja', 57, 29),
-(1, '2026-04-06', '4 sata', 'otkazano', 'Zabeležene manje organizacione napomene', 58, 66),
-(1, '2026-02-27', '4 sata', 'planirano', 'Pacijenti raspoređeni u više sesija', 59, 103),
-(4, '2026-04-21', '4 sata', 'završeno neuspešno', 'Planirano više sesija u okviru istog izvođenja', 59, 55),
-(1, '2026-02-25', '4 sata', 'započeto', 'Korišćeni digitalni testovi i upitnici', 60, 35),
-(1, '2026-05-03', '4 sata', 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 61, 72),
-(3, '2026-02-08', '4 sata', 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 61, 5),
-(1, '2026-06-25', '4 sata', 'završeno neuspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 62, 4),
-(1, '2026-03-11', '2 sata', 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 63, 41),
-(1, '2026-03-05', '4 sata', 'planirano', 'Planirano više sesija u okviru istog izvođenja', 64, 78),
-(1, '2026-02-21', '4 sata', 'započeto', 'Zabeležene manje organizacione napomene', 65, 10),
-(1, '2026-05-06', '4 sata', 'završeno uspešno', 'Pacijenti raspoređeni u više sesija', 66, 47),
-(2, '2026-03-11', '4 sata', 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 66, 66),
-(1, '2026-06-01', '4 sata', 'završeno neuspešno', 'Korišćeni digitalni testovi i upitnici', 67, 84),
-(2, '2026-01-14', '4 sata', 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 67, 103),
-(1, '2026-03-26', '2 sata', 'otkazano', 'Potrebna naknadna obrada rezultata', 68, 16),
-(1, '2026-05-28', '2 sata', 'planirano', 'Rezultati će biti objedinjeni nakon svih sesija', 69, 53),
-(4, '2026-02-28', '4 sata', 'završeno neuspešno', 'Korišćeni digitalni testovi i upitnici', 69, 5),
-(1, '2026-06-08', '4 sata', 'započeto', 'Izvođenje sprovedeno u kontrolisanim uslovima', 70, 90),
-(2, '2026-02-11', '4 sata', 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 70, 4),
-(1, '2026-02-19', '2 sata', 'završeno uspešno', 'Planirano više sesija u okviru istog izvođenja', 71, 22),
-(1, '2026-01-27', '4 sata', 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 72, 59),
-(1, '2026-04-23', '2 sata', 'otkazano', 'Pacijenti raspoređeni u više sesija', 73, 96),
-(1, '2026-06-11', '2 sata', 'planirano', 'Korišćeni digitalni testovi i upitnici', 74, 28),
-(2, '2026-04-06', '4 sata', 'započeto', 'Planirano više sesija u okviru istog izvođenja', 74, 47),
-(1, '2026-06-27', '4 sata', 'započeto', 'Potrebna naknadna obrada rezultata', 75, 65),
-(4, '2026-04-29', '4 sata', 'otkazano', 'Pacijenti raspoređeni u više sesija', 75, 17),
-(1, '2026-03-17', '2 sata', 'završeno uspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 76, 102),
-(1, '2026-04-21', '2 sata', 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 77, 34),
-(2, '2026-03-20', '4 sata', 'otkazano', 'Korišćeni digitalni testovi i upitnici', 77, 53),
-(1, '2026-01-28', '2 sata', 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 78, 71),
-(2, '2026-06-06', '4 sata', 'planirano', 'Potrebna naknadna obrada rezultata', 78, 90),
-(1, '2026-02-04', '2 sata', 'planirano', 'Zabeležene manje organizacione napomene', 79, 3),
-(2, '2026-04-17', '4 sata', 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 79, 22),
-(1, '2026-03-18', '2 sata', 'započeto', 'Pacijenti raspoređeni u više sesija', 80, 40),
-(1, '2026-03-13', '4 sata', 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 81, 77),
-(1, '2026-05-29', '4 sata', 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 82, 9),
-(2, '2026-04-19', '4 sata', 'otkazano', 'Zabeležene manje organizacione napomene', 82, 28),
-(1, '2026-06-26', '4 sata', 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 83, 46),
-(2, '2026-05-21', '4 sata', 'planirano', 'Pacijenti raspoređeni u više sesija', 83, 65),
-(1, '2026-05-31', '4 sata', 'planirano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 84, 83),
-(1, '2026-03-18', '2 sata', 'započeto', 'Planirano više sesija u okviru istog izvođenja', 85, 15),
-(1, '2026-02-18', '4 sata', 'završeno uspešno', 'Zabeležene manje organizacione napomene', 86, 52),
-(1, '2026-04-07', '2 sata', 'završeno neuspešno', 'Pacijenti raspoređeni u više sesija', 87, 89),
-(3, '2026-01-28', '4 sata', 'planirano', 'Korišćeni digitalni testovi i upitnici', 87, 22),
-(1, '2026-03-15', '4 sata', 'otkazano', 'Korišćeni digitalni testovi i upitnici', 88, 21),
-(1, '2026-04-28', '4 sata', 'planirano', 'Potrebna naknadna obrada rezultata', 89, 58),
-(2, '2026-05-11', '4 sata', 'započeto', 'Zabeležene manje organizacione napomene', 89, 77),
-(1, '2026-04-05', '4 sata', 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 90, 95),
-(4, '2026-05-29', '4 sata', 'otkazano', 'Korišćeni digitalni testovi i upitnici', 90, 47),
-(1, '2026-02-20', '4 sata', 'završeno uspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 91, 27),
-(1, '2026-04-29', '4 sata', 'završeno neuspešno', 'Planirano više sesija u okviru istog izvođenja', 92, 64),
-(2, '2026-01-16', '4 sata', 'otkazano', 'Potrebna naknadna obrada rezultata', 92, 83),
-(1, '2026-07-05', '4 sata', 'otkazano', 'Zabeležene manje organizacione napomene', 93, 101),
-(1, '2026-04-14', '4 sata', 'planirano', 'Pacijenti raspoređeni u više sesija', 94, 33),
-(1, '2026-02-11', '2 sata', 'započeto', 'Korišćeni digitalni testovi i upitnici', 95, 70),
-(1, '2026-01-20', '4 sata', 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 96, 2),
-(2, '2026-04-19', '4 sata', 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 96, 21),
-(1, '2026-03-14', '4 sata', 'završeno neuspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 97, 39),
-(1, '2026-06-02', '4 sata', 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 98, 76),
-(4, '2026-07-09', '2 sata', 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 98, 28),
-(1, '2026-02-18', '4 sata', 'planirano', 'Planirano više sesija u okviru istog izvođenja', 99, 8),
-(2, '2026-04-30', '4 sata', 'započeto', 'Potrebna naknadna obrada rezultata', 99, 27),
-(1, '2026-02-24', '4 sata', 'započeto', 'Zabeležene manje organizacione napomene', 100, 45),
-(1, '2026-04-05', '2 sata', 'završeno uspešno', 'Pacijenti raspoređeni u više sesija', 101, 82),
-(2, '2026-07-08', '2 sata', 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 101, 101),
-(1, '2026-03-14', '2 sata', 'završeno neuspešno', 'Korišćeni digitalni testovi i upitnici', 102, 14),
-(4, '2026-05-09', '2 sata', 'započeto', 'Zabeležene manje organizacione napomene', 102, 71),
-(1, '2026-02-06', '2 sata', 'otkazano', 'Potrebna naknadna obrada rezultata', 103, 51),
-(3, '2026-02-16', '2 sata', 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 103, 89),
-(1, '2026-03-07', '2 sata', 'planirano', 'Rezultati će biti objedinjeni nakon svih sesija', 104, 88),
-(2, '2026-01-16', '2 sata', 'započeto', 'Pacijenti raspoređeni u više sesija', 104, 2),
-(1, '2026-03-09', '2 sata', 'započeto', 'Izvođenje sprovedeno u kontrolisanim uslovima', 105, 20),
-(2, '2026-02-11', '2 sata', 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 105, 39);
+(1, '2026-02-07', 2, 'završeno uspešno', 'Planirano više sesija u okviru istog izvođenja', 1, 57),
+(2, '2026-04-17', 4, 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 1, 76),
+(1, '2026-02-14', 4, 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 2, 94),
+(1, '2026-05-29', 2, 'otkazano', 'Pacijenti raspoređeni u više sesija', 3, 26),
+(1, '2026-01-17', 2, 'planirano', 'Korišćeni digitalni testovi i upitnici', 4, 63),
+(2, '2026-04-28', 2, 'započeto', 'Planirano više sesija u okviru istog izvođenja', 4, 82),
+(1, '2026-06-13', 2, 'započeto', 'Potrebna naknadna obrada rezultata', 5, 100),
+(2, '2026-03-21', 4, 'završeno uspešno', 'Zabeležene manje organizacione napomene', 5, 14),
+(1, '2026-06-25', 4, 'završeno uspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 6, 32),
+(4, '2026-02-13', 4, 'planirano', 'Korišćeni digitalni testovi i upitnici', 6, 89),
+(1, '2026-05-04', 4, 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 7, 69),
+(1, '2026-02-19', 4, 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 8, 1),
+(1, '2026-02-18', 2, 'planirano', 'Zabeležene manje organizacione napomene', 9, 38),
+(3, '2026-04-23', 4, 'završeno uspešno', 'Pacijenti raspoređeni u više sesija', 9, 76),
+(1, '2026-04-17', 2, 'započeto', 'Pacijenti raspoređeni u više sesija', 10, 75),
+(1, '2026-06-13', 4, 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 11, 7),
+(1, '2026-05-27', 2, 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 12, 44),
+(1, '2026-03-26', 4, 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 13, 81),
+(1, '2026-06-06', 2, 'planirano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 14, 13),
+(4, '2026-03-21', 4, 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 14, 70),
+(1, '2026-03-09', 4, 'započeto', 'Planirano više sesija u okviru istog izvođenja', 15, 50),
+(4, '2026-05-08', 2, 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 15, 2),
+(1, '2026-02-04', 4, 'završeno uspešno', 'Zabeležene manje organizacione napomene', 16, 87),
+(1, '2026-04-13', 2, 'završeno neuspešno', 'Pacijenti raspoređeni u više sesija', 17, 19),
+(1, '2026-06-30', 4, 'otkazano', 'Korišćeni digitalni testovi i upitnici', 18, 56),
+(1, '2026-02-22', 4, 'planirano', 'Potrebna naknadna obrada rezultata', 19, 93),
+(1, '2026-04-17', 4, 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 20, 25),
+(1, '2026-04-03', 4, 'završeno uspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 21, 62),
+(1, '2026-03-31', 4, 'završeno neuspešno', 'Planirano više sesija u okviru istog izvođenja', 22, 99),
+(1, '2026-06-04', 4, 'otkazano', 'Zabeležene manje organizacione napomene', 23, 31),
+(3, '2026-06-11', 4, 'započeto', 'Pacijenti raspoređeni u više sesija', 23, 69),
+(1, '2026-05-17', 4, 'planirano', 'Pacijenti raspoređeni u više sesija', 24, 68),
+(1, '2026-02-14', 2, 'započeto', 'Korišćeni digitalni testovi i upitnici', 25, 105),
+(2, '2026-03-31', 4, 'završeno uspešno', 'Planirano više sesija u okviru istog izvođenja', 25, 19),
+(1, '2026-06-08', 4, 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 26, 37),
+(2, '2026-06-25', 2, 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 26, 56),
+(1, '2026-03-07', 2, 'završeno neuspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 27, 74),
+(1, '2026-01-22', 4, 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 28, 6),
+(1, '2026-02-19', 4, 'planirano', 'Planirano više sesija u okviru istog izvođenja', 29, 43),
+(1, '2026-04-18', 4, 'započeto', 'Zabeležene manje organizacione napomene', 30, 80),
+(1, '2026-03-15', 4, 'završeno uspešno', 'Pacijenti raspoređeni u više sesija', 31, 12),
+(1, '2026-02-08', 4, 'završeno neuspešno', 'Korišćeni digitalni testovi i upitnici', 32, 49),
+(1, '2026-06-23', 4, 'otkazano', 'Potrebna naknadna obrada rezultata', 33, 86),
+(3, '2026-06-03', 4, 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 33, 19),
+(1, '2026-02-19', 4, 'planirano', 'Rezultati će biti objedinjeni nakon svih sesija', 34, 18),
+(2, '2026-02-13', 4, 'započeto', 'Pacijenti raspoređeni u više sesija', 34, 37),
+(1, '2026-03-18', 4, 'započeto', 'Izvođenje sprovedeno u kontrolisanim uslovima', 35, 55),
+(1, '2026-06-19', 4, 'završeno uspešno', 'Planirano više sesija u okviru istog izvođenja', 36, 92),
+(3, '2026-04-17', 4, 'otkazano', 'Zabeležene manje organizacione napomene', 36, 26),
+(1, '2026-02-18', 4, 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 37, 24),
+(1, '2026-05-25', 4, 'otkazano', 'Pacijenti raspoređeni u više sesija', 38, 61),
+(1, '2026-05-15', 2, 'planirano', 'Korišćeni digitalni testovi i upitnici', 39, 98),
+(1, '2026-03-29', 2, 'započeto', 'Potrebna naknadna obrada rezultata', 40, 30),
+(1, '2026-01-30', 2, 'završeno uspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 41, 67),
+(3, '2026-05-28', 4, 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 41, 105),
+(1, '2026-05-26', 4, 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 42, 104),
+(1, '2026-05-11', 4, 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 43, 36),
+(3, '2026-03-26', 4, 'započeto', 'Zabeležene manje organizacione napomene', 43, 74),
+(1, '2026-06-14', 4, 'planirano', 'Zabeležene manje organizacione napomene', 44, 73),
+(1, '2026-07-05', 2, 'započeto', 'Pacijenti raspoređeni u više sesija', 45, 5),
+(2, '2026-05-11', 4, 'završeno uspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 45, 24),
+(1, '2026-06-25', 4, 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 46, 42),
+(1, '2026-05-05', 2, 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 47, 79),
+(2, '2026-03-02', 4, 'otkazano', 'Zabeležene manje organizacione napomene', 47, 98),
+(1, '2026-04-06', 2, 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 48, 11),
+(1, '2026-06-09', 2, 'planirano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 49, 48),
+(1, '2026-06-20', 2, 'započeto', 'Planirano više sesija u okviru istog izvođenja', 50, 85),
+(2, '2026-03-07', 4, 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 50, 104),
+(1, '2026-04-04', 2, 'završeno uspešno', 'Zabeležene manje organizacione napomene', 51, 17),
+(1, '2026-06-30', 4, 'završeno neuspešno', 'Pacijenti raspoređeni u više sesija', 52, 54),
+(2, '2026-03-30', 4, 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 52, 73),
+(1, '2026-06-05', 4, 'otkazano', 'Korišćeni digitalni testovi i upitnici', 53, 91),
+(1, '2026-05-11', 4, 'planirano', 'Potrebna naknadna obrada rezultata', 54, 23),
+(1, '2026-02-03', 4, 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 55, 60),
+(1, '2026-04-25', 4, 'završeno uspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 56, 97),
+(3, '2026-02-14', 2, 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 56, 30),
+(1, '2026-06-24', 2, 'završeno neuspešno', 'Planirano više sesija u okviru istog izvođenja', 57, 29),
+(1, '2026-04-06', 4, 'otkazano', 'Zabeležene manje organizacione napomene', 58, 66),
+(1, '2026-02-27', 4, 'planirano', 'Pacijenti raspoređeni u više sesija', 59, 103),
+(4, '2026-04-21', 4, 'završeno neuspešno', 'Planirano više sesija u okviru istog izvođenja', 59, 55),
+(1, '2026-02-25', 4, 'započeto', 'Korišćeni digitalni testovi i upitnici', 60, 35),
+(1, '2026-05-03', 4, 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 61, 72),
+(3, '2026-02-08', 4, 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 61, 5),
+(1, '2026-06-25', 4, 'završeno neuspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 62, 4),
+(1, '2026-03-11', 2, 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 63, 41),
+(1, '2026-03-05', 4, 'planirano', 'Planirano više sesija u okviru istog izvođenja', 64, 78),
+(1, '2026-02-21', 4, 'započeto', 'Zabeležene manje organizacione napomene', 65, 10),
+(1, '2026-05-06', 4, 'završeno uspešno', 'Pacijenti raspoređeni u više sesija', 66, 47),
+(2, '2026-03-11', 4, 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 66, 66),
+(1, '2026-06-01', 4, 'završeno neuspešno', 'Korišćeni digitalni testovi i upitnici', 67, 84),
+(2, '2026-01-14', 4, 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 67, 103),
+(1, '2026-03-26', 2, 'otkazano', 'Potrebna naknadna obrada rezultata', 68, 16),
+(1, '2026-05-28', 2, 'planirano', 'Rezultati će biti objedinjeni nakon svih sesija', 69, 53),
+(4, '2026-02-28', 4, 'završeno neuspešno', 'Korišćeni digitalni testovi i upitnici', 69, 5),
+(1, '2026-06-08', 4, 'započeto', 'Izvođenje sprovedeno u kontrolisanim uslovima', 70, 90),
+(2, '2026-02-11', 4, 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 70, 4),
+(1, '2026-02-19', 2, 'završeno uspešno', 'Planirano više sesija u okviru istog izvođenja', 71, 22),
+(1, '2026-01-27', 4, 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 72, 59),
+(1, '2026-04-23', 2, 'otkazano', 'Pacijenti raspoređeni u više sesija', 73, 96),
+(1, '2026-06-11', 2, 'planirano', 'Korišćeni digitalni testovi i upitnici', 74, 28),
+(2, '2026-04-06', 4, 'započeto', 'Planirano više sesija u okviru istog izvođenja', 74, 47),
+(1, '2026-06-27', 4, 'započeto', 'Potrebna naknadna obrada rezultata', 75, 65),
+(4, '2026-04-29', 4, 'otkazano', 'Pacijenti raspoređeni u više sesija', 75, 17),
+(1, '2026-03-17', 2, 'završeno uspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 76, 102),
+(1, '2026-04-21', 2, 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 77, 34),
+(2, '2026-03-20', 4, 'otkazano', 'Korišćeni digitalni testovi i upitnici', 77, 53),
+(1, '2026-01-28', 2, 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 78, 71),
+(2, '2026-06-06', 4, 'planirano', 'Potrebna naknadna obrada rezultata', 78, 90),
+(1, '2026-02-04', 2, 'planirano', 'Zabeležene manje organizacione napomene', 79, 3),
+(2, '2026-04-17', 4, 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 79, 22),
+(1, '2026-03-18', 2, 'započeto', 'Pacijenti raspoređeni u više sesija', 80, 40),
+(1, '2026-03-13', 4, 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 81, 77),
+(1, '2026-05-29', 4, 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 82, 9),
+(2, '2026-04-19', 4, 'otkazano', 'Zabeležene manje organizacione napomene', 82, 28),
+(1, '2026-06-26', 4, 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 83, 46),
+(2, '2026-05-21', 4, 'planirano', 'Pacijenti raspoređeni u više sesija', 83, 65),
+(1, '2026-05-31', 4, 'planirano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 84, 83),
+(1, '2026-03-18', 2, 'započeto', 'Planirano više sesija u okviru istog izvođenja', 85, 15),
+(1, '2026-02-18', 4, 'završeno uspešno', 'Zabeležene manje organizacione napomene', 86, 52),
+(1, '2026-04-07', 2, 'završeno neuspešno', 'Pacijenti raspoređeni u više sesija', 87, 89),
+(3, '2026-01-28', 4, 'planirano', 'Korišćeni digitalni testovi i upitnici', 87, 22),
+(1, '2026-03-15', 4, 'otkazano', 'Korišćeni digitalni testovi i upitnici', 88, 21),
+(1, '2026-04-28', 4, 'planirano', 'Potrebna naknadna obrada rezultata', 89, 58),
+(2, '2026-05-11', 4, 'započeto', 'Zabeležene manje organizacione napomene', 89, 77),
+(1, '2026-04-05', 4, 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 90, 95),
+(4, '2026-05-29', 4, 'otkazano', 'Korišćeni digitalni testovi i upitnici', 90, 47),
+(1, '2026-02-20', 4, 'završeno uspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 91, 27),
+(1, '2026-04-29', 4, 'završeno neuspešno', 'Planirano više sesija u okviru istog izvođenja', 92, 64),
+(2, '2026-01-16', 4, 'otkazano', 'Potrebna naknadna obrada rezultata', 92, 83),
+(1, '2026-07-05', 4, 'otkazano', 'Zabeležene manje organizacione napomene', 93, 101),
+(1, '2026-04-14', 4, 'planirano', 'Pacijenti raspoređeni u više sesija', 94, 33),
+(1, '2026-02-11', 2, 'započeto', 'Korišćeni digitalni testovi i upitnici', 95, 70),
+(1, '2026-01-20', 4, 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 96, 2),
+(2, '2026-04-19', 4, 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 96, 21),
+(1, '2026-03-14', 4, 'završeno neuspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 97, 39),
+(1, '2026-06-02', 4, 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 98, 76),
+(4, '2026-07-09', 2, 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 98, 28),
+(1, '2026-02-18', 4, 'planirano', 'Planirano više sesija u okviru istog izvođenja', 99, 8),
+(2, '2026-04-30', 4, 'započeto', 'Potrebna naknadna obrada rezultata', 99, 27),
+(1, '2026-02-24', 4, 'započeto', 'Zabeležene manje organizacione napomene', 100, 45),
+(1, '2026-04-05', 2, 'završeno uspešno', 'Pacijenti raspoređeni u više sesija', 101, 82),
+(2, '2026-07-08', 2, 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 101, 101),
+(1, '2026-03-14', 2, 'završeno neuspešno', 'Korišćeni digitalni testovi i upitnici', 102, 14),
+(4, '2026-05-09', 2, 'započeto', 'Zabeležene manje organizacione napomene', 102, 71),
+(1, '2026-02-06', 2, 'otkazano', 'Potrebna naknadna obrada rezultata', 103, 51),
+(3, '2026-02-16', 2, 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 103, 89),
+(1, '2026-03-07', 2, 'planirano', 'Rezultati će biti objedinjeni nakon svih sesija', 104, 88),
+(2, '2026-01-16', 2, 'započeto', 'Pacijenti raspoređeni u više sesija', 104, 2),
+(1, '2026-03-09', 2, 'započeto', 'Izvođenje sprovedeno u kontrolisanim uslovima', 105, 20),
+(2, '2026-02-11', 2, 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 105, 39);
 
 
 
-INSERT INTO sesija (rb_sesije, datum, vr_pocetka, vr_kraja, rb_izvodjenja, id_ekspriment)
+INSERT INTO Sesija (rb_sesije, datum, vr_pocetka, vr_kraja, rb_izvodjenja, id_ekspriment)
 VALUES
 (1, '2026-02-07', '08:00:00', '08:45:00', 1, 1),
 (1, '2026-04-17', '08:00:00', '08:45:00', 2, 1),
@@ -1211,7 +1211,7 @@ VALUES
 (1, '2026-02-11', '08:00:00', '08:45:00', 2, 105);
 
 
-INSERT INTO dizajnira (id_istrazivac, id_ekspriment)
+INSERT INTO Dizajnira (id_istrazivac, id_ekspriment)
 VALUES
 (1, 5),
 (1, 22),
@@ -1387,7 +1387,7 @@ VALUES
 
 
 
-INSERT INTO angazovanje_izvodjaca (id_istrazivac, rb_izvodjenja, id_ekspriment)
+INSERT INTO Angazovanje_izvodjaca (id_istrazivac, rb_izvodjenja, id_ekspriment)
 VALUES
 (54, 1, 1),
 (73, 1, 1),
@@ -1684,7 +1684,7 @@ VALUES
 (61, 2, 105);
 
 
-INSERT INTO ucestvovanje
+INSERT INTO Ucestvovanje
 (status, prisustvo, napomena, razlog_izostanka, rb_izvodjenja, id_ekspriment, rb_sesije, id_pacijent)
 VALUES
 ('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 1, 1, 52),
@@ -2388,7 +2388,7 @@ VALUES
 ('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 105, 1, 59),
 ('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 105, 1, 60);
 
-INSERT INTO potrebni_resursi (id_ekspriment, id_resurs)
+INSERT INTO Potrebni_resursi (id_ekspriment, id_resurs)
 VALUES
 (1, 6),
 (1, 17),
@@ -2521,7 +2521,7 @@ VALUES
 (104, 104),
 (105, 105);
 
-INSERT INTO dostupni_resursi (id_laboratorija, id_resurs)
+INSERT INTO Dostupni_resursi (id_laboratorija, id_resurs)
 VALUES
 (1, 6),
 (1, 17),
@@ -2661,7 +2661,7 @@ VALUES
 (68, 94);
 
 
-INSERT INTO rezultat_eksprimenta (zakljucak, prosecna_vrednost, datum_formiranja, napomena, rb_izvodjenja, id_ekspriment)
+INSERT INTO Rezultat_eksprimenta (zakljucak, prosecna_vrednost, datum_formiranja, napomena, rb_izvodjenja, id_ekspriment)
 VALUES
 ('Dobijeni podaci su stabilni i upotrebljivi', 65.00, '2026-02-09', 'Rezultat je uključen u dalju analizu', 1, 1),
 ('Izvođenje nije dalo potpuno validne rezultate', 51.84, '2026-04-20', 'Podaci zahtevaju dodatnu proveru', 2, 1),
@@ -2816,7 +2816,7 @@ VALUES
 
 
 
-INSERT INTO potrebni_alati (id_ekspriment, id_alat)
+INSERT INTO Potrebni_alati (id_ekspriment, id_alat)
 VALUES
 (1, 1),
 (1, 10),
@@ -2950,7 +2950,7 @@ VALUES
 (105, 103);
 
 
-INSERT INTO rezultat_sesije
+INSERT INTO Rezultat_sesije
 (rb_rez_sesije, ostvarene_vrednosti, opis, datum_unosa, napomena, rb_izvodjenja, id_ekspriment, rb_sesije)
 VALUES
 (1, '81.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-02-07', 'Potrebno porediti sa narednom sesijom', 1, 1, 1),
@@ -3353,6 +3353,5 @@ VALUES
 (1, '98.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-01-16', 'Potrebna dodatna analiza', 2, 104, 1),
 (1, '94.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-03-09', 'Potrebna dodatna analiza', 1, 105, 1),
 (1, '50.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-02-11', 'Podaci su uredno evidentirani', 2, 105, 1);
-
 
 
