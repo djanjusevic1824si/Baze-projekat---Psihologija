@@ -1,5 +1,9 @@
 -- MySQL Workbench Forward Engineering
 
+DROP DATABASE IF EXISTS `mydb`;
+CREATE DATABASE `mydb` DEFAULT CHARACTER SET utf8;
+USE `mydb`;
+
 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
@@ -19,9 +23,9 @@ USE `mydb` ;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`Laboratorija` (
   `id_laboratorija` INT NOT NULL,
-  `naziv` VARCHAR(45) NULL,
-  `lokacija` VARCHAR(45) NULL,
-  `tip` VARCHAR(45) NULL,
+  `naziv` VARCHAR(100) NULL,
+  `lokacija` VARCHAR(100) NULL,
+  `tip` VARCHAR(100) NULL,
   `kapacitet` INT NULL,
   PRIMARY KEY (`id_laboratorija`))
 ENGINE = InnoDB;
@@ -32,10 +36,10 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`Alat` (
   `id_alat` INT NOT NULL,
-  `naziv` VARCHAR(45) NULL,
-  `tip` VARCHAR(50) NULL,
-  `stanje` VARCHAR(50) NULL,
-  `opis` VARCHAR(45) NULL,
+  `naziv` VARCHAR(100) NULL,
+  `tip` VARCHAR(100) NULL,
+  `stanje` VARCHAR(100) NULL,
+  `opis` VARCHAR(100) NULL,
   `Laboratorija_id_laboratorija` INT NOT NULL,
   PRIMARY KEY (`id_alat`),
   INDEX `fk_Alat_Laboratorija1_idx` (`Laboratorija_id_laboratorija` ASC) VISIBLE,
@@ -52,10 +56,10 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`Resurs` (
   `id_resurs` INT NOT NULL,
-  `naziv` VARCHAR(45) NULL,
-  `tip` VARCHAR(50) NULL,
+  `naziv` VARCHAR(100) NULL,
+  `tip` VARCHAR(100) NULL,
   `kolicina` INT NULL,
-  `opis` VARCHAR(45) NULL,
+  `opis` VARCHAR(100) NULL,
   PRIMARY KEY (`id_resurs`))
 ENGINE = InnoDB;
 
@@ -65,14 +69,14 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`Ekspriment` (
   `id_ekspriment` INT NOT NULL,
-  `naziv` VARCHAR(45) NULL,
-  `opis` VARCHAR(45) NULL,
-  `cilj` VARCHAR(45) NULL,
-  `tip` VARCHAR(45) NULL,
+  `naziv` VARCHAR(100) NULL,
+  `opis` VARCHAR(100) NULL,
+  `cilj` VARCHAR(100) NULL,
+  `tip` VARCHAR(100) NULL,
   `trajanje` INT NULL,
   `br_ucesnika` INT NULL,
-  `oblast` VARCHAR(45) NULL,
-  `hipoteza` VARCHAR(45) NULL,
+  `oblast` VARCHAR(100) NULL,
+  `hipoteza` VARCHAR(100) NULL,
   PRIMARY KEY (`id_ekspriment`))
 ENGINE = InnoDB;
 
@@ -82,13 +86,13 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`Istrazivac` (
   `id_istrazivac` INT NOT NULL,
-  `ime` VARCHAR(45) NULL,
-  `prezime` VARCHAR(45) NULL,
-  `email` VARCHAR(45) NULL,
-  `zvanje` VARCHAR(45) NULL,
-  `oblast` VARCHAR(45) NULL,
-  `kvalifikacije` VARCHAR(45) NULL,
-  `iskustvo` VARCHAR(45) NULL,
+  `ime` VARCHAR(100) NULL,
+  `prezime` VARCHAR(100) NULL,
+  `email` VARCHAR(100) NULL,
+  `zvanje` VARCHAR(100) NULL,
+  `oblast` VARCHAR(100) NULL,
+  `kvalifikacije` VARCHAR(100) NULL,
+  `iskustvo` VARCHAR(100) NULL,
   PRIMARY KEY (`id_istrazivac`))
 ENGINE = InnoDB;
 
@@ -98,10 +102,10 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`Pacijent` (
   `id_pacijent` INT NOT NULL,
-  `ime` VARCHAR(45) NULL,
-  `prezime` VARCHAR(45) NULL,
+  `ime` VARCHAR(100) NULL,
+  `prezime` VARCHAR(100) NULL,
   `dob` DATE NULL,
-  `pol` VARCHAR(45) NULL,
+  `pol` VARCHAR(100) NULL,
   PRIMARY KEY (`id_pacijent`))
 ENGINE = InnoDB;
 
@@ -113,9 +117,8 @@ CREATE TABLE IF NOT EXISTS `mydb`.`Izvodjenje` (
   `rb_izvodjenja` INT NOT NULL,
   `datum` DATE NULL,
   `trajanje` INT NULL,
-  `status` VARCHAR(45) NULL,
-  `br_ucesnika` INT NULL,
-  `beleske` VARCHAR(45) NULL,
+  `status` VARCHAR(100) NULL,
+  `beleske` VARCHAR(100) NULL,
   `id_ekspriment` INT NOT NULL,
   `id_laboratorija` INT NOT NULL,
   PRIMARY KEY (`rb_izvodjenja`, `id_ekspriment`),
@@ -139,8 +142,8 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`Dizajner` (
   `id_istrazivac` INT NOT NULL,
-  `oblast_dizajna` VARCHAR(45) NULL,
-  `specijalizacija` VARCHAR(45) NULL,
+  `oblast_dizajna` VARCHAR(100) NULL,
+  `specijalizacija` VARCHAR(100) NULL,
   PRIMARY KEY (`id_istrazivac`),
   INDEX `fk_Dizajner_Istrazivac_idx` (`id_istrazivac` ASC) VISIBLE,
   CONSTRAINT `fk_Dizajner_Istrazivac`
@@ -156,8 +159,8 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`Izvodjac` (
   `id_istrazivac` INT NOT NULL,
-  `sertifikat` VARCHAR(45) NULL,
-  `dozvola_za_sprovodjenje` VARCHAR(45) NULL,
+  `sertifikat` VARCHAR(100) NULL,
+  `dozvola_za_sprovodjenje` VARCHAR(100) NULL,
   PRIMARY KEY (`id_istrazivac`),
   INDEX `fk_Izvodjac_Istrazivac1_idx` (`id_istrazivac` ASC) VISIBLE,
   CONSTRAINT `fk_Izvodjac_Istrazivac1`
@@ -176,7 +179,6 @@ CREATE TABLE IF NOT EXISTS `mydb`.`Sesija` (
   `datum` DATE NULL,
   `vr_pocetka` TIME NULL,
   `vr_kraja` TIME NULL,
-  `br_ucesnika` INT NULL,
   `rb_izvodjenja` INT NOT NULL,
   `id_ekspriment` INT NOT NULL,
   PRIMARY KEY (`rb_izvodjenja`, `id_ekspriment`, `rb_sesije`),
@@ -192,10 +194,10 @@ ENGINE = InnoDB;
 -- Table `mydb`.`Ucestvovanje`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`Ucestvovanje` (
-  `status` VARCHAR(45) NULL,
-  `prisustvo` VARCHAR(45) NULL,
-  `napomena` VARCHAR(45) NULL,
-  `razlog_izostanka` VARCHAR(45) NULL,
+  `status` VARCHAR(100) NULL,
+  `prisustvo` VARCHAR(100) NULL,
+  `napomena` VARCHAR(100) NULL,
+  `razlog_izostanka` VARCHAR(100) NULL,
   `rb_izvodjenja` INT NOT NULL,
   `id_ekspriment` INT NOT NULL,
   `rb_sesije` INT NOT NULL,
@@ -220,10 +222,10 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`Rezultat_sesije` (
   `rb_rez_sesije` INT NOT NULL,
-  `ostvarene_vrednosti` VARCHAR(45) NULL,
-  `opis` VARCHAR(45) NULL,
+  `ostvarene_vrednosti` VARCHAR(100) NULL,
+  `opis` VARCHAR(100) NULL,
   `datum_unosa` DATE NULL,
-  `napomena` VARCHAR(45) NULL,
+  `napomena` VARCHAR(100) NULL,
   `rb_izvodjenja` INT NOT NULL,
   `id_ekspriment` INT NOT NULL,
   `rb_sesije` INT NOT NULL,
@@ -240,10 +242,10 @@ ENGINE = InnoDB;
 -- Table `mydb`.`Rezultat_eksprimenta`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`Rezultat_eksprimenta` (
-  `zakljucak` VARCHAR(45) NULL,
-  `prosecna_vrednost` DECIMAL NULL,
+  `zakljucak` VARCHAR(100) NULL,
+  `prosecna_vrednost` DECIMAL(5,2) NULL,
   `datum_formiranja` DATE NULL,
-  `napmena` VARCHAR(45) NULL,
+  `napomena` VARCHAR(100) NULL,
   `rb_izvodjenja` INT NOT NULL,
   `id_ekspriment` INT NOT NULL,
   PRIMARY KEY (`rb_izvodjenja`, `id_ekspriment`),
@@ -253,7 +255,6 @@ CREATE TABLE IF NOT EXISTS `mydb`.`Rezultat_eksprimenta` (
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
-
 
 -- -----------------------------------------------------
 -- Table `mydb`.`Dizajnira`
