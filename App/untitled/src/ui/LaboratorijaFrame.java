@@ -17,8 +17,15 @@ public class LaboratorijaFrame extends JFrame {
     private JTable laboratorijaTable;
     private JTable istrazivaciTable;
     private JButton loadButton;
+    private JButton updateAccountButton;
+    private String currentUsername;
+    private final String usersFilePath;
+    private JButton deleteAccountButton;
+    private JButton logoutButton;
 
-    public LaboratorijaFrame() {
+    public LaboratorijaFrame(String currentUsername, String usersFilePath) {
+        this.usersFilePath = usersFilePath;
+        this.currentUsername = currentUsername;
         this.setTitle("Aplikacija");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
@@ -35,10 +42,21 @@ public class LaboratorijaFrame extends JFrame {
                 new JScrollPane(istrazivaciTable)
         );
 
+        updateAccountButton = new JButton("Azuriranje korisnickog naloga");
+        deleteAccountButton = new JButton("Brisanje korisnickog naloga");
+        logoutButton = new JButton("Logout");
+
         splitPane.setDividerLocation(350);
 
         this.add(loadButton, BorderLayout.NORTH);
         this.add(splitPane, BorderLayout.CENTER);
+        JPanel bottomPanel = new JPanel();
+
+        bottomPanel.add(updateAccountButton);
+        bottomPanel.add(deleteAccountButton);
+        bottomPanel.add(logoutButton);
+
+        this.add(bottomPanel, BorderLayout.SOUTH);
 
         loadButton.addActionListener(e -> loadLaboratorije());
 
@@ -52,6 +70,30 @@ public class LaboratorijaFrame extends JFrame {
                     loadIstraivaciForLabId(labId);
                 }
             }
+        });
+
+
+        deleteAccountButton.addActionListener(e -> {
+            DeleteAccountFrame frame = new DeleteAccountFrame(
+                    LaboratorijaFrame.this.currentUsername,
+                    LaboratorijaFrame.this.usersFilePath,
+                    LaboratorijaFrame.this
+            );
+            frame.setVisible(true);
+        });
+
+
+        logoutButton.addActionListener(e -> {
+            dispose(); // zatvara LaboratorijaFrame
+            new LoginFrame().setVisible(true); // vraća na početni login
+        });
+        updateAccountButton.addActionListener(e -> {
+            UpdateAccountFrame frame = new UpdateAccountFrame(
+                    LaboratorijaFrame.this.currentUsername,
+                    LaboratorijaFrame.this.usersFilePath,
+                    LaboratorijaFrame.this
+            );
+            frame.setVisible(true);
         });
 
         this.setVisible(true);
@@ -102,5 +144,9 @@ public class LaboratorijaFrame extends JFrame {
         }
 
         istrazivaciTable.setModel(model);
+    }
+
+    public void setCurrentUsername(String currentUsername) {
+        this.currentUsername = currentUsername;
     }
 }
