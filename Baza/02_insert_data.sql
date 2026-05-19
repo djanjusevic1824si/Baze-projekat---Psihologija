@@ -1,3357 +1,5428 @@
-USE mydb;
+-- =============================================
+-- Punjenje baze test_baza konzistentnim podacima
+-- =============================================
+USE `test_baza`;
+SET FOREIGN_KEY_CHECKS=0;
 
-INSERT INTO Laboratorija (id_laboratorija, naziv, lokacija, tip, kapacitet)
-VALUES
-(1, 'Laboratorija za kognitivnu psihologiju', 'Beograd', 'Kognitivna', 25),
-(2, 'Laboratorija za psihometriju', 'Novi Sad', 'Psihometrijska', 30),
-(3, 'Laboratorija za eksperimentalnu psihologiju', 'Niš', 'Eksperimentalna', 20),
-(4, 'Laboratorija za neuropsihologiju', 'Kragujevac', 'Neuropsihološka', 15),
-(5, 'Laboratorija za razvojnu psihologiju', 'Subotica', 'Razvojna', 18),
-(6, 'Laboratorija za kognitivna istraživanja', 'London, Ujedinjeno Kraljevstvo', 'Kognitivna', 34),
-(7, 'Laboratorija za psihometrijska merenja', 'Paris, Francuska', 'Psihometrijska', 28),
-(8, 'Laboratorija za eksperimentalnu psihologiju A', 'Berlin, Nemačka', 'Eksperimentalna', 42),
-(9, 'Laboratorija za neuropsihološke studije', 'Madrid, Španija', 'Neuropsihološka', 19),
-(10, 'Centar za razvojnu psihologiju', 'Rome, Italija', 'Razvojna', 25),
-(11, 'Laboratorija za ponašajna istraživanja', 'Vienna, Austrija', 'Bihejvioralna', 31),
-(12, 'Laboratorija za anketna istraživanja', 'Amsterdam, Holandija', 'Psihometrijska', 45),
-(13, 'Laboratorija za pažnju i pamćenje', 'Prague, Češka', 'Kognitivna', 22),
-(14, 'Psihološka laboratorija Sever', 'Warsaw, Poljska', 'Eksperimentalna', 38),
-(15, 'Laboratorija za emocionalne reakcije', 'Budapest, Mađarska', 'Bihejvioralna', 27),
-(16, 'Laboratorija za percepciju', 'Stockholm, Švedska', 'Kognitivna', 20),
-(17, 'Laboratorija za stres i adaptaciju', 'Oslo, Norveška', 'Klinička', 18),
-(18, 'Laboratorija za kliničku psihologiju', 'Copenhagen, Danska', 'Klinička', 24),
-(19, 'Centar za psihološko testiranje', 'Helsinki, Finska', 'Psihometrijska', 36),
-(20, 'Laboratorija za socijalnu psihologiju', 'Dublin, Irska', 'Socijalna', 30),
-(21, 'Laboratorija za istraživanje ponašanja', 'Lisbon, Portugal', 'Bihejvioralna', 33),
-(22, 'Laboratorija za psihološke eksperimente B', 'Athens, Grčka', 'Eksperimentalna', 41),
-(23, 'Laboratorija za motivaciju', 'Zurich, Švajcarska', 'Kognitivna', 26),
-(24, 'Laboratorija za obradu podataka', 'Brussels, Belgija', 'Psihometrijska', 44),
-(25, 'Laboratorija za razvoj dece', 'Luxembourg, Luksemburg', 'Razvojna', 17),
-(26, 'Laboratorija za neurokogniciju', 'New York, SAD', 'Neuropsihološka', 35),
-(27, 'Laboratorija za psihološka merenja', 'Boston, SAD', 'Psihometrijska', 29),
-(28, 'Centar za eksperimentalnu psihologiju', 'Chicago, SAD', 'Eksperimentalna', 46),
-(29, 'Laboratorija za pamćenje i učenje', 'Los Angeles, SAD', 'Kognitivna', 32),
-(30, 'Laboratorija za emocionalnu regulaciju', 'San Francisco, SAD', 'Klinička', 21),
-(31, 'Laboratorija za kognitivne procese', 'Toronto, Kanada', 'Kognitivna', 37),
-(32, 'Laboratorija za razvojne studije', 'Vancouver, Kanada', 'Razvojna', 23),
-(33, 'Laboratorija za socijalne eksperimente', 'Montreal, Kanada', 'Socijalna', 40),
-(34, 'Laboratorija za psihološku procenu', 'Mexico City, Meksiko', 'Psihometrijska', 34),
-(35, 'Laboratorija za pažnju', 'Guadalajara, Meksiko', 'Kognitivna', 16),
-(36, 'Laboratorija za klinička istraživanja', 'Buenos Aires, Argentina', 'Klinička', 28),
-(37, 'Centar za ponašajne nauke', 'Santiago, Čile', 'Bihejvioralna', 39),
-(38, 'Laboratorija za socijalnu percepciju', 'Lima, Peru', 'Socijalna', 25),
-(39, 'Laboratorija za neuropsihološku analizu', 'Bogota, Kolumbija', 'Neuropsihološka', 22),
-(40, 'Laboratorija za eksperimentalne testove', 'Rio de Janeiro, Brazil', 'Eksperimentalna', 48),
-(41, 'Laboratorija za istraživanje emocija', 'São Paulo, Brazil', 'Bihejvioralna', 33),
-(42, 'Laboratorija za psihologiju rada', 'Montevideo, Urugvaj', 'Organizaciona', 19),
-(43, 'Laboratorija za obrazovnu psihologiju', 'Quito, Ekvador', 'Razvojna', 27),
-(44, 'Laboratorija za razvoj ličnosti', 'Caracas, Venecuela', 'Razvojna', 31),
-(45, 'Laboratorija za grupnu dinamiku', 'Panama City, Panama', 'Socijalna', 24),
-(46, 'Laboratorija za kognitivnu obradu', 'Tokyo, Japan', 'Kognitivna', 50),
-(47, 'Laboratorija za neuropsihologiju Istok', 'Osaka, Japan', 'Neuropsihološka', 26),
-(48, 'Centar za psihometriju Azija', 'Seoul, Južna Koreja', 'Psihometrijska', 43),
-(49, 'Laboratorija za stres i ponašanje', 'Busan, Južna Koreja', 'Bihejvioralna', 30),
-(50, 'Laboratorija za eksperimentalnu psihologiju C', 'Beijing, Kina', 'Eksperimentalna', 47),
-(51, 'Laboratorija za razvojnu psihologiju Azija', 'Shanghai, Kina', 'Razvojna', 35),
-(52, 'Laboratorija za kognitivne sposobnosti', 'Hong Kong, Kina', 'Kognitivna', 21),
-(53, 'Laboratorija za psihološke upitnike', 'Singapore, Singapur', 'Psihometrijska', 38),
-(54, 'Laboratorija za kliničke testove', 'Bangkok, Tajland', 'Klinička', 20),
-(55, 'Laboratorija za socijalno ponašanje', 'Kuala Lumpur, Malezija', 'Socijalna', 29),
-(56, 'Laboratorija za emocije i stres', 'Jakarta, Indonezija', 'Bihejvioralna', 34),
-(57, 'Laboratorija za učenje i pamćenje', 'Manila, Filipini', 'Kognitivna', 27),
-(58, 'Laboratorija za psihološku dijagnostiku', 'Hanoi, Vijetnam', 'Klinička', 18),
-(59, 'Laboratorija za razvoj adolescenata', 'New Delhi, Indija', 'Razvojna', 42),
-(60, 'Laboratorija za kognitivna merenja', 'Mumbai, Indija', 'Psihometrijska', 36),
-(61, 'Laboratorija za istraživanje pažnje', 'Bangalore, Indija', 'Kognitivna', 32),
-(62, 'Laboratorija za socijalnu psihologiju Azija', 'Kathmandu, Nepal', 'Socijalna', 15),
-(63, 'Laboratorija za ponašajnu analizu', 'Colombo, Šri Lanka', 'Bihejvioralna', 23),
-(64, 'Centar za psihološka istraživanja', 'Dubai, UAE', 'Eksperimentalna', 40),
-(65, 'Laboratorija za kliničku procenu', 'Doha, Katar', 'Klinička', 22),
-(66, 'Laboratorija za kognitivnu neuropsihologiju', 'Riyadh, Saudijska Arabija', 'Neuropsihološka', 26),
-(67, 'Laboratorija za psihologiju obrazovanja', 'Tel Aviv, Izrael', 'Razvojna', 31),
-(68, 'Laboratorija za psihološka ispitivanja', 'Istanbul, Turska', 'Psihometrijska', 37),
-(69, 'Laboratorija za emocije i percepciju', 'Ankara, Turska', 'Kognitivna', 24),
-(70, 'Laboratorija za eksperimentalne ankete', 'Cairo, Egipat', 'Eksperimentalna', 44),
-(71, 'Laboratorija za kliničku psihometriju', 'Alexandria, Egipat', 'Klinička', 19),
-(72, 'Laboratorija za ponašanje i razvoj', 'Casablanca, Maroko', 'Razvojna', 28),
-(73, 'Laboratorija za socijalne odnose', 'Tunis, Tunis', 'Socijalna', 33),
-(74, 'Laboratorija za psihološku analizu', 'Algiers, Alžir', 'Psihometrijska', 35),
-(75, 'Laboratorija za stresne reakcije', 'Nairobi, Kenija', 'Bihejvioralna', 21),
-(76, 'Laboratorija za razvoj dece Afrika', 'Addis Ababa, Etiopija', 'Razvojna', 17),
-(77, 'Laboratorija za kognitivne eksperimente', 'Lagos, Nigerija', 'Kognitivna', 39),
-(78, 'Laboratorija za socijalnu kogniciju', 'Accra, Gana', 'Socijalna', 30),
-(79, 'Laboratorija za klinička posmatranja', 'Cape Town, Južna Afrika', 'Klinička', 25),
-(80, 'Laboratorija za neuropsihološka merenja', 'Johannesburg, Južna Afrika', 'Neuropsihološka', 32),
-(81, 'Laboratorija za psihologiju ponašanja', 'Pretoria, Južna Afrika', 'Bihejvioralna', 29),
-(82, 'Laboratorija za eksperimentalnu procenu', 'Melbourne, Australija', 'Eksperimentalna', 46),
-(83, 'Laboratorija za kognitivne studije', 'Sydney, Australija', 'Kognitivna', 41),
-(84, 'Laboratorija za razvojnu procenu', 'Brisbane, Australija', 'Razvojna', 26),
-(85, 'Laboratorija za psihometriju Okeanija', 'Perth, Australija', 'Psihometrijska', 30),
-(86, 'Laboratorija za ponašajne eksperimente', 'Auckland, Novi Zeland', 'Bihejvioralna', 24),
-(87, 'Laboratorija za socijalnu psihologiju Okeanija', 'Wellington, Novi Zeland', 'Socijalna', 18),
-(88, 'Laboratorija za kliničku dijagnostiku', 'Reykjavik, Island', 'Klinička', 16),
-(89, 'Laboratorija za eksperimentalne metode', 'Tallinn, Estonija', 'Eksperimentalna', 27),
-(90, 'Laboratorija za kognitivnu procenu', 'Riga, Letonija', 'Kognitivna', 22),
-(91, 'Laboratorija za psihološke skale', 'Vilnius, Litvanija', 'Psihometrijska', 31),
-(92, 'Laboratorija za razvoj i učenje', 'Ljubljana, Slovenija', 'Razvojna', 25),
-(93, 'Laboratorija za socijalna istraživanja', 'Zagreb, Hrvatska', 'Socijalna', 34),
-(94, 'Laboratorija za ponašajna merenja', 'Sarajevo, Bosna i Hercegovina', 'Bihejvioralna', 20),
-(95, 'Laboratorija za psihološke studije', 'Podgorica, Crna Gora', 'Eksperimentalna', 18),
-(96, 'Laboratorija za kliničku psihologiju Balkan', 'Skopje, Severna Makedonija', 'Klinička', 23),
-(97, 'Laboratorija za pažnju i emocije', 'Sofia, Bugarska', 'Kognitivna', 37),
-(98, 'Laboratorija za istraživanje ličnosti', 'Bucharest, Rumunija', 'Psihometrijska', 29),
-(99, 'Laboratorija za razvojne eksperimente', 'Tirana, Albanija', 'Razvojna', 21),
-(100, 'Laboratorija za socijalno ponašanje Balkan', 'Priština, Kosovo', 'Socijalna', 26),
-(101, 'Laboratorija za neurokognitivne testove', 'Moscow, Rusija', 'Neuropsihološka', 40),
-(102, 'Laboratorija za stres i pamćenje', 'Saint Petersburg, Rusija', 'Bihejvioralna', 33),
-(103, 'Laboratorija za psihološku procenu Evroazija', 'Tbilisi, Gruzija', 'Psihometrijska', 24),
-(104, 'Laboratorija za eksperimentalnu kogniciju', 'Yerevan, Jermenija', 'Eksperimentalna', 19),
-(105, 'Laboratorija za razvoj i ponašanje', 'Baku, Azerbejdžan', 'Razvojna', 28);
+-- -----------------------------------------------------
+-- laboratorija
+-- -----------------------------------------------------
+INSERT INTO `laboratorija` VALUES (1, 'Laboratorija za fizicka merenja 1', 'Cara Dusana 63, Beograd', 'Fizicka', 19);
+INSERT INTO `laboratorija` VALUES (2, 'Bioloska istrazivacka laboratorija 2', 'Balkanska 23, Novi Sad', 'Bioloska', 42);
+INSERT INTO `laboratorija` VALUES (3, 'Laboratorija za genetska istrazivanja 3', 'Knez Mihailova 24, Beograd', 'Geneticka', 18);
+INSERT INTO `laboratorija` VALUES (4, 'Medicinska laboratorija 4', 'Nusiceva 7, Leskovac', 'Medicinska', 40);
+INSERT INTO `laboratorija` VALUES (5, 'Medicinska laboratorija 5', 'Trg slobode 57, Leskovac', 'Medicinska', 33);
+INSERT INTO `laboratorija` VALUES (6, 'Laboratorija za elektrotehnicka ispitivanja 6', 'Knez Mihailova 41, Subotica', 'Elektricna', 49);
+INSERT INTO `laboratorija` VALUES (7, 'Laboratorija za genetska istrazivanja 7', 'Cara Dusana 40, Zrenjanin', 'Geneticka', 18);
+INSERT INTO `laboratorija` VALUES (8, 'Laboratorija za robotiku i automatizaciju 8', 'Bulevar oslobodjenja 98, Novi Sad', 'Roboticka', 11);
+INSERT INTO `laboratorija` VALUES (9, 'Laboratorija za robotiku i automatizaciju 9', 'Nusiceva 68, Zrenjanin', 'Roboticka', 7);
+INSERT INTO `laboratorija` VALUES (10, 'Nuklearna istrazivacka laboratorija 10', 'Bulevar oslobodjenja 97, Leskovac', 'Nuklearna', 10);
+INSERT INTO `laboratorija` VALUES (11, 'Farmaceutska razvojna laboratorija 11', 'Nusiceva 93, Subotica', 'Farmaceutska', 41);
+INSERT INTO `laboratorija` VALUES (12, 'Medicinska laboratorija 12', 'Knez Mihailova 59, Novi Sad', 'Medicinska', 23);
+INSERT INTO `laboratorija` VALUES (13, 'Laboratorija za fizicka merenja 13', 'Bulevar oslobodjenja 98, Kragujevac', 'Fizicka', 22);
+INSERT INTO `laboratorija` VALUES (14, 'Nuklearna istrazivacka laboratorija 14', 'Nemanjina 95, Zrenjanin', 'Nuklearna', 27);
+INSERT INTO `laboratorija` VALUES (15, 'Medicinska laboratorija 15', 'Bulevar oslobodjenja 44, Subotica', 'Medicinska', 39);
+INSERT INTO `laboratorija` VALUES (16, 'Medicinska laboratorija 16', 'Savska 98, Nis', 'Medicinska', 22);
+INSERT INTO `laboratorija` VALUES (17, 'Farmaceutska razvojna laboratorija 17', 'Zmaj Jovina 15, Kragujevac', 'Farmaceutska', 19);
+INSERT INTO `laboratorija` VALUES (18, 'Laboratorija za hemijsku analizu 18', 'Trg slobode 69, Zrenjanin', 'Hemijska', 9);
+INSERT INTO `laboratorija` VALUES (19, 'Medicinska laboratorija 19', 'Zmaj Jovina 55, Valjevo', 'Medicinska', 46);
+INSERT INTO `laboratorija` VALUES (20, 'Nuklearna istrazivacka laboratorija 20', 'Savska 37, Pancevo', 'Nuklearna', 21);
+INSERT INTO `laboratorija` VALUES (21, 'Bioloska istrazivacka laboratorija 21', 'Balkanska 138, Kragujevac', 'Bioloska', 21);
+INSERT INTO `laboratorija` VALUES (22, 'Laboratorija za elektrotehnicka ispitivanja 22', 'Nusiceva 103, Pancevo', 'Elektricna', 28);
+INSERT INTO `laboratorija` VALUES (23, 'Medicinska laboratorija 23', 'Balkanska 127, Nis', 'Medicinska', 10);
+INSERT INTO `laboratorija` VALUES (24, 'Laboratorija za hemijsku analizu 24', 'Nemanjina 41, Novi Sad', 'Hemijska', 48);
+INSERT INTO `laboratorija` VALUES (25, 'Laboratorija za genetska istrazivanja 25', 'Bulevar oslobodjenja 99, Valjevo', 'Geneticka', 29);
+INSERT INTO `laboratorija` VALUES (26, 'Laboratorija za elektrotehnicka ispitivanja 26', 'Balkanska 65, Cacak', 'Elektricna', 40);
+INSERT INTO `laboratorija` VALUES (27, 'Laboratorija za hemijsku analizu 27', 'Balkanska 69, Novi Sad', 'Hemijska', 46);
+INSERT INTO `laboratorija` VALUES (28, 'Laboratorija za robotiku i automatizaciju 28', 'Cara Dusana 112, Novi Sad', 'Roboticka', 15);
+INSERT INTO `laboratorija` VALUES (29, 'Nuklearna istrazivacka laboratorija 29', 'Cara Dusana 129, Beograd', 'Nuklearna', 16);
+INSERT INTO `laboratorija` VALUES (30, 'Farmaceutska razvojna laboratorija 30', 'Cara Dusana 130, Novi Sad', 'Farmaceutska', 43);
+INSERT INTO `laboratorija` VALUES (31, 'Medicinska laboratorija 31', 'Zmaj Jovina 42, Nis', 'Medicinska', 39);
+INSERT INTO `laboratorija` VALUES (32, 'Farmaceutska razvojna laboratorija 32', 'Nusiceva 83, Beograd', 'Farmaceutska', 36);
+INSERT INTO `laboratorija` VALUES (33, 'Laboratorija za hemijsku analizu 33', 'Zmaj Jovina 79, Novi Sad', 'Hemijska', 20);
+INSERT INTO `laboratorija` VALUES (34, 'Laboratorija za hemijsku analizu 34', 'Nusiceva 21, Kragujevac', 'Hemijska', 10);
+INSERT INTO `laboratorija` VALUES (35, 'Nuklearna istrazivacka laboratorija 35', 'Balkanska 33, Novi Sad', 'Nuklearna', 13);
+INSERT INTO `laboratorija` VALUES (36, 'Nuklearna istrazivacka laboratorija 36', 'Nemanjina 68, Leskovac', 'Nuklearna', 38);
+INSERT INTO `laboratorija` VALUES (37, 'Laboratorija za elektrotehnicka ispitivanja 37', 'Vojvode Stepe 139, Pancevo', 'Elektricna', 49);
+INSERT INTO `laboratorija` VALUES (38, 'Medicinska laboratorija 38', 'Trg slobode 96, Subotica', 'Medicinska', 33);
+INSERT INTO `laboratorija` VALUES (39, 'Farmaceutska razvojna laboratorija 39', 'Bulevar oslobodjenja 64, Cacak', 'Farmaceutska', 19);
+INSERT INTO `laboratorija` VALUES (40, 'Laboratorija za fizicka merenja 40', 'Knez Mihailova 142, Zrenjanin', 'Fizicka', 19);
+INSERT INTO `laboratorija` VALUES (41, 'Laboratorija za elektrotehnicka ispitivanja 41', 'Knez Mihailova 19, Kragujevac', 'Elektricna', 50);
+INSERT INTO `laboratorija` VALUES (42, 'Laboratorija za hemijsku analizu 42', 'Bulevar oslobodjenja 9, Kragujevac', 'Hemijska', 26);
+INSERT INTO `laboratorija` VALUES (43, 'Laboratorija za fizicka merenja 43', 'Vojvode Stepe 72, Leskovac', 'Fizicka', 47);
+INSERT INTO `laboratorija` VALUES (44, 'Nuklearna istrazivacka laboratorija 44', 'Balkanska 34, Kragujevac', 'Nuklearna', 41);
+INSERT INTO `laboratorija` VALUES (45, 'Laboratorija za elektrotehnicka ispitivanja 45', 'Vojvode Stepe 122, Cacak', 'Elektricna', 31);
+INSERT INTO `laboratorija` VALUES (46, 'Medicinska laboratorija 46', 'Bulevar oslobodjenja 111, Novi Sad', 'Medicinska', 27);
+INSERT INTO `laboratorija` VALUES (47, 'Laboratorija za genetska istrazivanja 47', 'Savska 14, Pancevo', 'Geneticka', 48);
+INSERT INTO `laboratorija` VALUES (48, 'Laboratorija za fizicka merenja 48', 'Trg slobode 87, Beograd', 'Fizicka', 11);
+INSERT INTO `laboratorija` VALUES (49, 'Medicinska laboratorija 49', 'Vojvode Stepe 138, Kragujevac', 'Medicinska', 33);
+INSERT INTO `laboratorija` VALUES (50, 'Bioloska istrazivacka laboratorija 50', 'Nemanjina 72, Pancevo', 'Bioloska', 34);
+INSERT INTO `laboratorija` VALUES (51, 'Medicinska laboratorija 51', 'Savska 141, Novi Sad', 'Medicinska', 11);
+INSERT INTO `laboratorija` VALUES (52, 'Laboratorija za hemijsku analizu 52', 'Knez Mihailova 24, Leskovac', 'Hemijska', 20);
+INSERT INTO `laboratorija` VALUES (53, 'Bioloska istrazivacka laboratorija 53', 'Savska 124, Pancevo', 'Bioloska', 18);
+INSERT INTO `laboratorija` VALUES (54, 'Laboratorija za genetska istrazivanja 54', 'Nemanjina 98, Beograd', 'Geneticka', 5);
+INSERT INTO `laboratorija` VALUES (55, 'Laboratorija za genetska istrazivanja 55', 'Savska 74, Subotica', 'Geneticka', 32);
+INSERT INTO `laboratorija` VALUES (56, 'Farmaceutska razvojna laboratorija 56', 'Nemanjina 49, Cacak', 'Farmaceutska', 23);
+INSERT INTO `laboratorija` VALUES (57, 'Medicinska laboratorija 57', 'Nusiceva 139, Beograd', 'Medicinska', 8);
+INSERT INTO `laboratorija` VALUES (58, 'Laboratorija za robotiku i automatizaciju 58', 'Knez Mihailova 150, Beograd', 'Roboticka', 35);
+INSERT INTO `laboratorija` VALUES (59, 'Farmaceutska razvojna laboratorija 59', 'Nemanjina 15, Leskovac', 'Farmaceutska', 37);
+INSERT INTO `laboratorija` VALUES (60, 'Laboratorija za fizicka merenja 60', 'Bulevar oslobodjenja 18, Nis', 'Fizicka', 48);
+INSERT INTO `laboratorija` VALUES (61, 'Medicinska laboratorija 61', 'Bulevar oslobodjenja 146, Pancevo', 'Medicinska', 20);
+INSERT INTO `laboratorija` VALUES (62, 'Laboratorija za elektrotehnicka ispitivanja 62', 'Knez Mihailova 21, Valjevo', 'Elektricna', 31);
+INSERT INTO `laboratorija` VALUES (63, 'Laboratorija za elektrotehnicka ispitivanja 63', 'Balkanska 81, Valjevo', 'Elektricna', 21);
+INSERT INTO `laboratorija` VALUES (64, 'Medicinska laboratorija 64', 'Vojvode Stepe 68, Zrenjanin', 'Medicinska', 30);
+INSERT INTO `laboratorija` VALUES (65, 'Bioloska istrazivacka laboratorija 65', 'Savska 81, Subotica', 'Bioloska', 9);
+INSERT INTO `laboratorija` VALUES (66, 'Laboratorija za hemijsku analizu 66', 'Nusiceva 145, Cacak', 'Hemijska', 11);
+INSERT INTO `laboratorija` VALUES (67, 'Laboratorija za fizicka merenja 67', 'Vojvode Stepe 130, Leskovac', 'Fizicka', 21);
+INSERT INTO `laboratorija` VALUES (68, 'Bioloska istrazivacka laboratorija 68', 'Bulevar oslobodjenja 63, Zrenjanin', 'Bioloska', 28);
+INSERT INTO `laboratorija` VALUES (69, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 69', 'Savska 140, Nis', 'Informaticka', 50);
+INSERT INTO `laboratorija` VALUES (70, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 70', 'Balkanska 3, Valjevo', 'Informaticka', 47);
+INSERT INTO `laboratorija` VALUES (71, 'Farmaceutska razvojna laboratorija 71', 'Bulevar oslobodjenja 35, Subotica', 'Farmaceutska', 21);
+INSERT INTO `laboratorija` VALUES (72, 'Laboratorija za fizicka merenja 72', 'Balkanska 40, Novi Sad', 'Fizicka', 22);
+INSERT INTO `laboratorija` VALUES (73, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 73', 'Vojvode Stepe 88, Valjevo', 'Informaticka', 18);
+INSERT INTO `laboratorija` VALUES (74, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 74', 'Savska 65, Leskovac', 'Informaticka', 8);
+INSERT INTO `laboratorija` VALUES (75, 'Laboratorija za fizicka merenja 75', 'Cara Dusana 12, Pancevo', 'Fizicka', 5);
+INSERT INTO `laboratorija` VALUES (76, 'Laboratorija za robotiku i automatizaciju 76', 'Cara Dusana 42, Nis', 'Roboticka', 33);
+INSERT INTO `laboratorija` VALUES (77, 'Farmaceutska razvojna laboratorija 77', 'Balkanska 3, Pancevo', 'Farmaceutska', 12);
+INSERT INTO `laboratorija` VALUES (78, 'Laboratorija za fizicka merenja 78', 'Balkanska 10, Nis', 'Fizicka', 28);
+INSERT INTO `laboratorija` VALUES (79, 'Laboratorija za elektrotehnicka ispitivanja 79', 'Nemanjina 111, Leskovac', 'Elektricna', 13);
+INSERT INTO `laboratorija` VALUES (80, 'Laboratorija za hemijsku analizu 80', 'Zmaj Jovina 11, Subotica', 'Hemijska', 27);
+INSERT INTO `laboratorija` VALUES (81, 'Medicinska laboratorija 81', 'Bulevar oslobodjenja 91, Kragujevac', 'Medicinska', 40);
+INSERT INTO `laboratorija` VALUES (82, 'Laboratorija za genetska istrazivanja 82', 'Nemanjina 61, Valjevo', 'Geneticka', 15);
+INSERT INTO `laboratorija` VALUES (83, 'Bioloska istrazivacka laboratorija 83', 'Knez Mihailova 46, Pancevo', 'Bioloska', 26);
+INSERT INTO `laboratorija` VALUES (84, 'Laboratorija za genetska istrazivanja 84', 'Cara Dusana 41, Kragujevac', 'Geneticka', 49);
+INSERT INTO `laboratorija` VALUES (85, 'Laboratorija za fizicka merenja 85', 'Knez Mihailova 121, Pancevo', 'Fizicka', 19);
+INSERT INTO `laboratorija` VALUES (86, 'Medicinska laboratorija 86', 'Zmaj Jovina 79, Cacak', 'Medicinska', 19);
+INSERT INTO `laboratorija` VALUES (87, 'Medicinska laboratorija 87', 'Vojvode Stepe 103, Beograd', 'Medicinska', 26);
+INSERT INTO `laboratorija` VALUES (88, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 88', 'Cara Dusana 90, Novi Sad', 'Informaticka', 46);
+INSERT INTO `laboratorija` VALUES (89, 'Farmaceutska razvojna laboratorija 89', 'Balkanska 85, Pancevo', 'Farmaceutska', 6);
+INSERT INTO `laboratorija` VALUES (90, 'Laboratorija za fizicka merenja 90', 'Nemanjina 149, Subotica', 'Fizicka', 21);
+INSERT INTO `laboratorija` VALUES (91, 'Laboratorija za hemijsku analizu 91', 'Nusiceva 112, Novi Sad', 'Hemijska', 27);
+INSERT INTO `laboratorija` VALUES (92, 'Laboratorija za robotiku i automatizaciju 92', 'Nusiceva 131, Pancevo', 'Roboticka', 12);
+INSERT INTO `laboratorija` VALUES (93, 'Laboratorija za genetska istrazivanja 93', 'Vojvode Stepe 66, Valjevo', 'Geneticka', 7);
+INSERT INTO `laboratorija` VALUES (94, 'Laboratorija za genetska istrazivanja 94', 'Balkanska 138, Beograd', 'Geneticka', 48);
+INSERT INTO `laboratorija` VALUES (95, 'Medicinska laboratorija 95', 'Trg slobode 18, Zrenjanin', 'Medicinska', 47);
+INSERT INTO `laboratorija` VALUES (96, 'Laboratorija za robotiku i automatizaciju 96', 'Zmaj Jovina 32, Valjevo', 'Roboticka', 24);
+INSERT INTO `laboratorija` VALUES (97, 'Farmaceutska razvojna laboratorija 97', 'Trg slobode 84, Subotica', 'Farmaceutska', 30);
+INSERT INTO `laboratorija` VALUES (98, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 98', 'Nemanjina 50, Leskovac', 'Informaticka', 31);
+INSERT INTO `laboratorija` VALUES (99, 'Laboratorija za genetska istrazivanja 99', 'Nusiceva 146, Nis', 'Geneticka', 24);
+INSERT INTO `laboratorija` VALUES (100, 'Laboratorija za genetska istrazivanja 100', 'Knez Mihailova 78, Leskovac', 'Geneticka', 23);
 
+-- -----------------------------------------------------
+-- alat
+-- -----------------------------------------------------
+INSERT INTO `alat` VALUES (1, 'PCR masina #1', 'Molekularna oprema', 'Ispravno', 'Standardni PCR termocikler za amplifikaciju gena.', 75);
+INSERT INTO `alat` VALUES (2, 'ELISA citac #2', 'Dijagnosticka oprema', 'Ispravno', 'Multimod citac ploca za razlicite eseje.', 42);
+INSERT INTO `alat` VALUES (3, 'Vaga #3', 'Merna oprema', 'Ispravno', 'Tehnicka vaga za svakodnevno merenje uzoraka.', 57);
+INSERT INTO `alat` VALUES (4, 'PCR masina #4', 'Molekularna oprema', 'Ispravno', 'Digitalni PCR sistem za precizna merenja.', 61);
+INSERT INTO `alat` VALUES (5, 'Spektrometar #5', 'Analiticka oprema', 'Ispravno', 'Infracrveni spektrometar za analizu molekularne strukture.', 11);
+INSERT INTO `alat` VALUES (6, 'Inkubator #6', 'Bioloska oprema', 'Ispravno', 'Shake inkubator za bakterijske kulture.', 85);
+INSERT INTO `alat` VALUES (7, 'ELISA citac #7', 'Dijagnosticka oprema', 'Ispravno', 'Automatizovani ELISA sistem sa sipkaricom.', 12);
+INSERT INTO `alat` VALUES (8, 'PCR masina #8', 'Molekularna oprema', 'Ispravno', 'Digitalni PCR sistem za precizna merenja.', 40);
+INSERT INTO `alat` VALUES (9, 'PCR masina #9', 'Molekularna oprema', 'Ispravno', 'Real-time PCR uredjaj za kvantifikaciju DNK.', 19);
+INSERT INTO `alat` VALUES (10, 'Mikroskop #10', 'Opticka oprema', 'Ispravno', 'Elektronski mikroskop visoke rezolucije, pogodan za analizu celijskih struktura.', 32);
+INSERT INTO `alat` VALUES (11, 'Vaga #11', 'Merna oprema', 'Ispravno', 'Mikrovaga za ultramalih kolicina supstanci.', 99);
+INSERT INTO `alat` VALUES (12, 'Centrifuga #12', 'Laboratorijska oprema', 'Ispravno', 'Mikro centrifuga za male zapremine uzoraka.', 54);
+INSERT INTO `alat` VALUES (13, 'ELISA citac #13', 'Dijagnosticka oprema', 'Ispravno', 'Mikrotitar ELISA citac za imunohemijska ispitivanja.', 92);
+INSERT INTO `alat` VALUES (14, 'pH metar #14', 'Merna oprema', 'Ispravno', 'Prenosni pH metar za terenski rad.', 52);
+INSERT INTO `alat` VALUES (15, 'PCR masina #15', 'Molekularna oprema', 'Ispravno', 'Real-time PCR uredjaj za kvantifikaciju DNK.', 84);
+INSERT INTO `alat` VALUES (16, 'Mikroskop #16', 'Opticka oprema', 'Ispravno', 'Elektronski mikroskop visoke rezolucije, pogodan za analizu celijskih struktura.', 100);
+INSERT INTO `alat` VALUES (17, 'pH metar #17', 'Merna oprema', 'Ispravno', 'Digitalni pH metar sa automatskom kalibracijom.', 23);
+INSERT INTO `alat` VALUES (18, 'Termostat #18', 'Regulaciona oprema', 'Ispravno', 'Vodeno kupatilo sa termostatom za preciznu kontrolu temperature.', 7);
+INSERT INTO `alat` VALUES (19, 'Termostat #19', 'Regulaciona oprema', 'Ispravno', 'Programabilni termostat sa opsegom od -20 do 120 stepeni.', 16);
+INSERT INTO `alat` VALUES (20, 'Vaga #20', 'Merna oprema', 'Ispravno', 'Analiticka vaga sa tacnoscu do 0.0001g.', 60);
+INSERT INTO `alat` VALUES (21, 'Termostat #21', 'Regulaciona oprema', 'Ispravno', 'Suvi blok termostat za epruvete.', 77);
+INSERT INTO `alat` VALUES (22, 'Autoklav #22', 'Sterilizaciona oprema', 'Ispravno', 'Brzi autoklav za hitnu sterilizaciju malih serija.', 79);
+INSERT INTO `alat` VALUES (23, 'Termostat #23', 'Regulaciona oprema', 'Ispravno', 'Vodeno kupatilo sa termostatom za preciznu kontrolu temperature.', 71);
+INSERT INTO `alat` VALUES (24, 'Vaga #24', 'Merna oprema', 'Ispravno', 'Analiticka vaga sa tacnoscu do 0.0001g.', 96);
+INSERT INTO `alat` VALUES (25, 'Vaga #25', 'Merna oprema', 'Ispravno', 'Tehnicka vaga za svakodnevno merenje uzoraka.', 34);
+INSERT INTO `alat` VALUES (26, 'PCR masina #26', 'Molekularna oprema', 'Ispravno', 'Digitalni PCR sistem za precizna merenja.', 36);
+INSERT INTO `alat` VALUES (27, 'Termostat #27', 'Regulaciona oprema', 'Ispravno', 'Vodeno kupatilo sa termostatom za preciznu kontrolu temperature.', 81);
+INSERT INTO `alat` VALUES (28, 'PCR masina #28', 'Molekularna oprema', 'Ispravno', 'Standardni PCR termocikler za amplifikaciju gena.', 57);
+INSERT INTO `alat` VALUES (29, 'Centrifuga #29', 'Laboratorijska oprema', 'Ispravno', 'Refrigerisana centrifuga za termolabilne uzorke.', 37);
+INSERT INTO `alat` VALUES (30, 'PCR masina #30', 'Molekularna oprema', 'Ispravno', 'Standardni PCR termocikler za amplifikaciju gena.', 43);
+INSERT INTO `alat` VALUES (31, 'Autoklav #31', 'Sterilizaciona oprema', 'Ispravno', 'Industrijalni autoklav velikog kapaciteta.', 11);
+INSERT INTO `alat` VALUES (32, 'Spektrometar #32', 'Analiticka oprema', 'Ispravno', 'UV-Vis spektrometar za merenje apsorpcije svetlosti.', 30);
+INSERT INTO `alat` VALUES (33, 'pH metar #33', 'Merna oprema', 'Ispravno', 'Precizni pH metar za farmaceutsku upotrebu.', 20);
+INSERT INTO `alat` VALUES (34, 'PCR masina #34', 'Molekularna oprema', 'Ispravno', 'Real-time PCR uredjaj za kvantifikaciju DNK.', 54);
+INSERT INTO `alat` VALUES (35, 'pH metar #35', 'Merna oprema', 'Ispravno', 'Prenosni pH metar za terenski rad.', 70);
+INSERT INTO `alat` VALUES (36, 'Vaga #36', 'Merna oprema', 'Ispravno', 'Tehnicka vaga za svakodnevno merenje uzoraka.', 8);
+INSERT INTO `alat` VALUES (37, 'PCR masina #37', 'Molekularna oprema', 'Ispravno', 'Standardni PCR termocikler za amplifikaciju gena.', 50);
+INSERT INTO `alat` VALUES (38, 'ELISA citac #38', 'Dijagnosticka oprema', 'Ispravno', 'Multimod citac ploca za razlicite eseje.', 3);
+INSERT INTO `alat` VALUES (39, 'ELISA citac #39', 'Dijagnosticka oprema', 'Ispravno', 'Automatizovani ELISA sistem sa sipkaricom.', 62);
+INSERT INTO `alat` VALUES (40, 'Mikroskop #40', 'Opticka oprema', 'Ispravno', 'Stereo mikroskop za preparate, koristi se u rutinskim pregledima.', 39);
+INSERT INTO `alat` VALUES (41, 'pH metar #41', 'Merna oprema', 'Ispravno', 'Prenosni pH metar za terenski rad.', 69);
+INSERT INTO `alat` VALUES (42, 'Termostat #42', 'Regulaciona oprema', 'Ispravno', 'Suvi blok termostat za epruvete.', 29);
+INSERT INTO `alat` VALUES (43, 'Vaga #43', 'Merna oprema', 'Ispravno', 'Analiticka vaga sa tacnoscu do 0.0001g.', 35);
+INSERT INTO `alat` VALUES (44, 'pH metar #44', 'Merna oprema', 'Ispravno', 'Prenosni pH metar za terenski rad.', 4);
+INSERT INTO `alat` VALUES (45, 'pH metar #45', 'Merna oprema', 'Ispravno', 'Prenosni pH metar za terenski rad.', 86);
+INSERT INTO `alat` VALUES (46, 'pH metar #46', 'Merna oprema', 'Ispravno', 'Precizni pH metar za farmaceutsku upotrebu.', 22);
+INSERT INTO `alat` VALUES (47, 'Vaga #47', 'Merna oprema', 'Ispravno', 'Analiticka vaga sa tacnoscu do 0.0001g.', 80);
+INSERT INTO `alat` VALUES (48, 'Termostat #48', 'Regulaciona oprema', 'Ispravno', 'Programabilni termostat sa opsegom od -20 do 120 stepeni.', 51);
+INSERT INTO `alat` VALUES (49, 'ELISA citac #49', 'Dijagnosticka oprema', 'Ispravno', 'Multimod citac ploca za razlicite eseje.', 85);
+INSERT INTO `alat` VALUES (50, 'Mikroskop #50', 'Opticka oprema', 'Ispravno', 'Elektronski mikroskop visoke rezolucije, pogodan za analizu celijskih struktura.', 83);
+INSERT INTO `alat` VALUES (51, 'pH metar #51', 'Merna oprema', 'Ispravno', 'Digitalni pH metar sa automatskom kalibracijom.', 60);
+INSERT INTO `alat` VALUES (52, 'Spektrometar #52', 'Analiticka oprema', 'Ispravno', 'UV-Vis spektrometar za merenje apsorpcije svetlosti.', 34);
+INSERT INTO `alat` VALUES (53, 'pH metar #53', 'Merna oprema', 'Ispravno', 'Prenosni pH metar za terenski rad.', 28);
+INSERT INTO `alat` VALUES (54, 'Vaga #54', 'Merna oprema', 'Ispravno', 'Tehnicka vaga za svakodnevno merenje uzoraka.', 44);
+INSERT INTO `alat` VALUES (55, 'pH metar #55', 'Merna oprema', 'Ispravno', 'Prenosni pH metar za terenski rad.', 97);
+INSERT INTO `alat` VALUES (56, 'pH metar #56', 'Merna oprema', 'Ispravno', 'Prenosni pH metar za terenski rad.', 11);
+INSERT INTO `alat` VALUES (57, 'Vaga #57', 'Merna oprema', 'Ispravno', 'Analiticka vaga sa tacnoscu do 0.0001g.', 96);
+INSERT INTO `alat` VALUES (58, 'Termostat #58', 'Regulaciona oprema', 'Ispravno', 'Programabilni termostat sa opsegom od -20 do 120 stepeni.', 45);
+INSERT INTO `alat` VALUES (59, 'PCR masina #59', 'Molekularna oprema', 'Ispravno', 'Digitalni PCR sistem za precizna merenja.', 9);
+INSERT INTO `alat` VALUES (60, 'Mikroskop #60', 'Opticka oprema', 'Ispravno', 'Elektronski mikroskop visoke rezolucije, pogodan za analizu celijskih struktura.', 32);
+INSERT INTO `alat` VALUES (61, 'PCR masina #61', 'Molekularna oprema', 'Ispravno', 'Real-time PCR uredjaj za kvantifikaciju DNK.', 80);
+INSERT INTO `alat` VALUES (62, 'Spektrometar #62', 'Analiticka oprema', 'Ispravno', 'UV-Vis spektrometar za merenje apsorpcije svetlosti.', 17);
+INSERT INTO `alat` VALUES (63, 'Vaga #63', 'Merna oprema', 'Ispravno', 'Mikrovaga za ultramalih kolicina supstanci.', 15);
+INSERT INTO `alat` VALUES (64, 'ELISA citac #64', 'Dijagnosticka oprema', 'Ispravno', 'Mikrotitar ELISA citac za imunohemijska ispitivanja.', 60);
+INSERT INTO `alat` VALUES (65, 'Inkubator #65', 'Bioloska oprema', 'Ispravno', 'Mikrobiolo ki inkubator sa kontrolom temperature.', 22);
+INSERT INTO `alat` VALUES (66, 'ELISA citac #66', 'Dijagnosticka oprema', 'Ispravno', 'Multimod citac ploca za razlicite eseje.', 96);
+INSERT INTO `alat` VALUES (67, 'Centrifuga #67', 'Laboratorijska oprema', 'Ispravno', 'Visokobrzinska centrifuga za separaciju uzoraka krvi.', 40);
+INSERT INTO `alat` VALUES (68, 'Centrifuga #68', 'Laboratorijska oprema', 'Ispravno', 'Refrigerisana centrifuga za termolabilne uzorke.', 4);
+INSERT INTO `alat` VALUES (69, 'Inkubator #69', 'Bioloska oprema', 'Ispravno', 'Shake inkubator za bakterijske kulture.', 87);
+INSERT INTO `alat` VALUES (70, 'pH metar #70', 'Merna oprema', 'Ispravno', 'Prenosni pH metar za terenski rad.', 92);
+INSERT INTO `alat` VALUES (71, 'PCR masina #71', 'Molekularna oprema', 'Ispravno', 'Real-time PCR uredjaj za kvantifikaciju DNK.', 76);
+INSERT INTO `alat` VALUES (72, 'PCR masina #72', 'Molekularna oprema', 'Ispravno', 'Real-time PCR uredjaj za kvantifikaciju DNK.', 90);
+INSERT INTO `alat` VALUES (73, 'Inkubator #73', 'Bioloska oprema', 'Ispravno', 'Shake inkubator za bakterijske kulture.', 77);
+INSERT INTO `alat` VALUES (74, 'Centrifuga #74', 'Laboratorijska oprema', 'Ispravno', 'Refrigerisana centrifuga za termolabilne uzorke.', 6);
+INSERT INTO `alat` VALUES (75, 'Autoklav #75', 'Sterilizaciona oprema', 'Ispravno', 'Industrijalni autoklav velikog kapaciteta.', 55);
+INSERT INTO `alat` VALUES (76, 'Autoklav #76', 'Sterilizaciona oprema', 'Ispravno', 'Autoklav za sterilizaciju laboratorijskog pribora na 121 stepeni.', 65);
+INSERT INTO `alat` VALUES (77, 'Autoklav #77', 'Sterilizaciona oprema', 'Ispravno', 'Autoklav za sterilizaciju laboratorijskog pribora na 121 stepeni.', 54);
+INSERT INTO `alat` VALUES (78, 'Vaga #78', 'Merna oprema', 'Ispravno', 'Analiticka vaga sa tacnoscu do 0.0001g.', 56);
+INSERT INTO `alat` VALUES (79, 'Autoklav #79', 'Sterilizaciona oprema', 'Ispravno', 'Industrijalni autoklav velikog kapaciteta.', 59);
+INSERT INTO `alat` VALUES (80, 'Spektrometar #80', 'Analiticka oprema', 'Ispravno', 'Maseni spektrometar za identifikaciju jedinjenja.', 23);
+INSERT INTO `alat` VALUES (81, 'Termostat #81', 'Regulaciona oprema', 'Ispravno', 'Suvi blok termostat za epruvete.', 35);
+INSERT INTO `alat` VALUES (82, 'ELISA citac #82', 'Dijagnosticka oprema', 'Ispravno', 'Multimod citac ploca za razlicite eseje.', 100);
+INSERT INTO `alat` VALUES (83, 'Vaga #83', 'Merna oprema', 'Ispravno', 'Tehnicka vaga za svakodnevno merenje uzoraka.', 56);
+INSERT INTO `alat` VALUES (84, 'ELISA citac #84', 'Dijagnosticka oprema', 'Ispravno', 'Automatizovani ELISA sistem sa sipkaricom.', 42);
+INSERT INTO `alat` VALUES (85, 'PCR masina #85', 'Molekularna oprema', 'Ispravno', 'Real-time PCR uredjaj za kvantifikaciju DNK.', 36);
+INSERT INTO `alat` VALUES (86, 'Vaga #86', 'Merna oprema', 'Ispravno', 'Analiticka vaga sa tacnoscu do 0.0001g.', 97);
+INSERT INTO `alat` VALUES (87, 'Vaga #87', 'Merna oprema', 'Ispravno', 'Mikrovaga za ultramalih kolicina supstanci.', 79);
+INSERT INTO `alat` VALUES (88, 'pH metar #88', 'Merna oprema', 'Ispravno', 'Prenosni pH metar za terenski rad.', 4);
+INSERT INTO `alat` VALUES (89, 'Vaga #89', 'Merna oprema', 'Ispravno', 'Tehnicka vaga za svakodnevno merenje uzoraka.', 24);
+INSERT INTO `alat` VALUES (90, 'Vaga #90', 'Merna oprema', 'Ispravno', 'Analiticka vaga sa tacnoscu do 0.0001g.', 46);
+INSERT INTO `alat` VALUES (91, 'Inkubator #91', 'Bioloska oprema', 'Ispravno', 'Mikrobiolo ki inkubator sa kontrolom temperature.', 36);
+INSERT INTO `alat` VALUES (92, 'ELISA citac #92', 'Dijagnosticka oprema', 'Ispravno', 'Multimod citac ploca za razlicite eseje.', 36);
+INSERT INTO `alat` VALUES (93, 'Termostat #93', 'Regulaciona oprema', 'Ispravno', 'Programabilni termostat sa opsegom od -20 do 120 stepeni.', 67);
+INSERT INTO `alat` VALUES (94, 'PCR masina #94', 'Molekularna oprema', 'Ispravno', 'Real-time PCR uredjaj za kvantifikaciju DNK.', 31);
+INSERT INTO `alat` VALUES (95, 'pH metar #95', 'Merna oprema', 'Ispravno', 'Prenosni pH metar za terenski rad.', 72);
+INSERT INTO `alat` VALUES (96, 'PCR masina #96', 'Molekularna oprema', 'Ispravno', 'Digitalni PCR sistem za precizna merenja.', 61);
+INSERT INTO `alat` VALUES (97, 'Vaga #97', 'Merna oprema', 'Ispravno', 'Tehnicka vaga za svakodnevno merenje uzoraka.', 3);
+INSERT INTO `alat` VALUES (98, 'Centrifuga #98', 'Laboratorijska oprema', 'Ispravno', 'Mikro centrifuga za male zapremine uzoraka.', 29);
+INSERT INTO `alat` VALUES (99, 'pH metar #99', 'Merna oprema', 'Ispravno', 'Precizni pH metar za farmaceutsku upotrebu.', 32);
+INSERT INTO `alat` VALUES (100, 'Inkubator #100', 'Bioloska oprema', 'Ispravno', 'Shake inkubator za bakterijske kulture.', 75);
+INSERT INTO `alat` VALUES (101, 'Autoklav #101', 'Sterilizaciona oprema', 'Ispravno', 'Brzi autoklav za hitnu sterilizaciju malih serija.', 1);
+INSERT INTO `alat` VALUES (102, 'Termostat #102', 'Regulaciona oprema', 'Ispravno', 'Suvi blok termostat za epruvete.', 2);
+INSERT INTO `alat` VALUES (103, 'Autoklav #103', 'Sterilizaciona oprema', 'Ispravno', 'Brzi autoklav za hitnu sterilizaciju malih serija.', 5);
+INSERT INTO `alat` VALUES (104, 'Termostat #104', 'Regulaciona oprema', 'Ispravno', 'Vodeno kupatilo sa termostatom za preciznu kontrolu temperature.', 10);
+INSERT INTO `alat` VALUES (105, 'Autoklav #105', 'Sterilizaciona oprema', 'Ispravno', 'Industrijalni autoklav velikog kapaciteta.', 13);
+INSERT INTO `alat` VALUES (106, 'Vaga #106', 'Merna oprema', 'Ispravno', 'Tehnicka vaga za svakodnevno merenje uzoraka.', 14);
+INSERT INTO `alat` VALUES (107, 'Inkubator #107', 'Bioloska oprema', 'Ispravno', 'Mikrobiolo ki inkubator sa kontrolom temperature.', 18);
+INSERT INTO `alat` VALUES (108, 'PCR masina #108', 'Molekularna oprema', 'Ispravno', 'Real-time PCR uredjaj za kvantifikaciju DNK.', 21);
+INSERT INTO `alat` VALUES (109, 'PCR masina #109', 'Molekularna oprema', 'Ispravno', 'Standardni PCR termocikler za amplifikaciju gena.', 25);
+INSERT INTO `alat` VALUES (110, 'Centrifuga #110', 'Laboratorijska oprema', 'Ispravno', 'Refrigerisana centrifuga za termolabilne uzorke.', 26);
+INSERT INTO `alat` VALUES (111, 'Termostat #111', 'Regulaciona oprema', 'Ispravno', 'Suvi blok termostat za epruvete.', 27);
+INSERT INTO `alat` VALUES (112, 'Spektrometar #112', 'Analiticka oprema', 'Ispravno', 'UV-Vis spektrometar za merenje apsorpcije svetlosti.', 33);
+INSERT INTO `alat` VALUES (113, 'PCR masina #113', 'Molekularna oprema', 'Ispravno', 'Digitalni PCR sistem za precizna merenja.', 38);
+INSERT INTO `alat` VALUES (114, 'Vaga #114', 'Merna oprema', 'Ispravno', 'Tehnicka vaga za svakodnevno merenje uzoraka.', 41);
+INSERT INTO `alat` VALUES (115, 'ELISA citac #115', 'Dijagnosticka oprema', 'Ispravno', 'Multimod citac ploca za razlicite eseje.', 47);
+INSERT INTO `alat` VALUES (116, 'ELISA citac #116', 'Dijagnosticka oprema', 'Ispravno', 'Automatizovani ELISA sistem sa sipkaricom.', 48);
+INSERT INTO `alat` VALUES (117, 'Centrifuga #117', 'Laboratorijska oprema', 'Ispravno', 'Visokobrzinska centrifuga za separaciju uzoraka krvi.', 49);
+INSERT INTO `alat` VALUES (118, 'Inkubator #118', 'Bioloska oprema', 'Ispravno', 'CO2 inkubator za kultivaciju celijkih linija.', 53);
+INSERT INTO `alat` VALUES (119, 'Autoklav #119', 'Sterilizaciona oprema', 'Ispravno', 'Autoklav za sterilizaciju laboratorijskog pribora na 121 stepeni.', 58);
+INSERT INTO `alat` VALUES (120, 'Inkubator #120', 'Bioloska oprema', 'Ispravno', 'CO2 inkubator za kultivaciju celijkih linija.', 63);
+INSERT INTO `alat` VALUES (121, 'Termostat #121', 'Regulaciona oprema', 'Ispravno', 'Programabilni termostat sa opsegom od -20 do 120 stepeni.', 64);
+INSERT INTO `alat` VALUES (122, 'Inkubator #122', 'Bioloska oprema', 'Ispravno', 'CO2 inkubator za kultivaciju celijkih linija.', 66);
+INSERT INTO `alat` VALUES (123, 'Mikroskop #123', 'Opticka oprema', 'Ispravno', 'Fluorescencni mikroskop za obelezene uzorke.', 68);
+INSERT INTO `alat` VALUES (124, 'Inkubator #124', 'Bioloska oprema', 'Ispravno', 'Shake inkubator za bakterijske kulture.', 73);
+INSERT INTO `alat` VALUES (125, 'Spektrometar #125', 'Analiticka oprema', 'Ispravno', 'Infracrveni spektrometar za analizu molekularne strukture.', 74);
+INSERT INTO `alat` VALUES (126, 'Vaga #126', 'Merna oprema', 'Ispravno', 'Analiticka vaga sa tacnoscu do 0.0001g.', 78);
+INSERT INTO `alat` VALUES (127, 'Mikroskop #127', 'Opticka oprema', 'Ispravno', 'Fluorescencni mikroskop za obelezene uzorke.', 82);
+INSERT INTO `alat` VALUES (128, 'Inkubator #128', 'Bioloska oprema', 'Ispravno', 'Mikrobiolo ki inkubator sa kontrolom temperature.', 88);
+INSERT INTO `alat` VALUES (129, 'Vaga #129', 'Merna oprema', 'Ispravno', 'Tehnicka vaga za svakodnevno merenje uzoraka.', 89);
+INSERT INTO `alat` VALUES (130, 'Autoklav #130', 'Sterilizaciona oprema', 'Ispravno', 'Autoklav za sterilizaciju laboratorijskog pribora na 121 stepeni.', 91);
+INSERT INTO `alat` VALUES (131, 'Mikroskop #131', 'Opticka oprema', 'Ispravno', 'Stereo mikroskop za preparate, koristi se u rutinskim pregledima.', 93);
+INSERT INTO `alat` VALUES (132, 'Vaga #132', 'Merna oprema', 'Ispravno', 'Analiticka vaga sa tacnoscu do 0.0001g.', 94);
+INSERT INTO `alat` VALUES (133, 'Centrifuga #133', 'Laboratorijska oprema', 'Ispravno', 'Mikro centrifuga za male zapremine uzoraka.', 95);
+INSERT INTO `alat` VALUES (134, 'Vaga #134', 'Merna oprema', 'Ispravno', 'Analiticka vaga sa tacnoscu do 0.0001g.', 98);
 
+-- -----------------------------------------------------
+-- istrazivac
+-- -----------------------------------------------------
+INSERT INTO `istrazivac` VALUES (1, 'Vladimir', 'Popovic', 'vladimir.popovic1@nauka.rs', 'Redovni profesor', 'Neurologija', 'Dr vet', '7 godina iskustva u klinickim istrazivanjima');
+INSERT INTO `istrazivac` VALUES (2, 'Petar', 'Filipovic', 'petar.filipovic2@nauka.rs', 'Redovni profesor', 'Farmacija', 'Dr med', '4 godine na medjunarodnim projektima');
+INSERT INTO `istrazivac` VALUES (3, 'Nina', 'Pavlovic', 'nina.pavlovic3@nauka.rs', 'Naucni saradnik', 'Neurologija', 'MSc i PhD', '15 godina rada na Medicinskom fakultetu');
+INSERT INTO `istrazivac` VALUES (4, 'Lazar', 'Bojic', 'lazar.bojic4@nauka.rs', 'Asistent', 'Medicina', 'Dr med', '15 godina rada na Medicinskom fakultetu');
+INSERT INTO `istrazivac` VALUES (5, 'Nenad', 'Peric', 'nenad.peric5@nauka.rs', 'Istrazivac', 'Psihologija', 'MSc', '12 godina u farmaceutskoj industriji');
+INSERT INTO `istrazivac` VALUES (6, 'Dejan', 'Pavlovic', 'dejan.pavlovic6@nauka.rs', 'Vanredni profesor', 'Neurologija', 'BSc i Spec', '15 godina rada na Medicinskom fakultetu');
+INSERT INTO `istrazivac` VALUES (7, 'Zoran', 'Djordjevic', 'zoran.djordjevic7@nauka.rs', 'Vanredni profesor', 'Informatika', 'BSc i Spec', '7 godina iskustva u klinickim istrazivanjima');
+INSERT INTO `istrazivac` VALUES (8, 'Slobodan', 'Ristic', 'slobodan.ristic8@nauka.rs', 'Docent', 'Medicina', 'MSc i PhD', '7 godina iskustva u klinickim istrazivanjima');
+INSERT INTO `istrazivac` VALUES (9, 'Vladimir', 'Stojanovic', 'vladimir.stojanovic9@nauka.rs', 'Redovni profesor', 'Biologija', 'MSc', '3 godine rada u akademskom okruzenju');
+INSERT INTO `istrazivac` VALUES (10, 'Aleksandar', 'Mitrovic', 'aleksandar.mitrovic10@nauka.rs', 'Vanredni profesor', 'Neurologija', 'Dr vet', 'Preko 20 godina u naucno-istrazivackom radu');
+INSERT INTO `istrazivac` VALUES (11, 'Ivan', 'Arsenic', 'ivan.arsenic11@nauka.rs', 'Naucni saradnik', 'Farmacija', 'Dr vet', '4 godine na medjunarodnim projektima');
+INSERT INTO `istrazivac` VALUES (12, 'Nina', 'Nikolic', 'nina.nikolic12@nauka.rs', 'Docent', 'Hemija', 'MSc i PhD', '9 godina u oblasti bioinformatike');
+INSERT INTO `istrazivac` VALUES (13, 'Dunja', 'Stojanovic', 'dunja.stojanovic13@nauka.rs', 'Asistent', 'Fizika', 'Dr med', '6 godina u laboratorijskoj dijagnostici');
+INSERT INTO `istrazivac` VALUES (14, 'Slobodan', 'Jovanovic', 'slobodan.jovanovic14@nauka.rs', 'Asistent', 'Biologija', 'BSc i Spec', '4 godine na medjunarodnim projektima');
+INSERT INTO `istrazivac` VALUES (15, 'Dragana', 'Stankovic', 'dragana.stankovic15@nauka.rs', 'Docent', 'Farmacija', 'BSc i Spec', '7 godina iskustva u klinickim istrazivanjima');
+INSERT INTO `istrazivac` VALUES (16, 'Katarina', 'Milosevic', 'katarina.milosevic16@nauka.rs', 'Naucni saradnik', 'Genetika', 'MSc', '12 godina u farmaceutskoj industriji');
+INSERT INTO `istrazivac` VALUES (17, 'Tijana', 'Arsenic', 'tijana.arsenic17@nauka.rs', 'Visi naucni saradnik', 'Informatika', 'MSc i PhD', '4 godine na medjunarodnim projektima');
+INSERT INTO `istrazivac` VALUES (18, 'Ivan', 'Nikolic', 'ivan.nikolic18@nauka.rs', 'Naucni saradnik', 'Informatika', 'Spec med', '7 godina iskustva u klinickim istrazivanjima');
+INSERT INTO `istrazivac` VALUES (19, 'Teodora', 'Jovic', 'teodora.jovic19@nauka.rs', 'Vanredni profesor', 'Psihologija', 'BSc i Spec', '8 godina iskustva u molekularnoj biologiji');
+INSERT INTO `istrazivac` VALUES (20, 'Dragan', 'Todorovic', 'dragan.todorovic20@nauka.rs', 'Naucni saradnik', 'Neurologija', 'BSc i Spec', '6 godina u laboratorijskoj dijagnostici');
+INSERT INTO `istrazivac` VALUES (21, 'Jelena', 'Ilic', 'jelena.ilic21@nauka.rs', 'Naucni saradnik', 'Psihologija', 'PhD', '15 godina rada na Medicinskom fakultetu');
+INSERT INTO `istrazivac` VALUES (22, 'Sara', 'Markovic', 'sara.markovic22@nauka.rs', 'Asistent', 'Neurologija', 'Dr med', '9 godina u oblasti bioinformatike');
+INSERT INTO `istrazivac` VALUES (23, 'Aleksandar', 'Filipovic', 'aleksandar.filipovic23@nauka.rs', 'Asistent', 'Psihologija', 'MSc i PhD', '7 godina iskustva u klinickim istrazivanjima');
+INSERT INTO `istrazivac` VALUES (24, 'Petar', 'Pavlovic', 'petar.pavlovic24@nauka.rs', 'Asistent', 'Biologija', 'BSc i Spec', '9 godina u oblasti bioinformatike');
+INSERT INTO `istrazivac` VALUES (25, 'Teodora', 'Arsenic', 'teodora.arsenic25@nauka.rs', 'Naucni saradnik', 'Farmacija', 'BSc i Spec', 'Preko 20 godina u naucno-istrazivackom radu');
+INSERT INTO `istrazivac` VALUES (26, 'Ivan', 'Filipovic', 'ivan.filipovic26@nauka.rs', 'Istrazivac', 'Farmacija', 'Dr med', '10 godina specijalizacije u onkologiji');
+INSERT INTO `istrazivac` VALUES (27, 'Nikola', 'Stojanovic', 'nikola.stojanovic27@nauka.rs', 'Redovni profesor', 'Farmacija', 'Spec med', '4 godine na medjunarodnim projektima');
+INSERT INTO `istrazivac` VALUES (28, 'Ana', 'Djordjevic', 'ana.djordjevic28@nauka.rs', 'Vanredni profesor', 'Informatika', 'BSc i Spec', '12 godina u farmaceutskoj industriji');
+INSERT INTO `istrazivac` VALUES (29, 'Isidora', 'Lazarevic', 'isidora.lazarevic29@nauka.rs', 'Naucni saradnik', 'Genetika', 'MSc i PhD', 'Preko 20 godina u naucno-istrazivackom radu');
+INSERT INTO `istrazivac` VALUES (30, 'Bojana', 'Arsenic', 'bojana.arsenic30@nauka.rs', 'Istrazivac', 'Neurologija', 'MSc i PhD', '5 godina postdoktorskog istrazivanja');
+INSERT INTO `istrazivac` VALUES (31, 'Jelena', 'Savic', 'jelena.savic31@nauka.rs', 'Vanredni profesor', 'Ekologija', 'MSc i PhD', '8 godina iskustva u molekularnoj biologiji');
+INSERT INTO `istrazivac` VALUES (32, 'Djordje', 'Petrovic', 'djordje.petrovic32@nauka.rs', 'Istrazivac', 'Psihologija', 'Spec med', '7 godina iskustva u klinickim istrazivanjima');
+INSERT INTO `istrazivac` VALUES (33, 'Ivana', 'Todorovic', 'ivana.todorovic33@nauka.rs', 'Visi naucni saradnik', 'Hemija', 'PhD', '8 godina iskustva u molekularnoj biologiji');
+INSERT INTO `istrazivac` VALUES (34, 'Nikola', 'Lazarevic', 'nikola.lazarevic34@nauka.rs', 'Redovni profesor', 'Informatika', 'Spec med', '10 godina specijalizacije u onkologiji');
+INSERT INTO `istrazivac` VALUES (35, 'Milica', 'Savic', 'milica.savic35@nauka.rs', 'Redovni profesor', 'Psihologija', 'MSc i PhD', '2 godine u privatnom sektoru i 4 u nauci');
+INSERT INTO `istrazivac` VALUES (36, 'Isidora', 'Petrovic', 'isidora.petrovic36@nauka.rs', 'Docent', 'Fizika', 'Dr med', '6 godina u laboratorijskoj dijagnostici');
+INSERT INTO `istrazivac` VALUES (37, 'Tamara', 'Bojic', 'tamara.bojic37@nauka.rs', 'Asistent', 'Farmacija', 'MSc', '6 godina u laboratorijskoj dijagnostici');
+INSERT INTO `istrazivac` VALUES (38, 'Ivan', 'Stankovic', 'ivan.stankovic38@nauka.rs', 'Vanredni profesor', 'Informatika', 'BSc', '3 godine rada u akademskom okruzenju');
+INSERT INTO `istrazivac` VALUES (39, 'Jelena', 'Djordjevic', 'jelena.djordjevic39@nauka.rs', 'Naucni saradnik', 'Genetika', 'MSc i PhD', '12 godina u farmaceutskoj industriji');
+INSERT INTO `istrazivac` VALUES (40, 'Srdjan', 'Milosevic', 'srdjan.milosevic40@nauka.rs', 'Docent', 'Biologija', 'PhD', '12 godina u farmaceutskoj industriji');
+INSERT INTO `istrazivac` VALUES (41, 'Lazar', 'Kovacevic', 'lazar.kovacevic41@nauka.rs', 'Docent', 'Medicina', 'BSc i Spec', '10 godina specijalizacije u onkologiji');
+INSERT INTO `istrazivac` VALUES (42, 'Zoran', 'Pavlovic', 'zoran.pavlovic42@nauka.rs', 'Vanredni profesor', 'Informatika', 'BSc i Spec', '15 godina rada na Medicinskom fakultetu');
+INSERT INTO `istrazivac` VALUES (43, 'Ivan', 'Djordjevic', 'ivan.djordjevic43@nauka.rs', 'Vanredni profesor', 'Psihologija', 'PhD', '7 godina iskustva u klinickim istrazivanjima');
+INSERT INTO `istrazivac` VALUES (44, 'Katarina', 'Jovanovic', 'katarina.jovanovic44@nauka.rs', 'Naucni saradnik', 'Farmacija', 'Dr vet', 'Preko 20 godina u naucno-istrazivackom radu');
+INSERT INTO `istrazivac` VALUES (45, 'Bojana', 'Kovacevic', 'bojana.kovacevic45@nauka.rs', 'Redovni profesor', 'Ekologija', 'MSc', '5 godina postdoktorskog istrazivanja');
+INSERT INTO `istrazivac` VALUES (46, 'Lena', 'Vukovic', 'lena.vukovic46@nauka.rs', 'Docent', 'Informatika', 'Dr vet', '3 godine rada u akademskom okruzenju');
+INSERT INTO `istrazivac` VALUES (47, 'Dragana', 'Jovic', 'dragana.jovic47@nauka.rs', 'Docent', 'Hemija', 'BSc i Spec', '15 godina rada na Medicinskom fakultetu');
+INSERT INTO `istrazivac` VALUES (48, 'Lazar', 'Vukovic', 'lazar.vukovic48@nauka.rs', 'Istrazivac', 'Medicina', 'Dr vet', '6 godina u laboratorijskoj dijagnostici');
+INSERT INTO `istrazivac` VALUES (49, 'Petar', 'Ristic', 'petar.ristic49@nauka.rs', 'Vanredni profesor', 'Hemija', 'Dr vet', 'Preko 20 godina u naucno-istrazivackom radu');
+INSERT INTO `istrazivac` VALUES (50, 'Nemanja', 'Vukovic', 'nemanja.vukovic50@nauka.rs', 'Vanredni profesor', 'Biologija', 'MSc', '15 godina rada na Medicinskom fakultetu');
+INSERT INTO `istrazivac` VALUES (51, 'Tijana', 'Stankovic', 'tijana.stankovic51@nauka.rs', 'Istrazivac', 'Biologija', 'Spec med', '4 godine na medjunarodnim projektima');
+INSERT INTO `istrazivac` VALUES (52, 'Sanja', 'Stojanovic', 'sanja.stojanovic52@nauka.rs', 'Redovni profesor', 'Ekologija', 'Dr vet', '9 godina u oblasti bioinformatike');
+INSERT INTO `istrazivac` VALUES (53, 'Ivana', 'Pavlovic', 'ivana.pavlovic53@nauka.rs', 'Asistent', 'Biologija', 'Dr med', '6 godina u laboratorijskoj dijagnostici');
+INSERT INTO `istrazivac` VALUES (54, 'Isidora', 'Vukovic', 'isidora.vukovic54@nauka.rs', 'Asistent', 'Farmacija', 'BSc', '15 godina rada na Medicinskom fakultetu');
+INSERT INTO `istrazivac` VALUES (55, 'Ivan', 'Vukovic', 'ivan.vukovic55@nauka.rs', 'Vanredni profesor', 'Informatika', 'MSc i PhD', '6 godina u laboratorijskoj dijagnostici');
+INSERT INTO `istrazivac` VALUES (56, 'Ivana', 'Lukic', 'ivana.lukic56@nauka.rs', 'Istrazivac', 'Ekologija', 'BSc', '10 godina specijalizacije u onkologiji');
+INSERT INTO `istrazivac` VALUES (57, 'Dunja', 'Peric', 'dunja.peric57@nauka.rs', 'Vanredni profesor', 'Fizika', 'BSc i Spec', '9 godina u oblasti bioinformatike');
+INSERT INTO `istrazivac` VALUES (58, 'Tijana', 'Markovic', 'tijana.markovic58@nauka.rs', 'Istrazivac', 'Hemija', 'BSc', '15 godina rada na Medicinskom fakultetu');
+INSERT INTO `istrazivac` VALUES (59, 'Ivana', 'Markovic', 'ivana.markovic59@nauka.rs', 'Istrazivac', 'Psihologija', 'PhD', '8 godina iskustva u molekularnoj biologiji');
+INSERT INTO `istrazivac` VALUES (60, 'Katarina', 'Lukic', 'katarina.lukic60@nauka.rs', 'Vanredni profesor', 'Psihologija', 'MSc i PhD', '10 godina specijalizacije u onkologiji');
+INSERT INTO `istrazivac` VALUES (61, 'Dejan', 'Ristic', 'dejan.ristic61@nauka.rs', 'Asistent', 'Ekologija', 'MSc i PhD', '15 godina rada na Medicinskom fakultetu');
+INSERT INTO `istrazivac` VALUES (62, 'Bojan', 'Ilic', 'bojan.ilic62@nauka.rs', 'Visi naucni saradnik', 'Ekologija', 'Dr med', '2 godine u privatnom sektoru i 4 u nauci');
+INSERT INTO `istrazivac` VALUES (63, 'Bojan', 'Filipovic', 'bojan.filipovic63@nauka.rs', 'Vanredni profesor', 'Genetika', 'BSc', '8 godina iskustva u molekularnoj biologiji');
+INSERT INTO `istrazivac` VALUES (64, 'Bojana', 'Markovic', 'bojana.markovic64@nauka.rs', 'Redovni profesor', 'Ekologija', 'MSc', '6 godina u laboratorijskoj dijagnostici');
+INSERT INTO `istrazivac` VALUES (65, 'Lazar', 'Jovic', 'lazar.jovic65@nauka.rs', 'Asistent', 'Genetika', 'Dr med', '12 godina u farmaceutskoj industriji');
+INSERT INTO `istrazivac` VALUES (66, 'Nikola', 'Simic', 'nikola.simic66@nauka.rs', 'Docent', 'Medicina', 'Dr med', '5 godina postdoktorskog istrazivanja');
+INSERT INTO `istrazivac` VALUES (67, 'Maja', 'Mitrovic', 'maja.mitrovic67@nauka.rs', 'Asistent', 'Informatika', 'PhD', '12 godina u farmaceutskoj industriji');
+INSERT INTO `istrazivac` VALUES (68, 'Sanja', 'Markovic', 'sanja.markovic68@nauka.rs', 'Vanredni profesor', 'Hemija', 'PhD', '3 godine rada u akademskom okruzenju');
+INSERT INTO `istrazivac` VALUES (69, 'Tamara', 'Jovanovic', 'tamara.jovanovic69@nauka.rs', 'Naucni saradnik', 'Hemija', 'PhD', '15 godina rada na Medicinskom fakultetu');
+INSERT INTO `istrazivac` VALUES (70, 'Vladimir', 'Bojic', 'vladimir.bojic70@nauka.rs', 'Visi naucni saradnik', 'Psihologija', 'MSc', '9 godina u oblasti bioinformatike');
+INSERT INTO `istrazivac` VALUES (71, 'Djordje', 'Pavlovic', 'djordje.pavlovic71@nauka.rs', 'Redovni profesor', 'Genetika', 'MSc', 'Preko 20 godina u naucno-istrazivackom radu');
+INSERT INTO `istrazivac` VALUES (72, 'Lazar', 'Petrovic', 'lazar.petrovic72@nauka.rs', 'Vanredni profesor', 'Psihologija', 'Dr vet', 'Preko 20 godina u naucno-istrazivackom radu');
+INSERT INTO `istrazivac` VALUES (73, 'Stefan', 'Lazarevic', 'stefan.lazarevic73@nauka.rs', 'Redovni profesor', 'Farmacija', 'MSc i PhD', '6 godina u laboratorijskoj dijagnostici');
+INSERT INTO `istrazivac` VALUES (74, 'Djordje', 'Arsenic', 'djordje.arsenic74@nauka.rs', 'Visi naucni saradnik', 'Fizika', 'MSc', '2 godine u privatnom sektoru i 4 u nauci');
+INSERT INTO `istrazivac` VALUES (75, 'Nikola', 'Popovic', 'nikola.popovic75@nauka.rs', 'Naucni saradnik', 'Neurologija', 'Spec med', '8 godina iskustva u molekularnoj biologiji');
+INSERT INTO `istrazivac` VALUES (76, 'Nina', 'Todorovic', 'nina.todorovic76@nauka.rs', 'Docent', 'Farmacija', 'MSc', '9 godina u oblasti bioinformatike');
+INSERT INTO `istrazivac` VALUES (77, 'Milos', 'Bojic', 'milos.bojic77@nauka.rs', 'Redovni profesor', 'Medicina', 'MSc i PhD', 'Preko 20 godina u naucno-istrazivackom radu');
+INSERT INTO `istrazivac` VALUES (78, 'Dejan', 'Savic', 'dejan.savic78@nauka.rs', 'Redovni profesor', 'Ekologija', 'MSc i PhD', '8 godina iskustva u molekularnoj biologiji');
+INSERT INTO `istrazivac` VALUES (79, 'Uros', 'Milosevic', 'uros.milosevic79@nauka.rs', 'Naucni saradnik', 'Informatika', 'Spec med', '12 godina u farmaceutskoj industriji');
+INSERT INTO `istrazivac` VALUES (80, 'Milica', 'Nikolic', 'milica.nikolic80@nauka.rs', 'Redovni profesor', 'Fizika', 'MSc', '8 godina iskustva u molekularnoj biologiji');
+INSERT INTO `istrazivac` VALUES (81, 'Bojan', 'Popovic', 'bojan.popovic81@nauka.rs', 'Docent', 'Hemija', 'Spec med', '6 godina u laboratorijskoj dijagnostici');
+INSERT INTO `istrazivac` VALUES (82, 'Dejan', 'Vukovic', 'dejan.vukovic82@nauka.rs', 'Redovni profesor', 'Farmacija', 'BSc', '15 godina rada na Medicinskom fakultetu');
+INSERT INTO `istrazivac` VALUES (83, 'Katarina', 'Markovic', 'katarina.markovic83@nauka.rs', 'Docent', 'Psihologija', 'Dr med', '12 godina u farmaceutskoj industriji');
+INSERT INTO `istrazivac` VALUES (84, 'Tamara', 'Markovic', 'tamara.markovic84@nauka.rs', 'Naucni saradnik', 'Psihologija', 'Spec med', '7 godina iskustva u klinickim istrazivanjima');
+INSERT INTO `istrazivac` VALUES (85, 'Lena', 'Peric', 'lena.peric85@nauka.rs', 'Redovni profesor', 'Farmacija', 'BSc', '10 godina specijalizacije u onkologiji');
+INSERT INTO `istrazivac` VALUES (86, 'Ana', 'Stankovic', 'ana.stankovic86@nauka.rs', 'Naucni saradnik', 'Informatika', 'Spec med', '2 godine u privatnom sektoru i 4 u nauci');
+INSERT INTO `istrazivac` VALUES (87, 'Nenad', 'Popovic', 'nenad.popovic87@nauka.rs', 'Docent', 'Farmacija', 'MSc', '12 godina u farmaceutskoj industriji');
+INSERT INTO `istrazivac` VALUES (88, 'Nikola', 'Bojic', 'nikola.bojic88@nauka.rs', 'Docent', 'Medicina', 'MSc i PhD', '8 godina iskustva u molekularnoj biologiji');
+INSERT INTO `istrazivac` VALUES (89, 'Marija', 'Stankovic', 'marija.stankovic89@nauka.rs', 'Naucni saradnik', 'Informatika', 'Spec med', '10 godina specijalizacije u onkologiji');
+INSERT INTO `istrazivac` VALUES (90, 'Stefan', 'Popovic', 'stefan.popovic90@nauka.rs', 'Istrazivac', 'Neurologija', 'BSc', '6 godina u laboratorijskoj dijagnostici');
+INSERT INTO `istrazivac` VALUES (91, 'Slobodan', 'Pavlovic', 'slobodan.pavlovic91@nauka.rs', 'Vanredni profesor', 'Farmacija', 'BSc i Spec', '10 godina specijalizacije u onkologiji');
+INSERT INTO `istrazivac` VALUES (92, 'Tijana', 'Stojanovic', 'tijana.stojanovic92@nauka.rs', 'Istrazivac', 'Psihologija', 'MSc', '2 godine u privatnom sektoru i 4 u nauci');
+INSERT INTO `istrazivac` VALUES (93, 'Ivana', 'Djordjevic', 'ivana.djordjevic93@nauka.rs', 'Vanredni profesor', 'Neurologija', 'BSc i Spec', '4 godine na medjunarodnim projektima');
+INSERT INTO `istrazivac` VALUES (94, 'Jelena', 'Peric', 'jelena.peric94@nauka.rs', 'Visi naucni saradnik', 'Neurologija', 'BSc', '3 godine rada u akademskom okruzenju');
+INSERT INTO `istrazivac` VALUES (95, 'Aleksandar', 'Ilic', 'aleksandar.ilic95@nauka.rs', 'Redovni profesor', 'Biologija', 'Dr vet', '15 godina rada na Medicinskom fakultetu');
+INSERT INTO `istrazivac` VALUES (96, 'Ivana', 'Jovic', 'ivana.jovic96@nauka.rs', 'Visi naucni saradnik', 'Farmacija', 'PhD', '12 godina u farmaceutskoj industriji');
+INSERT INTO `istrazivac` VALUES (97, 'Isidora', 'Arsenic', 'isidora.arsenic97@nauka.rs', 'Istrazivac', 'Psihologija', 'Spec med', '7 godina iskustva u klinickim istrazivanjima');
+INSERT INTO `istrazivac` VALUES (98, 'Jelena', 'Milosevic', 'jelena.milosevic98@nauka.rs', 'Asistent', 'Ekologija', 'MSc', '2 godine u privatnom sektoru i 4 u nauci');
+INSERT INTO `istrazivac` VALUES (99, 'Lena', 'Kovacevic', 'lena.kovacevic99@nauka.rs', 'Vanredni profesor', 'Farmacija', 'Dr vet', '7 godina iskustva u klinickim istrazivanjima');
+INSERT INTO `istrazivac` VALUES (100, 'Ana', 'Savic', 'ana.savic100@nauka.rs', 'Istrazivac', 'Neurologija', 'BSc i Spec', '9 godina u oblasti bioinformatike');
 
-INSERT INTO Resurs (id_resurs, naziv, tip, kolicina, opis)
-VALUES
-(1, 'Anketni formular', 'Papirni materijal', 500, 'Formular za prikupljanje odgovora pacijenata'),
-(2, 'Tablet uređaj', 'Elektronski resurs', 25, 'Uređaj za popunjavanje digitalnih testova'),
-(3, 'Slušalice', 'Oprema', 40, 'Slušalice za eksperimente sa audio stimulansima'),
-(4, 'Kartice sa slikama', 'Test materijal', 120, 'Vizuelni materijal za testove pamćenja i pažnje'),
-(5, 'Upitnik za procenu stresa', 'Psihološki upitnik', 300, 'Standardizovani upitnik za merenje nivoa stresa'),
-(6, 'Digitalni upitnik pažnje', 'Psihološki upitnik', 180, 'Upitnik za procenu pažnje i koncentracije kod pacijenata'),
-(7, 'Skala anksioznosti', 'Psihološki upitnik', 220, 'Standardizovana skala za merenje nivoa anksioznosti'),
-(8, 'Skala depresivnosti', 'Psihološki upitnik', 210, 'Materijal za procenu simptoma depresivnosti kod pacijenata'),
-(9, 'Test kratkoročnog pamćenja', 'Test materijal', 150, 'Materijal za ispitivanje kratkoročnog pamćenja'),
-(10, 'Test radne memorije', 'Test materijal', 160, 'Zadaci za merenje kapaciteta radne memorije'),
-(11, 'Kartice emocionalnih izraza', 'Vizuelni materijal', 300, 'Kartice sa izrazima lica za eksperimente emocija'),
-(12, 'Kartice neutralnih slika', 'Vizuelni materijal', 280, 'Slike neutralnog sadržaja za kontrolne uslove'),
-(13, 'Kartice stresnih scena', 'Vizuelni materijal', 240, 'Vizuelni stimulansi za ispitivanje reakcije na stres'),
-(14, 'Audio snimci govora', 'Audio materijal', 90, 'Snimci govora za eksperimente slušne percepcije'),
-(15, 'Audio snimci buke', 'Audio materijal', 85, 'Zvučni stimulansi za ispitivanje ometanja pažnje'),
-(16, 'Audio snimci muzike', 'Audio materijal', 70, 'Muzički stimulansi za istraživanje emocionalnih reakcija'),
-(17, 'Papirni test pažnje', 'Papirni materijal', 400, 'Papirna verzija testa za merenje selektivne pažnje'),
-(18, 'Papirni test pamćenja', 'Papirni materijal', 380, 'Papirni zadaci za procenu pamćenja kod ispitanika'),
-(19, 'Obrazac saglasnosti', 'Administrativni materijal', 600, 'Obrazac za pristanak pacijenta na učešće u eksperimentu'),
-(20, 'Obrazac demografskih podataka', 'Administrativni materijal', 500, 'Formular za unos osnovnih podataka o pacijentima'),
-(21, 'Olovke za testiranje', 'Kancelarijski materijal', 1000, 'Olovke koje pacijenti koriste pri rešavanju testova'),
-(22, 'Papir A4 za upitnike', 'Kancelarijski materijal', 2000, 'Papir za štampanje testova, anketa i formulara'),
-(23, 'Nalepnice sa šiframa', 'Administrativni materijal', 800, 'Nalepnice za anonimno označavanje pacijenata i testova'),
-(24, 'Kartoni za beleške', 'Kancelarijski materijal', 350, 'Kartoni za kratke beleške istraživača tokom sesije'),
-(25, 'Dosije pacijenta', 'Administrativni materijal', 250, 'Fascikla za čuvanje podataka i rezultata pacijenta'),
-(26, 'Lista za posmatranje', 'Papirni materijal', 300, 'Obrazac za beleženje ponašanja tokom eksperimenta'),
-(27, 'Skala raspoloženja', 'Psihološki upitnik', 260, 'Upitnik za procenu trenutnog emocionalnog stanja'),
-(28, 'Skala samoprocene stresa', 'Psihološki upitnik', 240, 'Skala za subjektivnu procenu stresa kod pacijenta'),
-(29, 'Upitnik motivacije', 'Psihološki upitnik', 190, 'Upitnik za ispitivanje nivoa motivacije ispitanika'),
-(30, 'Upitnik kvaliteta sna', 'Psihološki upitnik', 170, 'Upitnik za procenu navika i kvaliteta sna'),
-(31, 'Test brzine reakcije', 'Test materijal', 130, 'Materijal za merenje brzine reakcije na stimulus'),
-(32, 'Test vizuelne percepcije', 'Test materijal', 145, 'Zadaci za procenu vizuelne obrade i percepcije'),
-(33, 'Test verbalnog pamćenja', 'Test materijal', 155, 'Zadaci za ispitivanje pamćenja verbalnog materijala'),
-(34, 'Test prostorne orijentacije', 'Test materijal', 120, 'Materijal za proveru prostorne orijentacije pacijenta'),
-(35, 'Test emocionalnog prepoznavanja', 'Test materijal', 115, 'Zadaci za prepoznavanje emocija na licima'),
-(36, 'Test donošenja odluka', 'Test materijal', 125, 'Zadaci za analizu donošenja odluka pod pritiskom'),
-(37, 'Test koncentracije', 'Test materijal', 175, 'Materijal za merenje trajanja i stabilnosti koncentracije'),
-(38, 'Test pažnje sa ometanjem', 'Test materijal', 140, 'Zadaci za procenu pažnje uz prisustvo distraktora'),
-(39, 'Test logičkog zaključivanja', 'Test materijal', 135, 'Zadaci za merenje osnovnog logičkog zaključivanja'),
-(40, 'Test kognitivne fleksibilnosti', 'Test materijal', 110, 'Materijal za ispitivanje promene strategije rešavanja'),
-(41, 'Set neutralnih reči', 'Tekstualni materijal', 300, 'Lista neutralnih reči za kognitivne eksperimente'),
-(42, 'Set emocionalnih reči', 'Tekstualni materijal', 280, 'Lista reči sa emocionalnim značenjem'),
-(43, 'Set stresnih pojmova', 'Tekstualni materijal', 260, 'Lista pojmova za ispitivanje reakcije na stres'),
-(44, 'Set pozitivnih pojmova', 'Tekstualni materijal', 240, 'Lista pozitivnih reči za eksperimente raspoloženja'),
-(45, 'Set negativnih pojmova', 'Tekstualni materijal', 230, 'Lista negativnih reči za emocionalne zadatke'),
-(46, 'Kartice sa brojevima', 'Vizuelni materijal', 500, 'Kartice sa brojevima za zadatke pažnje i pamćenja'),
-(47, 'Kartice sa slovima', 'Vizuelni materijal', 500, 'Kartice sa slovima za kognitivne zadatke'),
-(48, 'Kartice sa simbolima', 'Vizuelni materijal', 450, 'Vizuelni simboli za testove percepcije'),
-(49, 'Kartice sa bojama', 'Vizuelni materijal', 420, 'Kartice različitih boja za zadatke klasifikacije'),
-(50, 'Kartice sa oblicima', 'Vizuelni materijal', 390, 'Geometrijski oblici za testove vizuelne obrade'),
-(51, 'Tablet olovka', 'Elektronski resurs', 35, 'Olovka za unos odgovora na tablet uređajima'),
-(52, 'Bežična tastatura', 'Elektronski resurs', 30, 'Tastatura za unos odgovora tokom digitalnih testova'),
-(53, 'Bežični miš', 'Elektronski resurs', 30, 'Miš za upravljanje digitalnim psihološkim testovima'),
-(54, 'USB memorija za podatke', 'Elektronski resurs', 60, 'Memorija za privremeno čuvanje podataka sesije'),
-(55, 'Memorijska kartica', 'Elektronski resurs', 50, 'Kartica za skladištenje audio i video materijala'),
-(56, 'Slušalice sa mikrofonom', 'Oprema', 45, 'Slušalice za zadatke sa govorom i audio stimulansima'),
-(57, 'Zaštitne navlake za slušalice', 'Potrošni materijal', 700, 'Higijenske navlake za višekratnu upotrebu slušalica'),
-(58, 'Podloga za pisanje', 'Kancelarijski materijal', 160, 'Podloga za popunjavanje papirnih testova'),
-(59, 'Fascikle za testove', 'Kancelarijski materijal', 280, 'Fascikle za grupisanje testova po sesijama'),
-(60, 'Koverte za anonimne rezultate', 'Administrativni materijal', 350, 'Koverte za čuvanje anonimnih rezultata pacijenata'),
-(61, 'Obrazac za povratne informacije', 'Papirni materijal', 320, 'Formular za komentare pacijenata nakon sesije'),
-(62, 'Obrazac za procenu umora', 'Psihološki upitnik', 210, 'Kratka skala za procenu umora pre i posle testa'),
-(63, 'Obrazac za procenu pažnje', 'Psihološki upitnik', 200, 'Upitnik za subjektivnu procenu pažnje'),
-(64, 'Obrazac za procenu emocija', 'Psihološki upitnik', 190, 'Upitnik za beleženje emocionalnog stanja'),
-(65, 'Obrazac za klinički intervju', 'Administrativni materijal', 170, 'Strukturisani formular za vođenje intervjua'),
-(66, 'Protokol eksperimenta', 'Administrativni materijal', 140, 'Dokument sa koracima sprovođenja eksperimenta'),
-(67, 'Uputstvo za pacijente', 'Papirni materijal', 500, 'Pisano uputstvo za učesnike pre početka sesije'),
-(68, 'Uputstvo za istraživače', 'Papirni materijal', 220, 'Dokument sa smernicama za izvođenje sesije'),
-(69, 'Lista prisustva', 'Administrativni materijal', 300, 'Spisak za evidentiranje prisustva pacijenata'),
-(70, 'Kontrolna lista sesije', 'Administrativni materijal', 250, 'Lista za proveru toka i završetka sesije'),
-(71, 'Skala emocionalnog intenziteta', 'Psihološki upitnik', 180, 'Skala za procenu jačine emocionalne reakcije'),
-(72, 'Skala socijalne anksioznosti', 'Psihološki upitnik', 160, 'Upitnik za procenu anksioznosti u socijalnim situacijama'),
-(73, 'Skala samopouzdanja', 'Psihološki upitnik', 155, 'Upitnik za merenje nivoa samopouzdanja'),
-(74, 'Skala impulsivnosti', 'Psihološki upitnik', 150, 'Skala za procenu impulsivnog ponašanja'),
-(75, 'Skala motivacije za učenje', 'Psihološki upitnik', 145, 'Upitnik za procenu akademske motivacije'),
-(76, 'Test asocijacija', 'Test materijal', 130, 'Materijal za ispitivanje verbalnih asocijacija'),
-(77, 'Test prepoznavanja obrazaca', 'Test materijal', 125, 'Zadaci za procenu sposobnosti uočavanja obrazaca'),
-(78, 'Test selektivne pažnje', 'Test materijal', 135, 'Zadaci za procenu selekcije relevantnih stimulusa'),
-(79, 'Test podeljene pažnje', 'Test materijal', 120, 'Zadaci za merenje pažnje u više paralelnih zadataka'),
-(80, 'Test emocionalne memorije', 'Test materijal', 115, 'Materijal za ispitivanje pamćenja emocionalnih sadržaja'),
-(81, 'Slike prirode', 'Vizuelni materijal', 260, 'Slike prirodnih scena za neutralne stimuluse'),
-(82, 'Slike urbanog okruženja', 'Vizuelni materijal', 250, 'Slike gradskog okruženja za vizuelne zadatke'),
-(83, 'Slike socijalnih situacija', 'Vizuelni materijal', 240, 'Prikazi socijalnih scena za procenu reakcija'),
-(84, 'Slike lica odraslih', 'Vizuelni materijal', 230, 'Fotografije lica za zadatke prepoznavanja emocija'),
-(85, 'Slike lica dece', 'Vizuelni materijal', 210, 'Fotografije dečjih lica za razvojne eksperimente'),
-(86, 'Snimci neutralnog tona', 'Audio materijal', 100, 'Audio zapisi neutralnog govornog tona'),
-(87, 'Snimci povišenog tona', 'Audio materijal', 95, 'Audio zapisi povišenog tona za emocionalne reakcije'),
-(88, 'Snimci smirujuće muzike', 'Audio materijal', 80, 'Muzički zapisi za smanjenje stresa tokom eksperimenata'),
-(89, 'Snimci iznenadnih zvukova', 'Audio materijal', 75, 'Kratki zvučni stimulansi za merenje reakcije'),
-(90, 'Snimci razgovora', 'Audio materijal', 70, 'Audio materijal za analizu razumevanja govora'),
-(91, 'Digitalna anketa raspoloženja', 'Digitalni materijal', 200, 'Digitalni obrazac za procenu raspoloženja'),
-(92, 'Digitalni test pažnje', 'Digitalni materijal', 190, 'Elektronski test za procenu pažnje i reakcije'),
-(93, 'Digitalni test pamćenja', 'Digitalni materijal', 185, 'Elektronski zadaci za procenu pamćenja'),
-(94, 'Digitalni upitnik stresa', 'Digitalni materijal', 175, 'Elektronski upitnik za procenu stresa'),
-(95, 'Digitalni obrazac saglasnosti', 'Digitalni materijal', 300, 'Elektronski formular za saglasnost pacijenata'),
-(96, 'Kartice za Stroop test', 'Test materijal', 220, 'Kartice sa bojama i rečima za Stroop zadatak'),
-(97, 'Materijal za pamćenje reči', 'Test materijal', 180, 'Liste reči za zadatke slobodnog prisećanja'),
-(98, 'Materijal za pažnju na detalje', 'Test materijal', 160, 'Vizuelni zadaci za uočavanje sitnih razlika'),
-(99, 'Materijal za reakciju na stres', 'Test materijal', 150, 'Kombinovani stimulansi za procenu stresne reakcije'),
-(100, 'Materijal za socijalnu procenu', 'Test materijal', 140, 'Zadaci za procenu socijalnog zaključivanja'),
-(101, 'Formular za završnu procenu', 'Papirni materijal', 260, 'Obrazac za završnu procenu pacijenta nakon sesije'),
-(102, 'Formular za beleške istraživača', 'Papirni materijal', 240, 'Obrazac za beleške tokom posmatranja pacijenta'),
-(103, 'Formular za neželjene reakcije', 'Administrativni materijal', 180, 'Dokument za evidentiranje nelagodnosti ili reakcija'),
-(104, 'Uputstvo za rešavanje testa', 'Papirni materijal', 420, 'Kratko uputstvo koje pacijent čita pre testa'),
-(105, 'Rezervni komplet testova', 'Test materijal', 100, 'Rezervni komplet psiholoških testova za dodatne sesije');
+-- -----------------------------------------------------
+-- izvodjac
+-- -----------------------------------------------------
+INSERT INTO `izvodjac` VALUES (1, 'Sertifikat za rad sa opasnim hemikalijama', 'Dozvola za sprovodjenje klinickih studija faze I');
+INSERT INTO `izvodjac` VALUES (2, 'Biobezbednosni sertifikat nivo 2', 'Dozvola za sprovodjenje klinickih studija faze I');
+INSERT INTO `izvodjac` VALUES (3, 'ISO 17025 akreditacija', 'Napredna dozvola za rad sa humanim uzorcima');
+INSERT INTO `izvodjac` VALUES (4, 'Sertifikat za klinicka istrazivanja EU', 'Napredna dozvola za rad sa humanim uzorcima');
+INSERT INTO `izvodjac` VALUES (5, 'Sertifikat za klinicka istrazivanja EU', 'Dozvola za sprovodjenje klinickih studija faze I');
+INSERT INTO `izvodjac` VALUES (6, 'Biobezbednosni sertifikat nivo 2', 'Osnovna dozvola za laboratorijska ispitivanja');
+INSERT INTO `izvodjac` VALUES (7, 'Nacionalni sertifikat za laboratorijska ispitivanja', 'Osnovna dozvola za laboratorijska ispitivanja');
+INSERT INTO `izvodjac` VALUES (8, 'ISO 17025 akreditacija', 'Osnovna dozvola za laboratorijska ispitivanja');
+INSERT INTO `izvodjac` VALUES (9, 'ISO 17025 akreditacija', 'Dozvola za sprovodjenje klinickih studija faze I');
+INSERT INTO `izvodjac` VALUES (10, 'Sertifikat za klinicka istrazivanja EU', 'Dozvola za sprovodjenje studija na zivotinjama');
+INSERT INTO `izvodjac` VALUES (11, 'GCP sertifikat (Good Clinical Practice)', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (12, 'Sertifikat za klinicka istrazivanja EU', 'Dozvola za sprovodjenje klinickih studija faze II i III');
+INSERT INTO `izvodjac` VALUES (13, 'Sertifikat za rad sa opasnim hemikalijama', 'Osnovna dozvola za laboratorijska ispitivanja');
+INSERT INTO `izvodjac` VALUES (14, 'Nacionalni sertifikat za laboratorijska ispitivanja', 'Dozvola za sprovodjenje studija na zivotinjama');
+INSERT INTO `izvodjac` VALUES (15, 'ISO 17025 akreditacija', 'Dozvola za sprovodjenje klinickih studija faze II i III');
+INSERT INTO `izvodjac` VALUES (16, 'GCP sertifikat (Good Clinical Practice)', 'Dozvola za sprovodjenje klinickih studija faze II i III');
+INSERT INTO `izvodjac` VALUES (17, 'Sertifikat za rad sa opasnim hemikalijama', 'Dozvola za sprovodjenje klinickih studija faze II i III');
+INSERT INTO `izvodjac` VALUES (18, 'ISO 17025 akreditacija', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (19, 'ISO 17025 akreditacija', 'Dozvola za sprovodjenje studija na zivotinjama');
+INSERT INTO `izvodjac` VALUES (20, 'GCP sertifikat (Good Clinical Practice)', 'Dozvola za sprovodjenje klinickih studija faze II i III');
+INSERT INTO `izvodjac` VALUES (21, 'Nacionalni sertifikat za laboratorijska ispitivanja', 'Napredna dozvola za rad sa humanim uzorcima');
+INSERT INTO `izvodjac` VALUES (22, 'Biobezbednosni sertifikat nivo 2', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (23, 'Sertifikat za klinicka istrazivanja EU', 'Napredna dozvola za rad sa humanim uzorcima');
+INSERT INTO `izvodjac` VALUES (24, 'Nacionalni sertifikat za laboratorijska ispitivanja', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (25, 'Nacionalni sertifikat za laboratorijska ispitivanja', 'Dozvola za sprovodjenje studija na zivotinjama');
+INSERT INTO `izvodjac` VALUES (26, 'Sertifikat za klinicka istrazivanja EU', 'Osnovna dozvola za laboratorijska ispitivanja');
+INSERT INTO `izvodjac` VALUES (27, 'Nacionalni sertifikat za laboratorijska ispitivanja', 'Osnovna dozvola za laboratorijska ispitivanja');
+INSERT INTO `izvodjac` VALUES (28, 'ISO 17025 akreditacija', 'Napredna dozvola za rad sa humanim uzorcima');
+INSERT INTO `izvodjac` VALUES (29, 'GCP sertifikat (Good Clinical Practice)', 'Napredna dozvola za rad sa humanim uzorcima');
+INSERT INTO `izvodjac` VALUES (30, 'Biobezbednosni sertifikat nivo 2', 'Dozvola za sprovodjenje studija na zivotinjama');
+INSERT INTO `izvodjac` VALUES (31, 'Sertifikat za rad sa opasnim hemikalijama', 'Osnovna dozvola za laboratorijska ispitivanja');
+INSERT INTO `izvodjac` VALUES (32, 'Sertifikat za klinicka istrazivanja EU', 'Dozvola za sprovodjenje klinickih studija faze I');
+INSERT INTO `izvodjac` VALUES (33, 'Sertifikat za rad sa opasnim hemikalijama', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (34, 'GCP sertifikat (Good Clinical Practice)', 'Osnovna dozvola za laboratorijska ispitivanja');
+INSERT INTO `izvodjac` VALUES (35, 'Biobezbednosni sertifikat nivo 2', 'Napredna dozvola za rad sa humanim uzorcima');
+INSERT INTO `izvodjac` VALUES (36, 'GCP sertifikat (Good Clinical Practice)', 'Dozvola za sprovodjenje klinickih studija faze I');
+INSERT INTO `izvodjac` VALUES (37, 'Sertifikat za rad sa opasnim hemikalijama', 'Osnovna dozvola za laboratorijska ispitivanja');
+INSERT INTO `izvodjac` VALUES (38, 'GCP sertifikat (Good Clinical Practice)', 'Dozvola za sprovodjenje studija na zivotinjama');
+INSERT INTO `izvodjac` VALUES (39, 'GCP sertifikat (Good Clinical Practice)', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (40, 'Sertifikat za klinicka istrazivanja EU', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (41, 'Biobezbednosni sertifikat nivo 2', 'Napredna dozvola za rad sa humanim uzorcima');
+INSERT INTO `izvodjac` VALUES (42, 'Sertifikat za klinicka istrazivanja EU', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (43, 'Nacionalni sertifikat za laboratorijska ispitivanja', 'Dozvola za sprovodjenje klinickih studija faze I');
+INSERT INTO `izvodjac` VALUES (44, 'Biobezbednosni sertifikat nivo 2', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (45, 'Nacionalni sertifikat za laboratorijska ispitivanja', 'Dozvola za sprovodjenje klinickih studija faze II i III');
+INSERT INTO `izvodjac` VALUES (46, 'Sertifikat za rad sa opasnim hemikalijama', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (47, 'Biobezbednosni sertifikat nivo 2', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (48, 'ISO 17025 akreditacija', 'Dozvola za sprovodjenje klinickih studija faze I');
+INSERT INTO `izvodjac` VALUES (49, 'Biobezbednosni sertifikat nivo 2', 'Dozvola za sprovodjenje klinickih studija faze I');
+INSERT INTO `izvodjac` VALUES (50, 'Sertifikat za rad sa opasnim hemikalijama', 'Dozvola za sprovodjenje studija na zivotinjama');
+INSERT INTO `izvodjac` VALUES (51, 'GCP sertifikat (Good Clinical Practice)', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (52, 'Nacionalni sertifikat za laboratorijska ispitivanja', 'Dozvola za sprovodjenje klinickih studija faze II i III');
+INSERT INTO `izvodjac` VALUES (53, 'GCP sertifikat (Good Clinical Practice)', 'Dozvola za sprovodjenje klinickih studija faze II i III');
+INSERT INTO `izvodjac` VALUES (54, 'Nacionalni sertifikat za laboratorijska ispitivanja', 'Napredna dozvola za rad sa humanim uzorcima');
+INSERT INTO `izvodjac` VALUES (55, 'Biobezbednosni sertifikat nivo 2', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (56, 'Sertifikat za klinicka istrazivanja EU', 'Specijalna dozvola za geneticka istrazivanja');
+INSERT INTO `izvodjac` VALUES (57, 'ISO 17025 akreditacija', 'Osnovna dozvola za laboratorijska ispitivanja');
+INSERT INTO `izvodjac` VALUES (58, 'Sertifikat za rad sa opasnim hemikalijama', 'Osnovna dozvola za laboratorijska ispitivanja');
+INSERT INTO `izvodjac` VALUES (59, 'Biobezbednosni sertifikat nivo 2', 'Napredna dozvola za rad sa humanim uzorcima');
+INSERT INTO `izvodjac` VALUES (60, 'Sertifikat za rad sa opasnim hemikalijama', 'Dozvola za sprovodjenje studija na zivotinjama');
 
+-- -----------------------------------------------------
+-- dizajner
+-- -----------------------------------------------------
+INSERT INTO `dizajner` VALUES (41, 'Dizajn opservacionih studija', 'Randomizacija i kontrola placebo efekta');
+INSERT INTO `dizajner` VALUES (42, 'Statisticki dizajn istrazivanja', 'Randomizacija i kontrola placebo efekta');
+INSERT INTO `dizajner` VALUES (43, 'Statisticki dizajn istrazivanja', 'Randomizacija i kontrola placebo efekta');
+INSERT INTO `dizajner` VALUES (44, 'Dizajn opservacionih studija', 'Biostatistika i modelovanje');
+INSERT INTO `dizajner` VALUES (45, 'Dizajn randomizovanih kontrolisanih studija', 'Kohorta i studije pracenja');
+INSERT INTO `dizajner` VALUES (46, 'Statisticki dizajn istrazivanja', 'Biostatistika i modelovanje');
+INSERT INTO `dizajner` VALUES (47, 'Dizajn opservacionih studija', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (48, 'Statisticki dizajn istrazivanja', 'Randomizacija i kontrola placebo efekta');
+INSERT INTO `dizajner` VALUES (49, 'Dizajn opservacionih studija', 'Biostatistika i modelovanje');
+INSERT INTO `dizajner` VALUES (50, 'Dizajn laboratorijskih protokola', 'Kohorta i studije pracenja');
+INSERT INTO `dizajner` VALUES (51, 'Statisticki dizajn istrazivanja', 'Biostatistika i modelovanje');
+INSERT INTO `dizajner` VALUES (52, 'Dizajn randomizovanih kontrolisanih studija', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (53, 'Dizajn opservacionih studija', 'Biostatistika i modelovanje');
+INSERT INTO `dizajner` VALUES (54, 'Eksperimentalni dizajn klinickih studija', 'Kohorta i studije pracenja');
+INSERT INTO `dizajner` VALUES (55, 'Dizajn opservacionih studija', 'Statisticka analiza i interpretacija podataka');
+INSERT INTO `dizajner` VALUES (56, 'Statisticki dizajn istrazivanja', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (57, 'Dizajn opservacionih studija', 'Randomizacija i kontrola placebo efekta');
+INSERT INTO `dizajner` VALUES (58, 'Dizajn randomizovanih kontrolisanih studija', 'Dizajn upitnika i mernih instrumenata');
+INSERT INTO `dizajner` VALUES (59, 'Statisticki dizajn istrazivanja', 'Randomizacija i kontrola placebo efekta');
+INSERT INTO `dizajner` VALUES (60, 'Statisticki dizajn istrazivanja', 'Kohorta i studije pracenja');
+INSERT INTO `dizajner` VALUES (61, 'Dizajn laboratorijskih protokola', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (62, 'Statisticki dizajn istrazivanja', 'Statisticka analiza i interpretacija podataka');
+INSERT INTO `dizajner` VALUES (63, 'Dizajn laboratorijskih protokola', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (64, 'Dizajn laboratorijskih protokola', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (65, 'Eksperimentalni dizajn klinickih studija', 'Kohorta i studije pracenja');
+INSERT INTO `dizajner` VALUES (66, 'Eksperimentalni dizajn klinickih studija', 'Dizajn upitnika i mernih instrumenata');
+INSERT INTO `dizajner` VALUES (67, 'Dizajn opservacionih studija', 'Biostatistika i modelovanje');
+INSERT INTO `dizajner` VALUES (68, 'Dizajn opservacionih studija', 'Randomizacija i kontrola placebo efekta');
+INSERT INTO `dizajner` VALUES (69, 'Statisticki dizajn istrazivanja', 'Dizajn upitnika i mernih instrumenata');
+INSERT INTO `dizajner` VALUES (70, 'Dizajn laboratorijskih protokola', 'Dizajn upitnika i mernih instrumenata');
+INSERT INTO `dizajner` VALUES (71, 'Dizajn randomizovanih kontrolisanih studija', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (72, 'Dizajn laboratorijskih protokola', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (73, 'Dizajn opservacionih studija', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (74, 'Dizajn randomizovanih kontrolisanih studija', 'Randomizacija i kontrola placebo efekta');
+INSERT INTO `dizajner` VALUES (75, 'Dizajn randomizovanih kontrolisanih studija', 'Kohorta i studije pracenja');
+INSERT INTO `dizajner` VALUES (76, 'Dizajn laboratorijskih protokola', 'Statisticka analiza i interpretacija podataka');
+INSERT INTO `dizajner` VALUES (77, 'Dizajn opservacionih studija', 'Kohorta i studije pracenja');
+INSERT INTO `dizajner` VALUES (78, 'Dizajn randomizovanih kontrolisanih studija', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (79, 'Dizajn opservacionih studija', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (80, 'Statisticki dizajn istrazivanja', 'Statisticka analiza i interpretacija podataka');
+INSERT INTO `dizajner` VALUES (81, 'Dizajn laboratorijskih protokola', 'Kohorta i studije pracenja');
+INSERT INTO `dizajner` VALUES (82, 'Dizajn opservacionih studija', 'Statisticka analiza i interpretacija podataka');
+INSERT INTO `dizajner` VALUES (83, 'Dizajn randomizovanih kontrolisanih studija', 'Kohorta i studije pracenja');
+INSERT INTO `dizajner` VALUES (84, 'Dizajn randomizovanih kontrolisanih studija', 'Dizajn upitnika i mernih instrumenata');
+INSERT INTO `dizajner` VALUES (85, 'Dizajn opservacionih studija', 'Statisticka analiza i interpretacija podataka');
+INSERT INTO `dizajner` VALUES (86, 'Dizajn laboratorijskih protokola', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (87, 'Dizajn opservacionih studija', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (88, 'Statisticki dizajn istrazivanja', 'Randomizacija i kontrola placebo efekta');
+INSERT INTO `dizajner` VALUES (89, 'Dizajn randomizovanih kontrolisanih studija', 'Kohorta i studije pracenja');
+INSERT INTO `dizajner` VALUES (90, 'Dizajn opservacionih studija', 'Randomizacija i kontrola placebo efekta');
+INSERT INTO `dizajner` VALUES (91, 'Dizajn opservacionih studija', 'Randomizacija i kontrola placebo efekta');
+INSERT INTO `dizajner` VALUES (92, 'Statisticki dizajn istrazivanja', 'Randomizacija i kontrola placebo efekta');
+INSERT INTO `dizajner` VALUES (93, 'Dizajn laboratorijskih protokola', 'Kohorta i studije pracenja');
+INSERT INTO `dizajner` VALUES (94, 'Dizajn randomizovanih kontrolisanih studija', 'Dizajn upitnika i mernih instrumenata');
+INSERT INTO `dizajner` VALUES (95, 'Dizajn laboratorijskih protokola', 'Statisticka analiza i interpretacija podataka');
+INSERT INTO `dizajner` VALUES (96, 'Eksperimentalni dizajn klinickih studija', 'Slepа i dvostruko slepa studija');
+INSERT INTO `dizajner` VALUES (97, 'Dizajn randomizovanih kontrolisanih studija', 'Kohorta i studije pracenja');
+INSERT INTO `dizajner` VALUES (98, 'Eksperimentalni dizajn klinickih studija', 'Statisticka analiza i interpretacija podataka');
+INSERT INTO `dizajner` VALUES (99, 'Eksperimentalni dizajn klinickih studija', 'Statisticka analiza i interpretacija podataka');
+INSERT INTO `dizajner` VALUES (100, 'Dizajn opservacionih studija', 'Kohorta i studije pracenja');
 
+-- -----------------------------------------------------
+-- ekspriment
+-- -----------------------------------------------------
+INSERT INTO `ekspriment` VALUES (1, 'Efekat ishrane na lipidni profil krvi - studija 1', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Utvrditi statisticki znacajnu razliku u ishodu lečenja izmedju ispitivane i kontrolne grupe.', 'Terenski', 2, 5, 'Farmacija', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (2, 'Analiza imunskog odgovora na vakcinu - studija 2', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'Klinicki', 3, 20, 'Biologija', 'Pretpostavljamo da ce kombinovana terapija biti superiornija od monoterapije u smanjenju velicine tumora.');
+INSERT INTO `ekspriment` VALUES (3, 'Studija efikasnosti probiotika kod intestinalnih poremecaja - studija 3', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'Klinicki', 1, 5, 'Genetika', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (4, 'Studija biomarkera kod Alchajmerove bolesti - studija 4', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Utvrditi statisticki znacajnu razliku u ishodu lečenja izmedju ispitivane i kontrolne grupe.', 'Opservacioni', 3, 12, 'Genetika', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (5, 'Analiza mutacija u onkogenima kod karcinoma pluca - studija 5', 'Prikupljanje uzoraka tkiva, obrada i analiza primenom histoloskih i imunohistohemijskih metoda.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'Randomizovani', 5, 19, 'Fizika', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (6, 'Studija efikasnosti probiotika kod intestinalnih poremecaja - studija 6', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'In vivo', 5, 12, 'Biologija', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (7, 'Ispitivanje biodostupnosti oralnih lekova - studija 7', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'Terenski', 2, 23, 'Psihologija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (8, 'Merenje oksidativnog stresa u dijabetesnih pacijenata - studija 8', 'Primena naprednih genomickih tehnika za sekvencioniranje i analizu varijanti u ciljnim genima.', 'Utvrditi statisticki znacajnu razliku u ishodu lečenja izmedju ispitivane i kontrolne grupe.', 'In vivo', 5, 21, 'Imunologija', 'Ocekuje se da ce nivo biomarkera X biti znacajno visi u grupi pacijenata u poredjenju sa zdravom kontrolom.');
+INSERT INTO `ekspriment` VALUES (9, 'Ispitivanje efikasnosti novog antiviralnog leka - studija 9', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Utvrditi korelaciju izmedju genetickih varijanti i klinickih ishoda.', 'In vitro', 1, 25, 'Psihologija', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (10, 'Geneticka analiza predispozicije za kardiovaskularne bolesti - studija 10', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'Opservacioni', 1, 16, 'Medicina', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (11, 'Efekat fisicke aktivnosti na kognitivne funkcije - studija 11', 'Primena naprednih genomickih tehnika za sekvencioniranje i analizu varijanti u ciljnim genima.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'Klinicki', 3, 22, 'Farmacija', 'Pretpostavljamo da ce kombinovana terapija biti superiornija od monoterapije u smanjenju velicine tumora.');
+INSERT INTO `ekspriment` VALUES (12, 'Ispitivanje rezistencije bakterija na antibiotike - studija 12', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'In vitro', 2, 30, 'Biologija', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (13, 'Analiza proteoma u uzorcima cerebrospinalne tecnosti - studija 13', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'Laboratorijski', 1, 30, 'Medicina', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (14, 'Analiza imunskog odgovora na vakcinu - studija 14', 'Pracenje biomarkera u plazmi pacijenata tokom 12 meseci uz kvartalne kontrolne preglede.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'In vitro', 5, 20, 'Genetika', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (15, 'Analiza mikrobioma creva kod pacijenata sa IBD - studija 15', 'Pracenje biomarkera u plazmi pacijenata tokom 12 meseci uz kvartalne kontrolne preglede.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'Opservacioni', 1, 25, 'Farmacija', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (16, 'Efekat fisicke aktivnosti na kognitivne funkcije - studija 16', 'Primena naprednih genomickih tehnika za sekvencioniranje i analizu varijanti u ciljnim genima.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'In vitro', 4, 17, 'Farmacija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (17, 'Studija efikasnosti probiotika kod intestinalnih poremecaja - studija 17', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'Opservacioni', 5, 13, 'Fizika', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (18, 'Ispitivanje biodostupnosti oralnih lekova - studija 18', 'Eksperiment se sprovodi na celelijskim kulturama i analizira se ekspresija kljucnih gena metodom kvantitativnog PCR-a.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'In vivo', 2, 22, 'Genetika', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (19, 'Efekat fisicke aktivnosti na kognitivne funkcije - studija 19', 'Eksperiment se sprovodi na celelijskim kulturama i analizira se ekspresija kljucnih gena metodom kvantitativnog PCR-a.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'Randomizovani', 3, 14, 'Neurologija', 'Ocekuje se da ce nivo biomarkera X biti znacajno visi u grupi pacijenata u poredjenju sa zdravom kontrolom.');
+INSERT INTO `ekspriment` VALUES (20, 'Ispitivanje biodostupnosti oralnih lekova - studija 20', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'In vitro', 3, 19, 'Hemija', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (21, 'Studija citotoksicnosti novih hemioterapeutika - studija 21', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'Randomizovani', 1, 7, 'Psihologija', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (22, 'Merenje nivo vitamina D i korelacija sa autoimunim bolestima - studija 22', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Utvrditi statisticki znacajnu razliku u ishodu lečenja izmedju ispitivane i kontrolne grupe.', 'Laboratorijski', 5, 26, 'Neurologija', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (23, 'Studija biomarkera kod Alchajmerove bolesti - studija 23', 'Eksperiment se sprovodi na celelijskim kulturama i analizira se ekspresija kljucnih gena metodom kvantitativnog PCR-a.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'Opservacioni', 3, 16, 'Psihologija', 'Ocekuje se da ce nivo biomarkera X biti znacajno visi u grupi pacijenata u poredjenju sa zdravom kontrolom.');
+INSERT INTO `ekspriment` VALUES (24, 'Analiza mutacija u onkogenima kod karcinoma pluca - studija 24', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'In vitro', 3, 16, 'Neurologija', 'Pretpostavljamo da ce kombinovana terapija biti superiornija od monoterapije u smanjenju velicine tumora.');
+INSERT INTO `ekspriment` VALUES (25, 'Merenje oksidativnog stresa u dijabetesnih pacijenata - studija 25', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'Terenski', 4, 15, 'Genetika', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (26, 'Efekat fisicke aktivnosti na kognitivne funkcije - studija 26', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'Laboratorijski', 4, 21, 'Psihologija', 'Ocekuje se da ce nivo biomarkera X biti znacajno visi u grupi pacijenata u poredjenju sa zdravom kontrolom.');
+INSERT INTO `ekspriment` VALUES (27, 'Efekat fisicke aktivnosti na kognitivne funkcije - studija 27', 'Pracenje biomarkera u plazmi pacijenata tokom 12 meseci uz kvartalne kontrolne preglede.', 'Utvrditi korelaciju izmedju genetickih varijanti i klinickih ishoda.', 'Terenski', 4, 11, 'Onkologija', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (28, 'Studija efikasnosti probiotika kod intestinalnih poremecaja - studija 28', 'Prikupljanje uzoraka tkiva, obrada i analiza primenom histoloskih i imunohistohemijskih metoda.', 'Utvrditi statisticki znacajnu razliku u ishodu lečenja izmedju ispitivane i kontrolne grupe.', 'Laboratorijski', 1, 19, 'Biologija', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (29, 'Analiza proteoma u uzorcima cerebrospinalne tecnosti - studija 29', 'Eksperiment se sprovodi na celelijskim kulturama i analizira se ekspresija kljucnih gena metodom kvantitativnog PCR-a.', 'Utvrditi korelaciju izmedju genetickih varijanti i klinickih ishoda.', 'Randomizovani', 3, 26, 'Farmacija', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (30, 'Merenje oksidativnog stresa u dijabetesnih pacijenata - studija 30', 'Pracenje biomarkera u plazmi pacijenata tokom 12 meseci uz kvartalne kontrolne preglede.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'Opservacioni', 2, 27, 'Biologija', 'Pretpostavljamo da ce kombinovana terapija biti superiornija od monoterapije u smanjenju velicine tumora.');
+INSERT INTO `ekspriment` VALUES (31, 'Studija citotoksicnosti novih hemioterapeutika - studija 31', 'Prikupljanje uzoraka tkiva, obrada i analiza primenom histoloskih i imunohistohemijskih metoda.', 'Utvrditi statisticki znacajnu razliku u ishodu lečenja izmedju ispitivane i kontrolne grupe.', 'Laboratorijski', 2, 12, 'Neurologija', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (32, 'Studija citotoksicnosti novih hemioterapeutika - studija 32', 'Primena naprednih genomickih tehnika za sekvencioniranje i analizu varijanti u ciljnim genima.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'Opservacioni', 5, 9, 'Onkologija', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (33, 'Merenje oksidativnog stresa u dijabetesnih pacijenata - studija 33', 'Pracenje biomarkera u plazmi pacijenata tokom 12 meseci uz kvartalne kontrolne preglede.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'Randomizovani', 4, 21, 'Psihologija', 'Pretpostavljamo da ce kombinovana terapija biti superiornija od monoterapije u smanjenju velicine tumora.');
+INSERT INTO `ekspriment` VALUES (34, 'Ispitivanje biodostupnosti oralnih lekova - studija 34', 'Eksperiment se sprovodi na celelijskim kulturama i analizira se ekspresija kljucnih gena metodom kvantitativnog PCR-a.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'Terenski', 1, 19, 'Neurologija', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (35, 'Merenje nivo vitamina D i korelacija sa autoimunim bolestima - studija 35', 'Primena naprednih genomickih tehnika za sekvencioniranje i analizu varijanti u ciljnim genima.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'Opservacioni', 5, 25, 'Onkologija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (36, 'Studija biomarkera kod Alchajmerove bolesti - studija 36', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'Opservacioni', 1, 8, 'Imunologija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (37, 'Ispitivanje novih metoda sterilizacije medicinskih instrumenata - studija 37', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'Terenski', 2, 16, 'Imunologija', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (38, 'Merenje oksidativnog stresa u dijabetesnih pacijenata - studija 38', 'Pracenje biomarkera u plazmi pacijenata tokom 12 meseci uz kvartalne kontrolne preglede.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'Randomizovani', 5, 13, 'Biologija', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (39, 'Ispitivanje novih metoda sterilizacije medicinskih instrumenata - studija 39', 'Eksperiment se sprovodi na celelijskim kulturama i analizira se ekspresija kljucnih gena metodom kvantitativnog PCR-a.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'Randomizovani', 2, 23, 'Onkologija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (40, 'Ispitivanje rezistencije bakterija na antibiotike - studija 40', 'Primena naprednih genomickih tehnika za sekvencioniranje i analizu varijanti u ciljnim genima.', 'Utvrditi korelaciju izmedju genetickih varijanti i klinickih ishoda.', 'In vivo', 1, 5, 'Fizika', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (41, 'Analiza epigenetskih promena pod uticajem faktora sredine - studija 41', 'Pracenje biomarkera u plazmi pacijenata tokom 12 meseci uz kvartalne kontrolne preglede.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'Laboratorijski', 5, 18, 'Onkologija', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (42, 'Ispitivanje efikasnosti novog antiviralnog leka - studija 42', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'In vivo', 3, 25, 'Genetika', 'Pretpostavljamo da ce nova metoda detekcije pokazati visu specificnost od postojeceg zlatnog standarda.');
+INSERT INTO `ekspriment` VALUES (43, 'Efekat ishrane na lipidni profil krvi - studija 43', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'In vitro', 1, 27, 'Hemija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (44, 'Analiza proteoma u uzorcima cerebrospinalne tecnosti - studija 44', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'In vitro', 2, 15, 'Onkologija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (45, 'Analiza imunskog odgovora na vakcinu - studija 45', 'Primena naprednih genomickih tehnika za sekvencioniranje i analizu varijanti u ciljnim genima.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'Opservacioni', 3, 17, 'Biologija', 'Pretpostavljamo da ce kombinovana terapija biti superiornija od monoterapije u smanjenju velicine tumora.');
+INSERT INTO `ekspriment` VALUES (46, 'Studija citotoksicnosti novih hemioterapeutika - studija 46', 'Eksperiment se sprovodi na celelijskim kulturama i analizira se ekspresija kljucnih gena metodom kvantitativnog PCR-a.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'Laboratorijski', 4, 8, 'Genetika', 'Pretpostavljamo da ce nova metoda detekcije pokazati visu specificnost od postojeceg zlatnog standarda.');
+INSERT INTO `ekspriment` VALUES (47, 'Efekat ishrane na lipidni profil krvi - studija 47', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Utvrditi statisticki znacajnu razliku u ishodu lečenja izmedju ispitivane i kontrolne grupe.', 'Klinicki', 3, 17, 'Onkologija', 'Pretpostavljamo da ce nova metoda detekcije pokazati visu specificnost od postojeceg zlatnog standarda.');
+INSERT INTO `ekspriment` VALUES (48, 'Efekat ishrane na lipidni profil krvi - studija 48', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Utvrditi korelaciju izmedju genetickih varijanti i klinickih ishoda.', 'Terenski', 5, 28, 'Farmacija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (49, 'Ispitivanje rezistencije bakterija na antibiotike - studija 49', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'In vitro', 4, 14, 'Neurologija', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (50, 'Merenje oksidativnog stresa u dijabetesnih pacijenata - studija 50', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'In vitro', 2, 11, 'Onkologija', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (51, 'Analiza mutacija u onkogenima kod karcinoma pluca - studija 51', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'In vitro', 5, 25, 'Neurologija', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (52, 'Ispitivanje novih biosenzora za glukozu - studija 52', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Utvrditi korelaciju izmedju genetickih varijanti i klinickih ishoda.', 'Klinicki', 4, 9, 'Genetika', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (53, 'Studija citotoksicnosti novih hemioterapeutika - studija 53', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'Klinicki', 4, 6, 'Onkologija', 'Ocekuje se da ce nivo biomarkera X biti znacajno visi u grupi pacijenata u poredjenju sa zdravom kontrolom.');
+INSERT INTO `ekspriment` VALUES (54, 'Analiza mikrobioma creva kod pacijenata sa IBD - studija 54', 'Primena naprednih genomickih tehnika za sekvencioniranje i analizu varijanti u ciljnim genima.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'Terenski', 1, 17, 'Imunologija', 'Pretpostavljamo da ce nova metoda detekcije pokazati visu specificnost od postojeceg zlatnog standarda.');
+INSERT INTO `ekspriment` VALUES (55, 'Ispitivanje novih biosenzora za glukozu - studija 55', 'Pracenje biomarkera u plazmi pacijenata tokom 12 meseci uz kvartalne kontrolne preglede.', 'Utvrditi korelaciju izmedju genetickih varijanti i klinickih ishoda.', 'In vivo', 5, 8, 'Biologija', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (56, 'Efekat stresa na hormonalne parametre - studija 56', 'Primena naprednih genomickih tehnika za sekvencioniranje i analizu varijanti u ciljnim genima.', 'Utvrditi korelaciju izmedju genetickih varijanti i klinickih ishoda.', 'Terenski', 5, 16, 'Biologija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (57, 'Studija regeneracije tkiva primenom maticnih celija - studija 57', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'Klinicki', 1, 6, 'Biologija', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (58, 'Analiza imunskog odgovora na vakcinu - studija 58', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'In vitro', 2, 24, 'Imunologija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (59, 'Analiza imunskog odgovora na vakcinu - studija 59', 'Primena naprednih genomickih tehnika za sekvencioniranje i analizu varijanti u ciljnim genima.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'In vitro', 5, 28, 'Genetika', 'Ocekuje se da ce nivo biomarkera X biti znacajno visi u grupi pacijenata u poredjenju sa zdravom kontrolom.');
+INSERT INTO `ekspriment` VALUES (60, 'Analiza imunskog odgovora na vakcinu - studija 60', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'In vivo', 3, 20, 'Hemija', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (61, 'Analiza imunskog odgovora na vakcinu - studija 61', 'Eksperiment se sprovodi na celelijskim kulturama i analizira se ekspresija kljucnih gena metodom kvantitativnog PCR-a.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'In vivo', 3, 30, 'Hemija', 'Ocekuje se da ce nivo biomarkera X biti znacajno visi u grupi pacijenata u poredjenju sa zdravom kontrolom.');
+INSERT INTO `ekspriment` VALUES (62, 'Studija efikasnosti probiotika kod intestinalnih poremecaja - studija 62', 'Pracenje biomarkera u plazmi pacijenata tokom 12 meseci uz kvartalne kontrolne preglede.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'Opservacioni', 5, 23, 'Medicina', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (63, 'Analiza mutacija u onkogenima kod karcinoma pluca - studija 63', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'In vivo', 5, 29, 'Psihologija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (64, 'Efekat ishrane na lipidni profil krvi - studija 64', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'Randomizovani', 1, 11, 'Hemija', 'Pretpostavljamo da ce nova metoda detekcije pokazati visu specificnost od postojeceg zlatnog standarda.');
+INSERT INTO `ekspriment` VALUES (65, 'Analiza imunskog odgovora na vakcinu - studija 65', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'In vitro', 2, 18, 'Imunologija', 'Pretpostavljamo da ce kombinovana terapija biti superiornija od monoterapije u smanjenju velicine tumora.');
+INSERT INTO `ekspriment` VALUES (66, 'Studija regeneracije tkiva primenom maticnih celija - studija 66', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Utvrditi korelaciju izmedju genetickih varijanti i klinickih ishoda.', 'Opservacioni', 1, 27, 'Biologija', 'Ocekuje se da ce nivo biomarkera X biti znacajno visi u grupi pacijenata u poredjenju sa zdravom kontrolom.');
+INSERT INTO `ekspriment` VALUES (67, 'Analiza mikrobioma creva kod pacijenata sa IBD - studija 67', 'Primena naprednih genomickih tehnika za sekvencioniranje i analizu varijanti u ciljnim genima.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'In vitro', 5, 17, 'Farmacija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (68, 'Analiza proteoma u uzorcima cerebrospinalne tecnosti - studija 68', 'Primena naprednih genomickih tehnika za sekvencioniranje i analizu varijanti u ciljnim genima.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'Terenski', 3, 24, 'Neurologija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (69, 'Efekat ishrane na lipidni profil krvi - studija 69', 'Pracenje biomarkera u plazmi pacijenata tokom 12 meseci uz kvartalne kontrolne preglede.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'Terenski', 2, 14, 'Genetika', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (70, 'Analiza mikrobioma creva kod pacijenata sa IBD - studija 70', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'In vitro', 3, 22, 'Genetika', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (71, 'Efekat fisicke aktivnosti na kognitivne funkcije - studija 71', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'Opservacioni', 3, 29, 'Biologija', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (72, 'Analiza mutacija u onkogenima kod karcinoma pluca - studija 72', 'Pracenje biomarkera u plazmi pacijenata tokom 12 meseci uz kvartalne kontrolne preglede.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'Klinicki', 3, 19, 'Genetika', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (73, 'Studija efikasnosti probiotika kod intestinalnih poremecaja - studija 73', 'Prikupljanje uzoraka tkiva, obrada i analiza primenom histoloskih i imunohistohemijskih metoda.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'Opservacioni', 5, 13, 'Imunologija', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (74, 'Geneticka analiza predispozicije za kardiovaskularne bolesti - studija 74', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Utvrditi statisticki znacajnu razliku u ishodu lečenja izmedju ispitivane i kontrolne grupe.', 'In vivo', 5, 12, 'Medicina', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (75, 'Merenje nivo vitamina D i korelacija sa autoimunim bolestima - studija 75', 'Prikupljanje uzoraka tkiva, obrada i analiza primenom histoloskih i imunohistohemijskih metoda.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'Laboratorijski', 1, 8, 'Psihologija', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (76, 'Studija efikasnosti probiotika kod intestinalnih poremecaja - studija 76', 'Eksperiment se sprovodi na celelijskim kulturama i analizira se ekspresija kljucnih gena metodom kvantitativnog PCR-a.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'Opservacioni', 2, 5, 'Imunologija', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (77, 'Ispitivanje biodostupnosti oralnih lekova - studija 77', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'Randomizovani', 2, 29, 'Genetika', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (78, 'Ispitivanje novih metoda sterilizacije medicinskih instrumenata - studija 78', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Utvrditi korelaciju izmedju genetickih varijanti i klinickih ishoda.', 'Klinicki', 5, 12, 'Imunologija', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (79, 'Analiza mutacija u onkogenima kod karcinoma pluca - studija 79', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'Opservacioni', 2, 6, 'Psihologija', 'Pretpostavljamo da ce kombinovana terapija biti superiornija od monoterapije u smanjenju velicine tumora.');
+INSERT INTO `ekspriment` VALUES (80, 'Studija efikasnosti probiotika kod intestinalnih poremecaja - studija 80', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'Opservacioni', 3, 6, 'Hemija', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (81, 'Analiza epigenetskih promena pod uticajem faktora sredine - studija 81', 'Eksperiment se sprovodi na celelijskim kulturama i analizira se ekspresija kljucnih gena metodom kvantitativnog PCR-a.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'Terenski', 4, 25, 'Imunologija', 'Ocekuje se da ce nivo biomarkera X biti znacajno visi u grupi pacijenata u poredjenju sa zdravom kontrolom.');
+INSERT INTO `ekspriment` VALUES (82, 'Studija efikasnosti probiotika kod intestinalnih poremecaja - studija 82', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Utvrditi korelaciju izmedju genetickih varijanti i klinickih ishoda.', 'In vivo', 4, 13, 'Medicina', 'Pretpostavljamo da ce kombinovana terapija biti superiornija od monoterapije u smanjenju velicine tumora.');
+INSERT INTO `ekspriment` VALUES (83, 'Efekat fisicke aktivnosti na kognitivne funkcije - studija 83', 'Primena naprednih genomickih tehnika za sekvencioniranje i analizu varijanti u ciljnim genima.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'Randomizovani', 4, 25, 'Genetika', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (84, 'Ispitivanje rezistencije bakterija na antibiotike - studija 84', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'Terenski', 3, 23, 'Medicina', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (85, 'Studija regeneracije tkiva primenom maticnih celija - studija 85', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Utvrditi korelaciju izmedju genetickih varijanti i klinickih ishoda.', 'In vitro', 5, 15, 'Fizika', 'Pretpostavljamo da ce nova metoda detekcije pokazati visu specificnost od postojeceg zlatnog standarda.');
+INSERT INTO `ekspriment` VALUES (86, 'Efekat fisicke aktivnosti na kognitivne funkcije - studija 86', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'In vitro', 3, 12, 'Hemija', 'Hipoteza je da ce geneticka varijanta rs123456 biti udruzena sa povecanjem rizika od nastanka bolesti.');
+INSERT INTO `ekspriment` VALUES (87, 'Efekat stresa na hormonalne parametre - studija 87', 'Prikupljanje uzoraka tkiva, obrada i analiza primenom histoloskih i imunohistohemijskih metoda.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'Opservacioni', 3, 15, 'Genetika', 'Ocekuje se da ce nivo biomarkera X biti znacajno visi u grupi pacijenata u poredjenju sa zdravom kontrolom.');
+INSERT INTO `ekspriment` VALUES (88, 'Analiza epigenetskih promena pod uticajem faktora sredine - studija 88', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'Randomizovani', 3, 27, 'Medicina', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (89, 'Efekat fisicke aktivnosti na kognitivne funkcije - studija 89', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'Laboratorijski', 4, 26, 'Imunologija', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (90, 'Ispitivanje novih metoda sterilizacije medicinskih instrumenata - studija 90', 'Eksperiment se sprovodi na celelijskim kulturama i analizira se ekspresija kljucnih gena metodom kvantitativnog PCR-a.', 'Proceniti uticaj intervencije na kvalitet zivota ispitanika.', 'Terenski', 3, 24, 'Medicina', 'Ocekujemo statisticki znacajno poboljsanje kognitivnih funkcija nakon sprovedene intervencije.');
+INSERT INTO `ekspriment` VALUES (91, 'Studija biomarkera kod Alchajmerove bolesti - studija 91', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'In vitro', 5, 16, 'Psihologija', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (92, 'Ispitivanje novih biosenzora za glukozu - studija 92', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Utvrditi korelaciju izmedju genetickih varijanti i klinickih ishoda.', 'In vivo', 2, 29, 'Medicina', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (93, 'Studija regeneracije tkiva primenom maticnih celija - studija 93', 'Eksperiment se sprovodi na celelijskim kulturama i analizira se ekspresija kljucnih gena metodom kvantitativnog PCR-a.', 'Razviti i validovati novu metodu detekcije ciljnih molekula.', 'In vitro', 5, 27, 'Farmacija', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (94, 'Analiza epigenetskih promena pod uticajem faktora sredine - studija 94', 'Eksperiment se sprovodi na celelijskim kulturama i analizira se ekspresija kljucnih gena metodom kvantitativnog PCR-a.', 'Utvrditi statisticki znacajnu razliku u ishodu lečenja izmedju ispitivane i kontrolne grupe.', 'Opservacioni', 5, 21, 'Medicina', 'Ocekuje se da ce nivo biomarkera X biti znacajno visi u grupi pacijenata u poredjenju sa zdravom kontrolom.');
+INSERT INTO `ekspriment` VALUES (95, 'Ispitivanje novih biosenzora za glukozu - studija 95', 'Istrazivanje ukljucuje randomizovanu kontrolisanu grupu i placebo grupu sa dvostrukim slepim protokolom.', 'Identifikovati biohemijske markere koji bi mogli sluziti kao dijagnosticki alati.', 'Terenski', 5, 19, 'Fizika', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (96, 'Analiza mikrobioma creva kod pacijenata sa IBD - studija 96', 'Kultivacija celijskih linija u kontrolisanim uslovima uz primenu razlicitih koncentracija ispitivane supstance.', 'Utvrditi statisticki znacajnu razliku u ishodu lečenja izmedju ispitivane i kontrolne grupe.', 'In vivo', 4, 30, 'Hemija', 'Pretpostavljamo da ce nova metoda detekcije pokazati visu specificnost od postojeceg zlatnog standarda.');
+INSERT INTO `ekspriment` VALUES (97, 'Studija biomarkera kod Alchajmerove bolesti - studija 97', 'Merenje fiziolo kih parametara pre, za vreme i nakon protokola intervencije.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'In vivo', 1, 22, 'Neurologija', 'Hipoteza je da ce primena probiotika dovesti do pozitivnih promena u sastavu crevnog mikrobioma.');
+INSERT INTO `ekspriment` VALUES (98, 'Ispitivanje novih metoda sterilizacije medicinskih instrumenata - studija 98', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'Terenski', 1, 28, 'Medicina', 'Ocekuje se da ce nivo biomarkera X biti znacajno visi u grupi pacijenata u poredjenju sa zdravom kontrolom.');
+INSERT INTO `ekspriment` VALUES (99, 'Merenje oksidativnog stresa u dijabetesnih pacijenata - studija 99', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Opisati molekularne mehanizme koji stoje u osnovi posmatranog fenomena.', 'Terenski', 1, 22, 'Hemija', 'Pretpostavljamo da ce ispitivana supstanca znacajno smanjiti nivo inflamatornih markera u odnosu na placebo.');
+INSERT INTO `ekspriment` VALUES (100, 'Studija efikasnosti probiotika kod intestinalnih poremecaja - studija 100', 'Studija obuhvata pracenje biohemijskih parametara pre i posle intervencije uz uzimanje uzoraka krvi u definisanim vremenskim tackama.', 'Proceniti bezbednosni profil i tolerabilnost ispitivanog tretmana.', 'In vitro', 2, 29, 'Biologija', 'Pretpostavljamo da ce kombinovana terapija biti superiornija od monoterapije u smanjenju velicine tumora.');
 
-INSERT INTO Alat (id_alat, naziv, tip, stanje, opis, Laboratorija_id_laboratorija)
-VALUES
-(1, 'Laptop za testiranje', 'Računar', 'ispravan', 'Laptop za prikaz digitalnih psiholoških testova', 1),
-(2, 'Tablet za upitnike', 'Tablet', 'ispravan', 'Tablet za popunjavanje digitalnih anketa', 1),
-(3, 'EEG uređaj A1', 'EEG', 'ispravan', 'Uređaj za beleženje moždane aktivnosti', 2),
-(4, 'Monitor za stimuluse', 'Monitor', 'ispravan', 'Ekran za prikaz vizuelnih stimulusa', 2),
-(5, 'Audio sistem', 'Audio oprema', 'ispravan', 'Sistem za reprodukciju zvučnih stimulusa', 3),
-(6, 'Slušalice Pro', 'Audio oprema', 'ispravan', 'Slušalice za eksperimente sa audio sadržajem', 3),
-(7, 'Kamera za posmatranje', 'Kamera', 'ispravan', 'Kamera za snimanje ponašanja tokom sesije', 4),
-(8, 'Mikrofon za intervju', 'Mikrofon', 'ispravan', 'Mikrofon za snimanje govora pacijenata', 4),
-(9, 'Projektor stimulusa', 'Projektor', 'ispravan', 'Projektor za prikaz slika i video materijala', 5),
-(10, 'Štoperica digitalna', 'Merni uređaj', 'ispravan', 'Uređaj za merenje vremena reakcije', 5),
-(11, 'Računar za analizu', 'Računar', 'ispravan', 'Računar za obradu rezultata eksperimenata', 6),
-(12, 'Biofeedback uređaj', 'Biofeedback', 'ispravan', 'Uređaj za praćenje fizioloških reakcija', 6),
-(13, 'Senzor pulsa', 'Senzor', 'ispravan', 'Senzor za merenje pulsa pacijenta', 7),
-(14, 'Senzor disanja', 'Senzor', 'ispravan', 'Senzor za praćenje ritma disanja', 7),
-(15, 'Eye-tracker A', 'Eye-tracker', 'ispravan', 'Uređaj za praćenje pokreta očiju', 8),
-(16, 'Kalibrator pogleda', 'Kalibrator', 'ispravan', 'Alat za kalibraciju eye-tracker uređaja', 8),
-(17, 'Laptop za ankete', 'Računar', 'ispravan', 'Laptop za unos odgovora iz anketa', 9),
-(18, 'Tablet za testove', 'Tablet', 'ispravan', 'Tablet za rešavanje kognitivnih zadataka', 9),
-(19, 'EEG uređaj B2', 'EEG', 'u servisu', 'EEG uređaj trenutno poslat na servis', 10),
-(20, 'Monitor visoke rezolucije', 'Monitor', 'ispravan', 'Monitor za precizan prikaz vizuelnih zadataka', 10),
-(21, 'Zvučnik neutralni', 'Audio oprema', 'ispravan', 'Zvučnik za reprodukciju neutralnih zvukova', 11),
-(22, 'Zvučnik ambijentalni', 'Audio oprema', 'ispravan', 'Zvučnik za ambijentalne zvučne stimuluse', 11),
-(23, 'Kamera HD', 'Kamera', 'ispravan', 'HD kamera za beleženje ponašanja pacijenata', 12),
-(24, 'Kamera široki ugao', 'Kamera', 'ispravan', 'Kamera za snimanje cele prostorije', 12),
-(25, 'Mikrofon stojeći', 'Mikrofon', 'ispravan', 'Mikrofon za grupne eksperimente', 13),
-(26, 'Mikrofon bežični', 'Mikrofon', 'ispravan', 'Bežični mikrofon za intervjue', 13),
-(27, 'Projektor mobilni', 'Projektor', 'ispravan', 'Prenosni projektor za testne sesije', 14),
-(28, 'Projektor zidni', 'Projektor', 'ispravan', 'Projektor montiran u laboratoriji', 14),
-(29, 'Digitalna štoperica A', 'Merni uređaj', 'ispravan', 'Štoperica za merenje trajanja zadataka', 15),
-(30, 'Digitalna štoperica B', 'Merni uređaj', 'ispravan', 'Rezervna štoperica za reakcione testove', 15),
-(31, 'Računar za stimuluse', 'Računar', 'ispravan', 'Računar za pokretanje eksperimentalnog softvera', 16),
-(32, 'Računar za podatke', 'Računar', 'ispravan', 'Računar za skladištenje rezultata sesija', 16),
-(33, 'Tablet A', 'Tablet', 'ispravan', 'Tablet za individualno testiranje pacijenata', 17),
-(34, 'Tablet B', 'Tablet', 'ispravan', 'Rezervni tablet za psihološke upitnike', 17),
-(35, 'EEG kapa M', 'EEG dodatak', 'ispravan', 'Kapa srednje veličine za EEG merenje', 18),
-(36, 'EEG kapa L', 'EEG dodatak', 'ispravan', 'Kapa velike veličine za EEG merenje', 18),
-(37, 'Senzor kože', 'Senzor', 'ispravan', 'Senzor za praćenje provodljivosti kože', 19),
-(38, 'Senzor temperature', 'Senzor', 'ispravan', 'Senzor za merenje temperature kože', 19),
-(39, 'Eye-tracker B', 'Eye-tracker', 'ispravan', 'Uređaj za praćenje pažnje kroz pogled', 20),
-(40, 'Eye-tracker C', 'Eye-tracker', 'neispravan', 'Uređaj čeka proveru i popravku', 20),
-(41, 'Laptop klinički', 'Računar', 'ispravan', 'Laptop za unos kliničkih podataka', 21),
-(42, 'Laptop rezervni', 'Računar', 'ispravan', 'Rezervni laptop za rad u sesijama', 21),
-(43, 'Tablet klinički', 'Tablet', 'ispravan', 'Tablet za popunjavanje kliničkih skala', 22),
-(44, 'Tablet razvojni', 'Tablet', 'ispravan', 'Tablet za razvojne psihološke testove', 22),
-(45, 'Audio mikser', 'Audio oprema', 'ispravan', 'Uređaj za podešavanje jačine audio stimulusa', 23),
-(46, 'Audio interfejs', 'Audio oprema', 'ispravan', 'Interfejs za povezivanje mikrofona i računara', 23),
-(47, 'Kamera za lice', 'Kamera', 'ispravan', 'Kamera za snimanje izraza lica pacijenta', 24),
-(48, 'Kamera za pokret', 'Kamera', 'ispravan', 'Kamera za snimanje pokreta tela tokom testa', 24),
-(49, 'Mikrofon klinički', 'Mikrofon', 'ispravan', 'Mikrofon za kliničke razgovore', 25),
-(50, 'Mikrofon za govor', 'Mikrofon', 'ispravan', 'Mikrofon za zadatke verbalne produkcije', 25),
-(51, 'Projektor eksperimentalni', 'Projektor', 'ispravan', 'Projektor za eksperimentalne vizuelne stimuluse', 26),
-(52, 'Projektor rezervni', 'Projektor', 'ispravan', 'Rezervni projektor za laboratorijske sesije', 26),
-(53, 'Merni tajmer', 'Merni uređaj', 'ispravan', 'Tajmer za precizno merenje intervala', 27),
-(54, 'Reakcioni taster', 'Merni uređaj', 'ispravan', 'Taster za merenje brzine reakcije', 27),
-(55, 'Računar neuro A', 'Računar', 'ispravan', 'Računar za neuropsihološke eksperimente', 28),
-(56, 'Računar neuro B', 'Računar', 'ispravan', 'Računar za obradu neuropsiholoških podataka', 28),
-(57, 'Tablet pažnja A', 'Tablet', 'ispravan', 'Tablet za testove pažnje', 29),
-(58, 'Tablet pažnja B', 'Tablet', 'ispravan', 'Rezervni tablet za testove pažnje', 29),
-(59, 'EEG pojačivač', 'EEG dodatak', 'ispravan', 'Pojačivač signala za EEG merenja', 30),
-(60, 'EEG kablovi', 'EEG dodatak', 'ispravan', 'Set kablova za povezivanje EEG uređaja', 30),
-(61, 'Senzor pritiska', 'Senzor', 'ispravan', 'Senzor za merenje pritiska prsta na taster', 31),
-(62, 'Senzor pokreta', 'Senzor', 'ispravan', 'Senzor za beleženje pokreta tokom sesije', 31),
-(63, 'Eye-tracker mobilni', 'Eye-tracker', 'ispravan', 'Prenosni uređaj za praćenje pogleda', 32),
-(64, 'Eye-tracker laboratorijski', 'Eye-tracker', 'ispravan', 'Fiksni uređaj za praćenje pogleda', 32),
-(65, 'Laptop socijalni', 'Računar', 'ispravan', 'Laptop za socijalno-psihološke eksperimente', 33),
-(66, 'Laptop razvojni', 'Računar', 'ispravan', 'Laptop za razvojne eksperimente', 33),
-(67, 'Tablet emocije', 'Tablet', 'ispravan', 'Tablet za popunjavanje skala emocija', 34),
-(68, 'Tablet stres', 'Tablet', 'ispravan', 'Tablet za upitnike stresa', 34),
-(69, 'Slušalice A', 'Audio oprema', 'ispravan', 'Slušalice za individualne audio zadatke', 35),
-(70, 'Slušalice B', 'Audio oprema', 'ispravan', 'Rezervne slušalice za audio eksperimente', 35),
-(71, 'Kamera sesijska A', 'Kamera', 'ispravan', 'Kamera za snimanje eksperimentalne sesije', 36),
-(72, 'Kamera sesijska B', 'Kamera', 'ispravan', 'Rezervna kamera za snimanje sesije', 36),
-(73, 'Mikrofon intervju A', 'Mikrofon', 'ispravan', 'Mikrofon za individualne intervjue', 37),
-(74, 'Mikrofon intervju B', 'Mikrofon', 'ispravan', 'Rezervni mikrofon za intervjue', 37),
-(75, 'Projektor pažnje', 'Projektor', 'ispravan', 'Projektor za zadatke pažnje i percepcije', 38),
-(76, 'Projektor emocija', 'Projektor', 'ispravan', 'Projektor za prikaz emocionalnih scena', 38),
-(77, 'Taster reakcije A', 'Merni uređaj', 'ispravan', 'Taster za zadatke reakcije na stimulus', 39),
-(78, 'Taster reakcije B', 'Merni uređaj', 'ispravan', 'Rezervni taster za reakcione zadatke', 39),
-(79, 'Računar testni A', 'Računar', 'ispravan', 'Računar za izvođenje digitalnih testova', 40),
-(80, 'Računar testni B', 'Računar', 'ispravan', 'Rezervni računar za digitalne testove', 40),
-(81, 'Tablet memorija A', 'Tablet', 'ispravan', 'Tablet za testove pamćenja', 41),
-(82, 'Tablet memorija B', 'Tablet', 'ispravan', 'Rezervni tablet za testove pamćenja', 41),
-(83, 'EEG uređaj C3', 'EEG', 'ispravan', 'EEG uređaj za neurokognitivna merenja', 42),
-(84, 'EEG uređaj D4', 'EEG', 'ispravan', 'Rezervni EEG uređaj za merenja', 42),
-(85, 'Senzor pulsa A', 'Senzor', 'ispravan', 'Senzor za praćenje srčanog pulsa', 43),
-(86, 'Senzor pulsa B', 'Senzor', 'ispravan', 'Rezervni senzor pulsa', 43),
-(87, 'Eye-tracker D', 'Eye-tracker', 'ispravan', 'Uređaj za eksperimente vizuelne pažnje', 44),
-(88, 'Kalibrator očiju', 'Kalibrator', 'ispravan', 'Kalibrator za pripremu eye-tracker testa', 44),
-(89, 'Laptop anketni A', 'Računar', 'ispravan', 'Laptop za digitalne ankete', 45),
-(90, 'Laptop anketni B', 'Računar', 'ispravan', 'Rezervni laptop za digitalne ankete', 45),
-(91, 'Tablet anketa A', 'Tablet', 'ispravan', 'Tablet za anketna istraživanja', 46),
-(92, 'Tablet anketa B', 'Tablet', 'ispravan', 'Rezervni tablet za anketna istraživanja', 46),
-(93, 'Audio sistem A', 'Audio oprema', 'ispravan', 'Sistem za kontrolisanu reprodukciju zvuka', 47),
-(94, 'Audio sistem B', 'Audio oprema', 'u servisu', 'Rezervni audio sistem trenutno na servisu', 47),
-(95, 'Kamera ponašanje A', 'Kamera', 'ispravan', 'Kamera za posmatranje ponašanja', 48),
-(96, 'Kamera ponašanje B', 'Kamera', 'ispravan', 'Rezervna kamera za posmatranje', 48),
-(97, 'Mikrofon grupni A', 'Mikrofon', 'ispravan', 'Mikrofon za grupne psihološke eksperimente', 49),
-(98, 'Mikrofon grupni B', 'Mikrofon', 'ispravan', 'Rezervni mikrofon za grupne sesije', 49),
-(99, 'Projektor grupni A', 'Projektor', 'ispravan', 'Projektor za grupne eksperimente', 50),
-(100, 'Projektor grupni B', 'Projektor', 'ispravan', 'Rezervni projektor za grupne eksperimente', 50),
-(101, 'Digitalni metronom', 'Merni uređaj', 'ispravan', 'Uređaj za davanje ritmičkih signala tokom zadataka', 51),
-(102, 'Svetlosni indikator', 'Signalni uređaj', 'ispravan', 'Uređaj za prikaz svetlosnih signala pacijentu', 52),
-(103, 'Panel za odgovore', 'Merni uređaj', 'ispravan', 'Panel sa tasterima za beleženje odgovora pacijenta', 53);
+-- -----------------------------------------------------
+-- resurs
+-- -----------------------------------------------------
+INSERT INTO `resurs` VALUES (1, 'LB Broth', 'Medij', 'Nutritivni bujon za gajenje bakterije Escherichia coli.');
+INSERT INTO `resurs` VALUES (2, 'Agar za mikrobiologiju', 'Medij', 'Cvrsta podloga za izolovanie bakterijskih kolonija.');
+INSERT INTO `resurs` VALUES (3, 'Agar za mikrobiologiju', 'Medij', 'Cvrsta podloga za izolovanie bakterijskih kolonija.');
+INSERT INTO `resurs` VALUES (4, 'Metanol HPLC grade', 'Hemikalija', 'Visoko precni metanol za hromatografske analize.');
+INSERT INTO `resurs` VALUES (5, 'Epruvete sa EDTA 4ml', 'Potrosni materijal', 'Epruvete za uzimanje krvi za hematologiju.');
+INSERT INTO `resurs` VALUES (6, 'PCR Master Mix 2x', 'Reagent', 'Gotova smesa za PCR reakciju sa DNA polimerazom.');
+INSERT INTO `resurs` VALUES (7, 'McCoy medijum 5A', 'Medij', 'Specijalizovani medijum za primarane celijske kulture.');
+INSERT INTO `resurs` VALUES (8, 'Restriktivna endonukleaza EcoRI', 'Reagent', 'Enzim za secenje DNK na specificnim mestima.');
+INSERT INTO `resurs` VALUES (9, 'ELISA kit za IL-6', 'Reagent', 'Komplet reagenasa za merenje interleukina 6 u serumu.');
+INSERT INTO `resurs` VALUES (10, 'Akrilamid 40%', 'Hemikalija', 'Rastvor za pripremu poliakrilamidnih gelova.');
+INSERT INTO `resurs` VALUES (11, 'McCoy medijum 5A', 'Medij', 'Specijalizovani medijum za primarane celijske kulture.');
+INSERT INTO `resurs` VALUES (12, 'McCoy medijum 5A', 'Medij', 'Specijalizovani medijum za primarane celijske kulture.');
+INSERT INTO `resurs` VALUES (13, 'RPMI 1640', 'Medij', 'Medijum za suspenzionokulture limfocita i tumorskih celija.');
+INSERT INTO `resurs` VALUES (14, 'Bradford reagens', 'Reagent', 'Kolorimetrijski reagens za odredjivanje koncentracije proteina.');
+INSERT INTO `resurs` VALUES (15, 'Mikropipetni nastavci 200ul', 'Potrosni materijal', 'Jednokratni nastavci za automatske pipete.');
+INSERT INTO `resurs` VALUES (16, 'Mikropipetni nastavci 200ul', 'Potrosni materijal', 'Jednokratni nastavci za automatske pipete.');
+INSERT INTO `resurs` VALUES (17, 'Natrijum hlorid 99.5%', 'Hemikalija', 'Rastvor NaCl za pripremu fizioloskog rastvora i pufera.');
+INSERT INTO `resurs` VALUES (18, 'McCoy medijum 5A', 'Medij', 'Specijalizovani medijum za primarane celijske kulture.');
+INSERT INTO `resurs` VALUES (19, 'Sumporna kiselina 95%', 'Hemikalija', 'Koncentrovana kiselina za hemijske reakcije i titracije.');
+INSERT INTO `resurs` VALUES (20, 'ELISA kit za IL-6', 'Reagent', 'Komplet reagenasa za merenje interleukina 6 u serumu.');
+INSERT INTO `resurs` VALUES (21, 'Natrijum hlorid 99.5%', 'Hemikalija', 'Rastvor NaCl za pripremu fizioloskog rastvora i pufera.');
+INSERT INTO `resurs` VALUES (22, 'McCoy medijum 5A', 'Medij', 'Specijalizovani medijum za primarane celijske kulture.');
+INSERT INTO `resurs` VALUES (23, 'Sumporna kiselina 95%', 'Hemikalija', 'Koncentrovana kiselina za hemijske reakcije i titracije.');
+INSERT INTO `resurs` VALUES (24, 'Hloroform analiticke cistote', 'Hemikalija', 'Rastvarac za ekstrakciju lipida i proteina.');
+INSERT INTO `resurs` VALUES (25, 'RPMI 1640', 'Medij', 'Medijum za suspenzionokulture limfocita i tumorskih celija.');
+INSERT INTO `resurs` VALUES (26, 'ELISA kit za IL-6', 'Reagent', 'Komplet reagenasa za merenje interleukina 6 u serumu.');
+INSERT INTO `resurs` VALUES (27, 'PCR Master Mix 2x', 'Reagent', 'Gotova smesa za PCR reakciju sa DNA polimerazom.');
+INSERT INTO `resurs` VALUES (28, 'Mikropipetni nastavci 200ul', 'Potrosni materijal', 'Jednokratni nastavci za automatske pipete.');
+INSERT INTO `resurs` VALUES (29, 'Nitrilne rukavice L', 'Potrosni materijal', 'Zastiticne rukavice za laboratorijski rad.');
+INSERT INTO `resurs` VALUES (30, 'Mikropipetni nastavci 200ul', 'Potrosni materijal', 'Jednokratni nastavci za automatske pipete.');
+INSERT INTO `resurs` VALUES (31, 'Mikropipetni nastavci 200ul', 'Potrosni materijal', 'Jednokratni nastavci za automatske pipete.');
+INSERT INTO `resurs` VALUES (32, 'Bradford reagens', 'Reagent', 'Kolorimetrijski reagens za odredjivanje koncentracije proteina.');
+INSERT INTO `resurs` VALUES (33, 'Petri ploce 90mm', 'Potrosni materijal', 'Plasticne ploce za gajenje bakterija i celija.');
+INSERT INTO `resurs` VALUES (34, 'Metanol HPLC grade', 'Hemikalija', 'Visoko precni metanol za hromatografske analize.');
+INSERT INTO `resurs` VALUES (35, 'McCoy medijum 5A', 'Medij', 'Specijalizovani medijum za primarane celijske kulture.');
+INSERT INTO `resurs` VALUES (36, 'DMEM medijum sa glutaminom', 'Medij', 'Hranljivi medijum za kultivaciju adhezivnih celijskih linija.');
+INSERT INTO `resurs` VALUES (37, 'Filtrirani nastavci za pipete 1000ul', 'Potrosni materijal', 'Nastavci sa filterom za rad sa nukleinskim kiselinama.');
+INSERT INTO `resurs` VALUES (38, 'McCoy medijum 5A', 'Medij', 'Specijalizovani medijum za primarane celijske kulture.');
+INSERT INTO `resurs` VALUES (39, 'Filtrirani nastavci za pipete 1000ul', 'Potrosni materijal', 'Nastavci sa filterom za rad sa nukleinskim kiselinama.');
+INSERT INTO `resurs` VALUES (40, 'Agar za mikrobiologiju', 'Medij', 'Cvrsta podloga za izolovanie bakterijskih kolonija.');
+INSERT INTO `resurs` VALUES (41, 'Trizol reagent', 'Reagent', 'Reagent za jednofaznu ekstrakciju RNK iz tkiva i celija.');
+INSERT INTO `resurs` VALUES (42, 'RPMI 1640', 'Medij', 'Medijum za suspenzionokulture limfocita i tumorskih celija.');
+INSERT INTO `resurs` VALUES (43, 'RPMI 1640', 'Medij', 'Medijum za suspenzionokulture limfocita i tumorskih celija.');
+INSERT INTO `resurs` VALUES (44, 'Trizol reagent', 'Reagent', 'Reagent za jednofaznu ekstrakciju RNK iz tkiva i celija.');
+INSERT INTO `resurs` VALUES (45, 'Bradford reagens', 'Reagent', 'Kolorimetrijski reagens za odredjivanje koncentracije proteina.');
+INSERT INTO `resurs` VALUES (46, 'Hloroform analiticke cistote', 'Hemikalija', 'Rastvarac za ekstrakciju lipida i proteina.');
+INSERT INTO `resurs` VALUES (47, 'McCoy medijum 5A', 'Medij', 'Specijalizovani medijum za primarane celijske kulture.');
+INSERT INTO `resurs` VALUES (48, 'Bradford reagens', 'Reagent', 'Kolorimetrijski reagens za odredjivanje koncentracije proteina.');
+INSERT INTO `resurs` VALUES (49, 'Trizol reagent', 'Reagent', 'Reagent za jednofaznu ekstrakciju RNK iz tkiva i celija.');
+INSERT INTO `resurs` VALUES (50, 'Trizol reagent', 'Reagent', 'Reagent za jednofaznu ekstrakciju RNK iz tkiva i celija.');
+INSERT INTO `resurs` VALUES (51, 'Triton X-100', 'Hemikalija', 'Nejonski detergent za liziranje celija.');
+INSERT INTO `resurs` VALUES (52, 'Epruvete sa EDTA 4ml', 'Potrosni materijal', 'Epruvete za uzimanje krvi za hematologiju.');
+INSERT INTO `resurs` VALUES (53, 'ELISA kit za IL-6', 'Reagent', 'Komplet reagenasa za merenje interleukina 6 u serumu.');
+INSERT INTO `resurs` VALUES (54, 'Centrifugalne tube 50ml', 'Potrosni materijal', 'Falkon tube za centrifugiranje uzoraka.');
+INSERT INTO `resurs` VALUES (55, 'Etanol 96%', 'Hemikalija', 'Alkohol za dezinfekciju i ekstrakciju nukleinskih kiselina.');
+INSERT INTO `resurs` VALUES (56, 'PCR Master Mix 2x', 'Reagent', 'Gotova smesa za PCR reakciju sa DNA polimerazom.');
+INSERT INTO `resurs` VALUES (57, 'Bradford reagens', 'Reagent', 'Kolorimetrijski reagens za odredjivanje koncentracije proteina.');
+INSERT INTO `resurs` VALUES (58, 'Trizol reagent', 'Reagent', 'Reagent za jednofaznu ekstrakciju RNK iz tkiva i celija.');
+INSERT INTO `resurs` VALUES (59, 'Epruvete sa EDTA 4ml', 'Potrosni materijal', 'Epruvete za uzimanje krvi za hematologiju.');
+INSERT INTO `resurs` VALUES (60, 'Western blot antitelo anti-p53', 'Reagent', 'Primarno antitelo za detekciju proteina p53.');
+INSERT INTO `resurs` VALUES (61, 'Triton X-100', 'Hemikalija', 'Nejonski detergent za liziranje celija.');
+INSERT INTO `resurs` VALUES (62, 'Restriktivna endonukleaza EcoRI', 'Reagent', 'Enzim za secenje DNK na specificnim mestima.');
+INSERT INTO `resurs` VALUES (63, 'Bradford reagens', 'Reagent', 'Kolorimetrijski reagens za odredjivanje koncentracije proteina.');
+INSERT INTO `resurs` VALUES (64, 'PCR Master Mix 2x', 'Reagent', 'Gotova smesa za PCR reakciju sa DNA polimerazom.');
+INSERT INTO `resurs` VALUES (65, 'Petri ploce 90mm', 'Potrosni materijal', 'Plasticne ploce za gajenje bakterija i celija.');
+INSERT INTO `resurs` VALUES (66, 'Agar za mikrobiologiju', 'Medij', 'Cvrsta podloga za izolovanie bakterijskih kolonija.');
+INSERT INTO `resurs` VALUES (67, 'Petri ploce 90mm', 'Potrosni materijal', 'Plasticne ploce za gajenje bakterija i celija.');
+INSERT INTO `resurs` VALUES (68, 'Petri ploce 90mm', 'Potrosni materijal', 'Plasticne ploce za gajenje bakterija i celija.');
+INSERT INTO `resurs` VALUES (69, 'Agar za mikrobiologiju', 'Medij', 'Cvrsta podloga za izolovanie bakterijskih kolonija.');
+INSERT INTO `resurs` VALUES (70, 'Triton X-100', 'Hemikalija', 'Nejonski detergent za liziranje celija.');
+INSERT INTO `resurs` VALUES (71, 'Mikropipetni nastavci 200ul', 'Potrosni materijal', 'Jednokratni nastavci za automatske pipete.');
+INSERT INTO `resurs` VALUES (72, 'Petri ploce 90mm', 'Potrosni materijal', 'Plasticne ploce za gajenje bakterija i celija.');
+INSERT INTO `resurs` VALUES (73, 'DMEM medijum sa glutaminom', 'Medij', 'Hranljivi medijum za kultivaciju adhezivnih celijskih linija.');
+INSERT INTO `resurs` VALUES (74, 'Restriktivna endonukleaza EcoRI', 'Reagent', 'Enzim za secenje DNK na specificnim mestima.');
+INSERT INTO `resurs` VALUES (75, 'ELISA kit za IL-6', 'Reagent', 'Komplet reagenasa za merenje interleukina 6 u serumu.');
+INSERT INTO `resurs` VALUES (76, 'Nitrilne rukavice L', 'Potrosni materijal', 'Zastiticne rukavice za laboratorijski rad.');
+INSERT INTO `resurs` VALUES (77, 'LB Broth', 'Medij', 'Nutritivni bujon za gajenje bakterije Escherichia coli.');
+INSERT INTO `resurs` VALUES (78, 'Western blot antitelo anti-p53', 'Reagent', 'Primarno antitelo za detekciju proteina p53.');
+INSERT INTO `resurs` VALUES (79, 'Mikropipetni nastavci 200ul', 'Potrosni materijal', 'Jednokratni nastavci za automatske pipete.');
+INSERT INTO `resurs` VALUES (80, 'McCoy medijum 5A', 'Medij', 'Specijalizovani medijum za primarane celijske kulture.');
+INSERT INTO `resurs` VALUES (81, 'Bradford reagens', 'Reagent', 'Kolorimetrijski reagens za odredjivanje koncentracije proteina.');
+INSERT INTO `resurs` VALUES (82, 'Petri ploce 90mm', 'Potrosni materijal', 'Plasticne ploce za gajenje bakterija i celija.');
+INSERT INTO `resurs` VALUES (83, 'Agar za mikrobiologiju', 'Medij', 'Cvrsta podloga za izolovanie bakterijskih kolonija.');
+INSERT INTO `resurs` VALUES (84, 'RPMI 1640', 'Medij', 'Medijum za suspenzionokulture limfocita i tumorskih celija.');
+INSERT INTO `resurs` VALUES (85, 'Mikropipetni nastavci 200ul', 'Potrosni materijal', 'Jednokratni nastavci za automatske pipete.');
+INSERT INTO `resurs` VALUES (86, 'Restriktivna endonukleaza EcoRI', 'Reagent', 'Enzim za secenje DNK na specificnim mestima.');
+INSERT INTO `resurs` VALUES (87, 'RPMI 1640', 'Medij', 'Medijum za suspenzionokulture limfocita i tumorskih celija.');
+INSERT INTO `resurs` VALUES (88, 'Natrijum hlorid 99.5%', 'Hemikalija', 'Rastvor NaCl za pripremu fizioloskog rastvora i pufera.');
+INSERT INTO `resurs` VALUES (89, 'Natrijum hlorid 99.5%', 'Hemikalija', 'Rastvor NaCl za pripremu fizioloskog rastvora i pufera.');
+INSERT INTO `resurs` VALUES (90, 'Hloroform analiticke cistote', 'Hemikalija', 'Rastvarac za ekstrakciju lipida i proteina.');
+INSERT INTO `resurs` VALUES (91, 'Restriktivna endonukleaza EcoRI', 'Reagent', 'Enzim za secenje DNK na specificnim mestima.');
+INSERT INTO `resurs` VALUES (92, 'ELISA kit za IL-6', 'Reagent', 'Komplet reagenasa za merenje interleukina 6 u serumu.');
+INSERT INTO `resurs` VALUES (93, 'ELISA kit za IL-6', 'Reagent', 'Komplet reagenasa za merenje interleukina 6 u serumu.');
+INSERT INTO `resurs` VALUES (94, 'PCR Master Mix 2x', 'Reagent', 'Gotova smesa za PCR reakciju sa DNA polimerazom.');
+INSERT INTO `resurs` VALUES (95, 'LB Broth', 'Medij', 'Nutritivni bujon za gajenje bakterije Escherichia coli.');
+INSERT INTO `resurs` VALUES (96, 'Triton X-100', 'Hemikalija', 'Nejonski detergent za liziranje celija.');
+INSERT INTO `resurs` VALUES (97, 'DMEM medijum sa glutaminom', 'Medij', 'Hranljivi medijum za kultivaciju adhezivnih celijskih linija.');
+INSERT INTO `resurs` VALUES (98, 'Hloroform analiticke cistote', 'Hemikalija', 'Rastvarac za ekstrakciju lipida i proteina.');
+INSERT INTO `resurs` VALUES (99, 'Natrijum hlorid 99.5%', 'Hemikalija', 'Rastvor NaCl za pripremu fizioloskog rastvora i pufera.');
+INSERT INTO `resurs` VALUES (100, 'Nitrilne rukavice L', 'Potrosni materijal', 'Zastiticne rukavice za laboratorijski rad.');
 
+-- -----------------------------------------------------
+-- pacijent
+-- -----------------------------------------------------
+INSERT INTO `pacijent` VALUES (1, 'Ana', 'Todorovic', '2005-06-21', 'Z');
+INSERT INTO `pacijent` VALUES (2, 'Sanja', 'Markovic', '1953-08-23', 'Z');
+INSERT INTO `pacijent` VALUES (3, 'Zoran', 'Ilic', '2000-08-08', 'M');
+INSERT INTO `pacijent` VALUES (4, 'Katarina', 'Stojanovic', '1980-08-10', 'Z');
+INSERT INTO `pacijent` VALUES (5, 'Bojan', 'Kovacevic', '1986-03-07', 'M');
+INSERT INTO `pacijent` VALUES (6, 'Zoran', 'Djordjevic', '1952-03-26', 'M');
+INSERT INTO `pacijent` VALUES (7, 'Nikola', 'Kovacevic', '1979-01-10', 'M');
+INSERT INTO `pacijent` VALUES (8, 'Isidora', 'Lazarevic', '1950-01-13', 'Z');
+INSERT INTO `pacijent` VALUES (9, 'Nenad', 'Nikolic', '1989-11-05', 'M');
+INSERT INTO `pacijent` VALUES (10, 'Marija', 'Jovanovic', '1953-07-22', 'Z');
+INSERT INTO `pacijent` VALUES (11, 'Zoran', 'Ilic', '1995-11-07', 'M');
+INSERT INTO `pacijent` VALUES (12, 'Dragana', 'Petrovic', '1951-09-03', 'Z');
+INSERT INTO `pacijent` VALUES (13, 'Isidora', 'Jovanovic', '2004-01-16', 'Z');
+INSERT INTO `pacijent` VALUES (14, 'Nenad', 'Savic', '1946-05-29', 'M');
+INSERT INTO `pacijent` VALUES (15, 'Nemanja', 'Popovic', '1980-09-25', 'M');
+INSERT INTO `pacijent` VALUES (16, 'Aleksandar', 'Stankovic', '1995-08-06', 'M');
+INSERT INTO `pacijent` VALUES (17, 'Nemanja', 'Kovacevic', '2005-09-28', 'M');
+INSERT INTO `pacijent` VALUES (18, 'Jovana', 'Simic', '1957-07-22', 'Z');
+INSERT INTO `pacijent` VALUES (19, 'Srdjan', 'Bojic', '1976-01-12', 'M');
+INSERT INTO `pacijent` VALUES (20, 'Petar', 'Milosevic', '1965-10-29', 'M');
+INSERT INTO `pacijent` VALUES (21, 'Uros', 'Mitrovic', '2000-01-28', 'M');
+INSERT INTO `pacijent` VALUES (22, 'Marija', 'Jovic', '2001-11-21', 'Z');
+INSERT INTO `pacijent` VALUES (23, 'Nina', 'Lazarevic', '1965-06-20', 'Z');
+INSERT INTO `pacijent` VALUES (24, 'Isidora', 'Kovacevic', '1983-09-29', 'Z');
+INSERT INTO `pacijent` VALUES (25, 'Nemanja', 'Lukic', '1979-02-06', 'M');
+INSERT INTO `pacijent` VALUES (26, 'Lazar', 'Djordjevic', '1967-02-10', 'M');
+INSERT INTO `pacijent` VALUES (27, 'Nikola', 'Stojanovic', '1958-11-02', 'M');
+INSERT INTO `pacijent` VALUES (28, 'Maja', 'Bojic', '1979-12-16', 'Z');
+INSERT INTO `pacijent` VALUES (29, 'Katarina', 'Markovic', '1953-03-18', 'Z');
+INSERT INTO `pacijent` VALUES (30, 'Aleksandar', 'Pavlovic', '1977-04-16', 'M');
+INSERT INTO `pacijent` VALUES (31, 'Ivana', 'Popovic', '1952-10-31', 'Z');
+INSERT INTO `pacijent` VALUES (32, 'Dejan', 'Pavlovic', '1994-12-21', 'M');
+INSERT INTO `pacijent` VALUES (33, 'Ivana', 'Jovic', '1953-01-15', 'Z');
+INSERT INTO `pacijent` VALUES (34, 'Isidora', 'Nikolic', '1998-07-22', 'Z');
+INSERT INTO `pacijent` VALUES (35, 'Jovana', 'Jovic', '1971-03-09', 'Z');
+INSERT INTO `pacijent` VALUES (36, 'Jovana', 'Simic', '1952-08-07', 'Z');
+INSERT INTO `pacijent` VALUES (37, 'Nemanja', 'Todorovic', '1960-03-19', 'M');
+INSERT INTO `pacijent` VALUES (38, 'Sanja', 'Popovic', '1969-02-15', 'Z');
+INSERT INTO `pacijent` VALUES (39, 'Dragana', 'Lazarevic', '1958-02-03', 'Z');
+INSERT INTO `pacijent` VALUES (40, 'Nenad', 'Milosevic', '1969-10-04', 'M');
+INSERT INTO `pacijent` VALUES (41, 'Vesna', 'Lazarevic', '1951-11-26', 'Z');
+INSERT INTO `pacijent` VALUES (42, 'Dragana', 'Peric', '2001-01-28', 'Z');
+INSERT INTO `pacijent` VALUES (43, 'Dunja', 'Mitrovic', '1962-07-18', 'Z');
+INSERT INTO `pacijent` VALUES (44, 'Ivana', 'Popovic', '1972-05-02', 'Z');
+INSERT INTO `pacijent` VALUES (45, 'Milan', 'Savic', '2000-08-22', 'M');
+INSERT INTO `pacijent` VALUES (46, 'Marija', 'Pavlovic', '1975-01-12', 'Z');
+INSERT INTO `pacijent` VALUES (47, 'Dunja', 'Popovic', '1971-12-15', 'Z');
+INSERT INTO `pacijent` VALUES (48, 'Dunja', 'Arsenic', '1963-01-08', 'Z');
+INSERT INTO `pacijent` VALUES (49, 'Marija', 'Stankovic', '1980-09-23', 'Z');
+INSERT INTO `pacijent` VALUES (50, 'Vesna', 'Bojic', '2001-10-12', 'Z');
+INSERT INTO `pacijent` VALUES (51, 'Lena', 'Peric', '1974-03-28', 'Z');
+INSERT INTO `pacijent` VALUES (52, 'Dragana', 'Kovacevic', '1977-09-30', 'Z');
+INSERT INTO `pacijent` VALUES (53, 'Nemanja', 'Ilic', '1998-02-18', 'M');
+INSERT INTO `pacijent` VALUES (54, 'Milos', 'Jovic', '1986-06-01', 'M');
+INSERT INTO `pacijent` VALUES (55, 'Ivan', 'Djordjevic', '1951-03-17', 'M');
+INSERT INTO `pacijent` VALUES (56, 'Sara', 'Popovic', '2001-10-27', 'Z');
+INSERT INTO `pacijent` VALUES (57, 'Tamara', 'Stojanovic', '2004-02-04', 'Z');
+INSERT INTO `pacijent` VALUES (58, 'Dejan', 'Kovacevic', '1951-08-21', 'M');
+INSERT INTO `pacijent` VALUES (59, 'Dunja', 'Lazarevic', '1997-03-27', 'Z');
+INSERT INTO `pacijent` VALUES (60, 'Isidora', 'Todorovic', '1982-07-12', 'Z');
+INSERT INTO `pacijent` VALUES (61, 'Bojan', 'Arsenic', '1993-03-03', 'M');
+INSERT INTO `pacijent` VALUES (62, 'Petar', 'Simic', '1967-04-10', 'M');
+INSERT INTO `pacijent` VALUES (63, 'Sanja', 'Ristic', '1999-12-20', 'Z');
+INSERT INTO `pacijent` VALUES (64, 'Nemanja', 'Ristic', '2005-10-12', 'M');
+INSERT INTO `pacijent` VALUES (65, 'Marija', 'Milosevic', '1954-07-04', 'Z');
+INSERT INTO `pacijent` VALUES (66, 'Petar', 'Stojanovic', '1964-12-01', 'M');
+INSERT INTO `pacijent` VALUES (67, 'Ivan', 'Vukovic', '1980-02-03', 'M');
+INSERT INTO `pacijent` VALUES (68, 'Lena', 'Arsenic', '1989-11-25', 'Z');
+INSERT INTO `pacijent` VALUES (69, 'Bojan', 'Jovic', '1988-04-24', 'M');
+INSERT INTO `pacijent` VALUES (70, 'Aleksandar', 'Milosevic', '1952-09-14', 'M');
+INSERT INTO `pacijent` VALUES (71, 'Vladimir', 'Vukovic', '1972-12-25', 'M');
+INSERT INTO `pacijent` VALUES (72, 'Nina', 'Ilic', '1991-10-02', 'Z');
+INSERT INTO `pacijent` VALUES (73, 'Katarina', 'Lazarevic', '1953-10-04', 'Z');
+INSERT INTO `pacijent` VALUES (74, 'Nina', 'Savic', '1951-01-11', 'Z');
+INSERT INTO `pacijent` VALUES (75, 'Jelena', 'Arsenic', '1955-04-30', 'Z');
+INSERT INTO `pacijent` VALUES (76, 'Uros', 'Ristic', '1954-10-24', 'M');
+INSERT INTO `pacijent` VALUES (77, 'Zoran', 'Todorovic', '1960-08-26', 'M');
+INSERT INTO `pacijent` VALUES (78, 'Uros', 'Filipovic', '1983-04-03', 'M');
+INSERT INTO `pacijent` VALUES (79, 'Tamara', 'Kovacevic', '2001-07-01', 'Z');
+INSERT INTO `pacijent` VALUES (80, 'Nenad', 'Ristic', '2003-12-21', 'M');
+INSERT INTO `pacijent` VALUES (81, 'Jovana', 'Jovic', '2000-02-05', 'Z');
+INSERT INTO `pacijent` VALUES (82, 'Ivan', 'Jovanovic', '1983-07-16', 'M');
+INSERT INTO `pacijent` VALUES (83, 'Ana', 'Arsenic', '1964-04-09', 'Z');
+INSERT INTO `pacijent` VALUES (84, 'Slobodan', 'Simic', '1950-08-13', 'M');
+INSERT INTO `pacijent` VALUES (85, 'Milos', 'Stankovic', '1977-10-26', 'M');
+INSERT INTO `pacijent` VALUES (86, 'Bojana', 'Pavlovic', '1955-03-24', 'Z');
+INSERT INTO `pacijent` VALUES (87, 'Sara', 'Todorovic', '2002-05-04', 'Z');
+INSERT INTO `pacijent` VALUES (88, 'Dunja', 'Kovacevic', '1999-11-05', 'Z');
+INSERT INTO `pacijent` VALUES (89, 'Lena', 'Markovic', '1976-03-19', 'Z');
+INSERT INTO `pacijent` VALUES (90, 'Nina', 'Mitrovic', '1960-06-24', 'Z');
+INSERT INTO `pacijent` VALUES (91, 'Dunja', 'Jovanovic', '1952-08-09', 'Z');
+INSERT INTO `pacijent` VALUES (92, 'Uros', 'Markovic', '1966-05-28', 'M');
+INSERT INTO `pacijent` VALUES (93, 'Ivana', 'Stankovic', '1978-06-29', 'Z');
+INSERT INTO `pacijent` VALUES (94, 'Srdjan', 'Kovacevic', '1982-07-10', 'M');
+INSERT INTO `pacijent` VALUES (95, 'Nemanja', 'Kovacevic', '1982-12-15', 'M');
+INSERT INTO `pacijent` VALUES (96, 'Djordje', 'Ristic', '1993-03-18', 'M');
+INSERT INTO `pacijent` VALUES (97, 'Milos', 'Stankovic', '1988-12-05', 'M');
+INSERT INTO `pacijent` VALUES (98, 'Maja', 'Stankovic', '1973-03-23', 'Z');
+INSERT INTO `pacijent` VALUES (99, 'Dunja', 'Petrovic', '1977-03-18', 'Z');
+INSERT INTO `pacijent` VALUES (100, 'Djordje', 'Popovic', '1962-07-04', 'M');
 
-INSERT INTO Ekspriment (id_ekspriment, naziv, opis, cilj, tip, trajanje, br_ucesnika, oblast, hipoteza)
-VALUES
-(1, 'Test pažnje u mirnom okruženju', 'Ispitivanje pažnje pacijenata u kontrolisanim uslovima', 'Procena nivoa koncentracije', 'Laboratorijski', 45, 20, 'Kognitivna psihologija', 'Mirno okruženje poboljšava pažnju'),
-(2, 'Test pažnje uz buku', 'Ispitivanje pažnje uz prisustvo zvučnih distraktora', 'Procena uticaja buke na pažnju', 'Laboratorijski', 50, 25, 'Kognitivna psihologija', 'Buka smanjuje koncentraciju'),
-(3, 'Ispitivanje kratkoročnog pamćenja', 'Eksperiment sa zadacima pamćenja nizova reči', 'Merenje kapaciteta kratkoročnog pamćenja', 'Laboratorijski', 40, 18, 'Kognitivna psihologija', 'Veći broj reči smanjuje tačnost prisećanja'),
-(4, 'Pamćenje vizuelnih stimulusa', 'Pacijenti pamte slike prikazane tokom sesije', 'Procena vizuelnog pamćenja', 'Laboratorijski', 45, 22, 'Kognitivna psihologija', 'Emotivne slike se lakše pamte'),
-(5, 'Uticaj stresa na pamćenje', 'Ispituje se pamćenje nakon izlaganja stresnim stimulansima', 'Procena veze stresa i pamćenja', 'Laboratorijski', 60, 24, 'Klinička psihologija', 'Stres negativno utiče na pamćenje'),
-(6, 'Anketa o nivou stresa', 'Pacijenti popunjavaju upitnik o subjektivnom stresu', 'Merenje subjektivnog stresa', 'Anketa', 20, 40, 'Klinička psihologija', 'Veći stres prati niža koncentracija'),
-(7, 'Anketa o kvalitetu sna', 'Ispituju se navike spavanja i kvalitet sna', 'Procena kvaliteta sna', 'Anketa', 25, 50, 'Klinička psihologija', 'Loš san povećava umor'),
-(8, 'Test emocionalnog prepoznavanja', 'Pacijenti prepoznaju emocije sa prikazanih lica', 'Procena prepoznavanja emocija', 'Laboratorijski', 35, 20, 'Socijalna psihologija', 'Emocije sreće se najbrže prepoznaju'),
-(9, 'Reakcija na pozitivne slike', 'Meri se reakcija pacijenata na pozitivne slike', 'Procena emocionalne reakcije', 'Laboratorijski', 30, 18, 'Psihologija emocija', 'Pozitivne slike izazivaju bržu reakciju'),
-(10, 'Reakcija na negativne slike', 'Meri se reakcija pacijenata na negativne slike', 'Procena emocionalne reakcije', 'Laboratorijski', 30, 18, 'Psihologija emocija', 'Negativne slike izazivaju jaču reakciju'),
-(11, 'Test brzine reakcije A', 'Pacijenti reaguju na vizuelni stimulus pritiskom tastera', 'Merenje brzine reakcije', 'Laboratorijski', 25, 30, 'Kognitivna psihologija', 'Jednostavni stimulusi daju brže reakcije'),
-(12, 'Test brzine reakcije B', 'Pacijenti reaguju na zvučni stimulus pritiskom tastera', 'Merenje brzine reakcije', 'Laboratorijski', 25, 30, 'Kognitivna psihologija', 'Zvučni stimulusi daju brže reakcije'),
-(13, 'Test podeljene pažnje', 'Pacijenti istovremeno rešavaju dva jednostavna zadatka', 'Procena podeljene pažnje', 'Laboratorijski', 50, 22, 'Kognitivna psihologija', 'Podeljena pažnja smanjuje tačnost'),
-(14, 'Test selektivne pažnje', 'Pacijenti izdvajaju relevantne stimuluse među distraktorima', 'Procena selektivne pažnje', 'Laboratorijski', 45, 24, 'Kognitivna psihologija', 'Distraktori smanjuju uspešnost'),
-(15, 'Stroop test boja', 'Pacijenti imenuju boje reči koje imaju konfliktno značenje', 'Merenje kognitivne kontrole', 'Laboratorijski', 35, 25, 'Kognitivna psihologija', 'Konfliktni stimulusi usporavaju odgovor'),
-(16, 'Upitnik motivacije za rad', 'Pacijenti popunjavaju upitnik o motivaciji', 'Procena motivacije', 'Anketa', 20, 45, 'Organizaciona psihologija', 'Viša motivacija prati veću istrajnost'),
-(17, 'Upitnik akademske motivacije', 'Ispituje se motivacija za učenje i rad', 'Procena akademske motivacije', 'Anketa', 25, 50, 'Pedagoška psihologija', 'Motivacija utiče na uspeh u zadacima'),
-(18, 'Test socijalne anksioznosti', 'Pacijenti odgovaraju na pitanja o socijalnim situacijama', 'Procena socijalne anksioznosti', 'Anketa', 30, 35, 'Socijalna psihologija', 'Veća anksioznost smanjuje sigurnost u grupi'),
-(19, 'Test samopouzdanja', 'Ispituje se nivo samopouzdanja kroz skalu procene', 'Procena samopouzdanja', 'Anketa', 20, 40, 'Klinička psihologija', 'Više samopouzdanje smanjuje stres'),
-(20, 'Procena impulsivnosti', 'Pacijenti rešavaju upitnik o impulsivnom ponašanju', 'Merenje impulsivnosti', 'Anketa', 20, 38, 'Klinička psihologija', 'Impulsivnost utiče na brzinu odluka'),
-(21, 'Test donošenja odluka pod pritiskom', 'Pacijenti biraju opcije u vremenski ograničenim zadacima', 'Procena odlučivanja pod pritiskom', 'Laboratorijski', 55, 25, 'Kognitivna psihologija', 'Vremenski pritisak smanjuje tačnost odluka'),
-(22, 'Test donošenja odluka bez pritiska', 'Pacijenti biraju opcije bez vremenskog ograničenja', 'Procena donošenja odluka', 'Laboratorijski', 45, 25, 'Kognitivna psihologija', 'Bez pritiska odluke su tačnije'),
-(23, 'Test verbalnog pamćenja', 'Pacijenti pamte i ponavljaju nizove reči', 'Procena verbalnog pamćenja', 'Laboratorijski', 40, 20, 'Kognitivna psihologija', 'Kraći nizovi se lakše pamte'),
-(24, 'Test prostorne orijentacije', 'Pacijenti rešavaju zadatke prostorne navigacije', 'Procena prostorne orijentacije', 'Laboratorijski', 45, 18, 'Kognitivna psihologija', 'Složeniji zadaci smanjuju uspešnost'),
-(25, 'Test vizuelne percepcije', 'Ispituje se prepoznavanje oblika i slika', 'Procena vizuelne percepcije', 'Laboratorijski', 35, 22, 'Kognitivna psihologija', 'Poznati oblici se brže prepoznaju'),
-(26, 'Test prepoznavanja obrazaca', 'Pacijenti otkrivaju pravilnosti u nizovima simbola', 'Procena uočavanja obrazaca', 'Laboratorijski', 40, 24, 'Kognitivna psihologija', 'Jednostavniji obrasci se brže rešavaju'),
-(27, 'Anketa o raspoloženju', 'Pacijenti procenjuju trenutno emocionalno stanje', 'Procena raspoloženja', 'Anketa', 15, 45, 'Psihologija emocija', 'Raspoloženje utiče na samoprocenu'),
-(28, 'Anketa o umoru', 'Pacijenti procenjuju nivo umora pre zadatka', 'Procena umora', 'Anketa', 15, 35, 'Klinička psihologija', 'Umor smanjuje koncentraciju'),
-(29, 'Eksperiment sa neutralnim rečima', 'Pacijenti pamte neutralne reči iz prikazane liste', 'Procena pamćenja reči', 'Laboratorijski', 35, 20, 'Kognitivna psihologija', 'Neutralne reči se pamte slabije od emotivnih'),
-(30, 'Eksperiment sa emotivnim rečima', 'Pacijenti pamte reči sa emocionalnim značenjem', 'Procena emocionalnog pamćenja', 'Laboratorijski', 35, 20, 'Psihologija emocija', 'Emotivne reči se bolje pamte'),
-(31, 'Test reakcije na svetlosni signal', 'Pacijenti pritiskaju taster nakon svetlosnog signala', 'Merenje reakcije na svetlost', 'Laboratorijski', 25, 30, 'Kognitivna psihologija', 'Jači signal ubrzava reakciju'),
-(32, 'Test reakcije na zvučni signal', 'Pacijenti pritiskaju taster nakon zvučnog signala', 'Merenje reakcije na zvuk', 'Laboratorijski', 25, 30, 'Kognitivna psihologija', 'Zvučni signal se brže detektuje'),
-(33, 'Test koncentracije tokom čitanja', 'Pacijenti čitaju tekst i odgovaraju na pitanja', 'Procena koncentracije pri čitanju', 'Laboratorijski', 50, 26, 'Kognitivna psihologija', 'Dužina teksta smanjuje tačnost odgovora'),
-(34, 'Test pažnje tokom slušanja', 'Pacijenti slušaju snimak i odgovaraju na pitanja', 'Procena pažnje pri slušanju', 'Laboratorijski', 45, 26, 'Kognitivna psihologija', 'Slušni distraktori smanjuju razumevanje'),
-(35, 'Ispitivanje uticaja muzike', 'Pacijenti rešavaju zadatke uz različitu muziku', 'Procena uticaja muzike na rad', 'Laboratorijski', 55, 30, 'Kognitivna psihologija', 'Mirna muzika poboljšava fokus'),
-(36, 'Ispitivanje uticaja tišine', 'Pacijenti rešavaju zadatke u tišini', 'Procena rada u tišini', 'Laboratorijski', 45, 30, 'Kognitivna psihologija', 'Tišina povećava tačnost odgovora'),
-(37, 'Anketa o radnim navikama', 'Pacijenti popunjavaju upitnik o dnevnim navikama', 'Procena radnih navika', 'Anketa', 20, 50, 'Organizaciona psihologija', 'Stabilne navike povećavaju produktivnost'),
-(38, 'Anketa o učenju', 'Pacijenti opisuju način učenja i organizacije', 'Procena strategija učenja', 'Anketa', 25, 45, 'Pedagoška psihologija', 'Dobre strategije poboljšavaju pamćenje'),
-(39, 'Test tolerancije na frustraciju', 'Pacijenti rešavaju zadatke sa namernim otežanjima', 'Procena reakcije na frustraciju', 'Laboratorijski', 50, 18, 'Klinička psihologija', 'Frustracija smanjuje istrajnost'),
-(40, 'Test rešavanja problema', 'Pacijenti rešavaju logičke problemske zadatke', 'Procena sposobnosti rešavanja problema', 'Laboratorijski', 45, 24, 'Kognitivna psihologija', 'Više vremena povećava tačnost'),
-(41, 'Test logičkog zaključivanja', 'Pacijenti rešavaju niz logičkih zadataka', 'Procena logičkog zaključivanja', 'Laboratorijski', 40, 25, 'Kognitivna psihologija', 'Lakši zadaci imaju veću uspešnost'),
-(42, 'Test kognitivne fleksibilnosti', 'Pacijenti menjaju pravila rešavanja tokom testa', 'Procena fleksibilnosti mišljenja', 'Laboratorijski', 45, 20, 'Kognitivna psihologija', 'Promena pravila usporava odgovor'),
-(43, 'Test emocionalne regulacije', 'Pacijenti procenjuju reakcije na emotivne stimuluse', 'Procena regulacije emocija', 'Laboratorijski', 50, 20, 'Psihologija emocija', 'Bolja regulacija smanjuje stres'),
-(44, 'Anketa o samoregulaciji', 'Ispituje se kontrola ponašanja i emocija', 'Procena samoregulacije', 'Anketa', 25, 40, 'Klinička psihologija', 'Samoregulacija smanjuje impulsivne reakcije'),
-(45, 'Test prepoznavanja lica', 'Pacijenti prepoznaju ranije prikazana lica', 'Procena memorije za lica', 'Laboratorijski', 35, 22, 'Socijalna psihologija', 'Poznata lica se brže prepoznaju'),
-(46, 'Test socijalne percepcije', 'Pacijenti procenjuju prikazane socijalne situacije', 'Procena socijalne percepcije', 'Laboratorijski', 40, 24, 'Socijalna psihologija', 'Jasnije situacije daju brže procene'),
-(47, 'Eksperiment grupne dinamike', 'Ispituje se ponašanje pacijenata u manjim grupama', 'Procena grupne dinamike', 'Laboratorijski', 60, 32, 'Socijalna psihologija', 'Grupa utiče na donošenje odluka'),
-(48, 'Anketa o socijalnoj podršci', 'Pacijenti procenjuju doživljaj socijalne podrške', 'Procena socijalne podrške', 'Anketa', 20, 45, 'Socijalna psihologija', 'Veća podrška smanjuje stres'),
-(49, 'Test učenja kroz ponavljanje', 'Pacijenti ponavljaju zadatke kroz više pokušaja', 'Procena efekta ponavljanja', 'Laboratorijski', 55, 25, 'Pedagoška psihologija', 'Ponavljanje poboljšava rezultat'),
-(50, 'Test učenja uz povratnu informaciju', 'Pacijenti dobijaju povratnu informaciju posle zadatka', 'Procena uticaja povratne informacije', 'Laboratorijski', 55, 25, 'Pedagoška psihologija', 'Povratna informacija poboljšava učenje'),
-(51, 'Anketa o emocijama tokom učenja', 'Pacijenti procenjuju emocije tokom zadataka učenja', 'Procena emocija pri učenju', 'Anketa', 25, 40, 'Pedagoška psihologija', 'Pozitivne emocije poboljšavaju učenje'),
-(52, 'Test pažnje kod adolescenata', 'Ispituje se pažnja kod mlađih pacijenata', 'Procena pažnje u razvoju', 'Laboratorijski', 40, 28, 'Razvojna psihologija', 'Uzrast utiče na stabilnost pažnje'),
-(53, 'Test pamćenja kod adolescenata', 'Ispituje se pamćenje kod mlađih pacijenata', 'Procena pamćenja u razvoju', 'Laboratorijski', 40, 28, 'Razvojna psihologija', 'Uzrast utiče na kapacitet pamćenja'),
-(54, 'Anketa o navikama adolescenata', 'Pacijenti odgovaraju na pitanja o svakodnevnim navikama', 'Procena razvojnih navika', 'Anketa', 25, 45, 'Razvojna psihologija', 'Navike utiču na emocionalno stanje'),
-(55, 'Test emocionalne stabilnosti', 'Pacijenti popunjavaju skalu emocionalne stabilnosti', 'Procena emocionalne stabilnosti', 'Anketa', 25, 35, 'Klinička psihologija', 'Stabilnost smanjuje reakciju na stres'),
-(56, 'Test reakcije na kritiku', 'Pacijenti procenjuju osećanja nakon kritičkih poruka', 'Procena reakcije na kritiku', 'Laboratorijski', 45, 20, 'Psihologija emocija', 'Kritika povećava negativne emocije'),
-(57, 'Test reakcije na pohvalu', 'Pacijenti procenjuju osećanja nakon pozitivnih poruka', 'Procena reakcije na pohvalu', 'Laboratorijski', 45, 20, 'Psihologija emocija', 'Pohvala povećava motivaciju'),
-(58, 'Test samoprocene uspeha', 'Pacijenti procenjuju uspešnost nakon rešavanja zadataka', 'Procena samoprocene uspeha', 'Anketa', 20, 35, 'Kognitivna psihologija', 'Samoprocena se razlikuje od stvarnog rezultata'),
-(59, 'Eksperiment sa vremenskim ograničenjem', 'Zadaci se rešavaju pod vremenskim pritiskom', 'Procena efekta vremenskog ograničenja', 'Laboratorijski', 40, 25, 'Kognitivna psihologija', 'Ograničeno vreme smanjuje tačnost'),
-(60, 'Eksperiment bez vremenskog ograničenja', 'Zadaci se rešavaju bez vremenskog pritiska', 'Procena rada bez vremenskog pritiska', 'Laboratorijski', 50, 25, 'Kognitivna psihologija', 'Više vremena povećava tačnost'),
-(61, 'Test reakcije na iznenadne zvuke', 'Pacijenti reaguju na neočekivane zvučne stimuluse', 'Procena reakcije na iznenadne zvuke', 'Laboratorijski', 30, 22, 'Psihologija emocija', 'Iznenadni zvuk povećava brzinu reakcije'),
-(62, 'Test reakcije na tihe zvuke', 'Pacijenti prepoznaju tihe zvučne stimuluse', 'Procena slušne pažnje', 'Laboratorijski', 30, 22, 'Kognitivna psihologija', 'Tihi zvukovi se sporije detektuju'),
-(63, 'Test vizuelnog pretraživanja', 'Pacijenti traže cilj među više vizuelnih elemenata', 'Procena vizuelne pažnje', 'Laboratorijski', 35, 24, 'Kognitivna psihologija', 'Više elemenata usporava pretragu'),
-(64, 'Test brzog prepoznavanja simbola', 'Pacijenti prepoznaju simbole prikazane kratko vreme', 'Procena brzine prepoznavanja', 'Laboratorijski', 35, 24, 'Kognitivna psihologija', 'Poznati simboli se brže prepoznaju'),
-(65, 'Anketa o zadovoljstvu tretmanom', 'Pacijenti procenjuju zadovoljstvo eksperimentalnom procedurom', 'Procena zadovoljstva pacijenata', 'Anketa', 20, 50, 'Klinička psihologija', 'Jasna procedura povećava zadovoljstvo'),
-(66, 'Anketa o razumevanju instrukcija', 'Pacijenti procenjuju jasnoću dobijenih instrukcija', 'Procena jasnoće instrukcija', 'Anketa', 15, 45, 'Pedagoška psihologija', 'Jasne instrukcije povećavaju uspešnost'),
-(67, 'Test pamćenja slika prirode', 'Pacijenti pamte slike prirodnog okruženja', 'Procena vizuelnog pamćenja', 'Laboratorijski', 35, 22, 'Kognitivna psihologija', 'Prirodne slike se lakše pamte'),
-(68, 'Test pamćenja urbanih slika', 'Pacijenti pamte slike urbanog okruženja', 'Procena vizuelnog pamćenja', 'Laboratorijski', 35, 22, 'Kognitivna psihologija', 'Složene slike se teže pamte'),
-(69, 'Test reakcije na socijalne scene', 'Pacijenti procenjuju prikazane socijalne situacije', 'Procena reakcije na socijalne scene', 'Laboratorijski', 45, 25, 'Socijalna psihologija', 'Socijalne scene izazivaju različite procene'),
-(70, 'Test procene poverenja', 'Pacijenti procenjuju poverenje prema prikazanim osobama', 'Procena socijalnog poverenja', 'Laboratorijski', 40, 25, 'Socijalna psihologija', 'Izraz lica utiče na poverenje'),
-(71, 'Test emocionalnog intenziteta', 'Pacijenti ocenjuju intenzitet prikazanih emocija', 'Procena emocionalnog intenziteta', 'Laboratorijski', 35, 24, 'Psihologija emocija', 'Jasnije emocije imaju višu ocenu'),
-(72, 'Anketa o ličnom blagostanju', 'Pacijenti procenjuju subjektivno blagostanje', 'Procena blagostanja', 'Anketa', 25, 45, 'Klinička psihologija', 'Veće blagostanje prati niži stres'),
-(73, 'Anketa o svakodnevnom stresu', 'Pacijenti opisuju stresne situacije iz svakodnevnog života', 'Procena svakodnevnog stresa', 'Anketa', 25, 45, 'Klinička psihologija', 'Česti stresori povećavaju umor'),
-(74, 'Test pamćenja nakon odmora', 'Pacijenti rešavaju zadatak nakon kratkog odmora', 'Procena efekta odmora na pamćenje', 'Laboratorijski', 45, 20, 'Kognitivna psihologija', 'Odmor poboljšava pamćenje'),
-(75, 'Test pažnje nakon odmora', 'Pacijenti rešavaju zadatak pažnje nakon odmora', 'Procena efekta odmora na pažnju', 'Laboratorijski', 45, 20, 'Kognitivna psihologija', 'Odmor povećava koncentraciju'),
-(76, 'Test pažnje nakon opterećenja', 'Pacijenti rešavaju zadatak pažnje nakon mentalnog napora', 'Procena efekta opterećenja na pažnju', 'Laboratorijski', 50, 20, 'Kognitivna psihologija', 'Opterećenje smanjuje pažnju'),
-(77, 'Test pamćenja nakon opterećenja', 'Pacijenti rešavaju zadatak pamćenja nakon mentalnog napora', 'Procena efekta opterećenja na pamćenje', 'Laboratorijski', 50, 20, 'Kognitivna psihologija', 'Opterećenje smanjuje pamćenje'),
-(78, 'Anketa o emocionalnim navikama', 'Pacijenti odgovaraju na pitanja o emocionalnim reakcijama', 'Procena emocionalnih navika', 'Anketa', 25, 40, 'Psihologija emocija', 'Navike utiču na regulaciju emocija'),
-(79, 'Anketa o socijalnim navikama', 'Pacijenti odgovaraju na pitanja o socijalnom ponašanju', 'Procena socijalnih navika', 'Anketa', 25, 40, 'Socijalna psihologija', 'Socijalne navike utiču na samopouzdanje'),
-(80, 'Test prepoznavanja pozitivnih emocija', 'Pacijenti prepoznaju pozitivne emocije na licima', 'Procena prepoznavanja pozitivnih emocija', 'Laboratorijski', 35, 22, 'Psihologija emocija', 'Pozitivne emocije se brže prepoznaju'),
-(81, 'Test prepoznavanja negativnih emocija', 'Pacijenti prepoznaju negativne emocije na licima', 'Procena prepoznavanja negativnih emocija', 'Laboratorijski', 35, 22, 'Psihologija emocija', 'Negativne emocije izazivaju dužu obradu'),
-(82, 'Test brzine čitanja', 'Pacijenti čitaju tekstove različite složenosti', 'Procena brzine čitanja', 'Laboratorijski', 40, 25, 'Kognitivna psihologija', 'Složeniji tekst usporava čitanje'),
-(83, 'Test razumevanja teksta', 'Pacijenti odgovaraju na pitanja posle čitanja teksta', 'Procena razumevanja teksta', 'Laboratorijski', 45, 25, 'Pedagoška psihologija', 'Bolja pažnja povećava razumevanje'),
-(84, 'Test razumevanja govora', 'Pacijenti slušaju snimak i odgovaraju na pitanja', 'Procena razumevanja govora', 'Laboratorijski', 45, 25, 'Kognitivna psihologija', 'Pozadinska buka smanjuje razumevanje'),
-(85, 'Anketa o navikama spavanja', 'Pacijenti opisuju vreme i kvalitet spavanja', 'Procena navika spavanja', 'Anketa', 20, 45, 'Klinička psihologija', 'Kraći san povećava umor'),
-(86, 'Anketa o dnevnom umoru', 'Pacijenti procenjuju nivo umora tokom dana', 'Procena dnevnog umora', 'Anketa', 20, 45, 'Klinička psihologija', 'Veći umor smanjuje pažnju'),
-(87, 'Test pažnje ujutru', 'Pacijenti rešavaju zadatke pažnje u jutarnjem terminu', 'Procena pažnje ujutru', 'Laboratorijski', 40, 24, 'Kognitivna psihologija', 'Jutarnji termin povećava uspešnost'),
-(88, 'Test pažnje popodne', 'Pacijenti rešavaju zadatke pažnje u popodnevnom terminu', 'Procena pažnje popodne', 'Laboratorijski', 40, 24, 'Kognitivna psihologija', 'Popodnevni umor smanjuje pažnju'),
-(89, 'Test pamćenja ujutru', 'Pacijenti rešavaju zadatke pamćenja u jutarnjem terminu', 'Procena pamćenja ujutru', 'Laboratorijski', 40, 24, 'Kognitivna psihologija', 'Jutarnji termin poboljšava pamćenje'),
-(90, 'Test pamćenja popodne', 'Pacijenti rešavaju zadatke pamćenja u popodnevnom terminu', 'Procena pamćenja popodne', 'Laboratorijski', 40, 24, 'Kognitivna psihologija', 'Popodnevni umor smanjuje pamćenje'),
-(91, 'Test reakcije posle pauze', 'Pacijenti reaguju na stimulus nakon kratke pauze', 'Procena efekta pauze na reakciju', 'Laboratorijski', 30, 22, 'Kognitivna psihologija', 'Pauza ubrzava reakciju'),
-(92, 'Test reakcije bez pauze', 'Pacijenti reaguju na stimulus bez prethodne pauze', 'Procena reakcije bez pauze', 'Laboratorijski', 30, 22, 'Kognitivna psihologija', 'Bez pauze reakcija je sporija'),
-(93, 'Test pažnje uz vizuelne distraktore', 'Pacijenti rešavaju zadatak uz dodatne vizuelne smetnje', 'Procena uticaja vizuelnih distraktora', 'Laboratorijski', 45, 25, 'Kognitivna psihologija', 'Vizuelni distraktori smanjuju tačnost'),
-(94, 'Test pažnje uz zvučne distraktore', 'Pacijenti rešavaju zadatak uz dodatne zvučne smetnje', 'Procena uticaja zvučnih distraktora', 'Laboratorijski', 45, 25, 'Kognitivna psihologija', 'Zvučni distraktori smanjuju tačnost'),
-(95, 'Test emocionalne pažnje', 'Pacijenti razlikuju emotivne i neutralne stimuluse', 'Procena pažnje na emocije', 'Laboratorijski', 45, 24, 'Psihologija emocija', 'Emotivni stimulusi privlače više pažnje'),
-(96, 'Test neutralne pažnje', 'Pacijenti rešavaju zadatak sa neutralnim stimulusima', 'Procena pažnje na neutralne stimuluse', 'Laboratorijski', 40, 24, 'Kognitivna psihologija', 'Neutralni stimulusi daju stabilnije rezultate'),
-(97, 'Anketa o doživljaju eksperimenta', 'Pacijenti ocenjuju iskustvo nakon završetka eksperimenta', 'Procena iskustva pacijenta', 'Anketa', 15, 50, 'Klinička psihologija', 'Bolje iskustvo povećava spremnost za saradnju'),
-(98, 'Anketa o jasnoći zadataka', 'Pacijenti ocenjuju koliko su zadaci bili jasni', 'Procena jasnoće zadataka', 'Anketa', 15, 50, 'Pedagoška psihologija', 'Jasniji zadaci povećavaju tačnost'),
-(99, 'Test učenja novih pojmova', 'Pacijenti uče nove pojmove i kasnije ih prepoznaju', 'Procena učenja novih pojmova', 'Laboratorijski', 55, 25, 'Pedagoška psihologija', 'Ponavljanje poboljšava prepoznavanje'),
-(100, 'Test učenja novih simbola', 'Pacijenti uče nove simbole i kasnije ih prepoznaju', 'Procena učenja novih simbola', 'Laboratorijski', 55, 25, 'Pedagoška psihologija', 'Vizuelno ponavljanje poboljšava učenje'),
-(101, 'Test samoprocene pažnje', 'Pacijenti procenjuju sopstvenu pažnju nakon zadatka', 'Procena samoprocene pažnje', 'Anketa', 20, 35, 'Kognitivna psihologija', 'Samoprocena ne prati uvek stvarni rezultat'),
-(102, 'Test samoprocene pamćenja', 'Pacijenti procenjuju sopstveno pamćenje nakon zadatka', 'Procena samoprocene pamćenja', 'Anketa', 20, 35, 'Kognitivna psihologija', 'Samoprocena može odstupati od rezultata'),
-(103, 'Eksperiment sa kratkim instrukcijama', 'Pacijenti rešavaju zadatke nakon kratkih instrukcija', 'Procena efekta kratkih instrukcija', 'Laboratorijski', 35, 24, 'Pedagoška psihologija', 'Kratke instrukcije smanjuju vreme pripreme'),
-(104, 'Eksperiment sa detaljnim instrukcijama', 'Pacijenti rešavaju zadatke nakon detaljnih instrukcija', 'Procena efekta detaljnih instrukcija', 'Laboratorijski', 45, 24, 'Pedagoška psihologija', 'Detaljne instrukcije povećavaju tačnost'),
-(105, 'Završna procena kognitivnog učinka', 'Objedinjuje zadatke pažnje, pamćenja i reakcije', 'Procena opšteg kognitivnog učinka', 'Laboratorijski', 60, 30, 'Kognitivna psihologija', 'Viši učinak prati bolja koncentracija');
+-- -----------------------------------------------------
+-- dostupni_resursi
+-- -----------------------------------------------------
+INSERT INTO `dostupni_resursi` VALUES (1, 53, 135);
+INSERT INTO `dostupni_resursi` VALUES (1, 64, 123);
+INSERT INTO `dostupni_resursi` VALUES (1, 65, 116);
+INSERT INTO `dostupni_resursi` VALUES (1, 72, 135);
+INSERT INTO `dostupni_resursi` VALUES (1, 84, 191);
+INSERT INTO `dostupni_resursi` VALUES (1, 88, 52);
+INSERT INTO `dostupni_resursi` VALUES (2, 4, 84);
+INSERT INTO `dostupni_resursi` VALUES (2, 73, 66);
+INSERT INTO `dostupni_resursi` VALUES (2, 98, 18);
+INSERT INTO `dostupni_resursi` VALUES (3, 22, 136);
+INSERT INTO `dostupni_resursi` VALUES (3, 29, 127);
+INSERT INTO `dostupni_resursi` VALUES (3, 37, 200);
+INSERT INTO `dostupni_resursi` VALUES (3, 69, 154);
+INSERT INTO `dostupni_resursi` VALUES (3, 100, 150);
+INSERT INTO `dostupni_resursi` VALUES (4, 15, 103);
+INSERT INTO `dostupni_resursi` VALUES (4, 35, 148);
+INSERT INTO `dostupni_resursi` VALUES (4, 74, 149);
+INSERT INTO `dostupni_resursi` VALUES (5, 57, 118);
+INSERT INTO `dostupni_resursi` VALUES (5, 93, 65);
+INSERT INTO `dostupni_resursi` VALUES (5, 98, 149);
+INSERT INTO `dostupni_resursi` VALUES (6, 84, 86);
+INSERT INTO `dostupni_resursi` VALUES (6, 95, 73);
+INSERT INTO `dostupni_resursi` VALUES (6, 97, 18);
+INSERT INTO `dostupni_resursi` VALUES (7, 12, 198);
+INSERT INTO `dostupni_resursi` VALUES (7, 16, 186);
+INSERT INTO `dostupni_resursi` VALUES (7, 34, 70);
+INSERT INTO `dostupni_resursi` VALUES (7, 45, 63);
+INSERT INTO `dostupni_resursi` VALUES (7, 57, 160);
+INSERT INTO `dostupni_resursi` VALUES (7, 100, 99);
+INSERT INTO `dostupni_resursi` VALUES (8, 8, 147);
+INSERT INTO `dostupni_resursi` VALUES (8, 18, 81);
+INSERT INTO `dostupni_resursi` VALUES (8, 22, 99);
+INSERT INTO `dostupni_resursi` VALUES (8, 27, 162);
+INSERT INTO `dostupni_resursi` VALUES (8, 73, 53);
+INSERT INTO `dostupni_resursi` VALUES (8, 79, 146);
+INSERT INTO `dostupni_resursi` VALUES (9, 35, 115);
+INSERT INTO `dostupni_resursi` VALUES (9, 38, 34);
+INSERT INTO `dostupni_resursi` VALUES (9, 66, 25);
+INSERT INTO `dostupni_resursi` VALUES (9, 74, 44);
+INSERT INTO `dostupni_resursi` VALUES (9, 91, 183);
+INSERT INTO `dostupni_resursi` VALUES (10, 17, 92);
+INSERT INTO `dostupni_resursi` VALUES (10, 19, 110);
+INSERT INTO `dostupni_resursi` VALUES (10, 32, 183);
+INSERT INTO `dostupni_resursi` VALUES (10, 84, 192);
+INSERT INTO `dostupni_resursi` VALUES (10, 90, 73);
+INSERT INTO `dostupni_resursi` VALUES (11, 19, 125);
+INSERT INTO `dostupni_resursi` VALUES (11, 35, 33);
+INSERT INTO `dostupni_resursi` VALUES (11, 49, 141);
+INSERT INTO `dostupni_resursi` VALUES (11, 54, 113);
+INSERT INTO `dostupni_resursi` VALUES (11, 74, 29);
+INSERT INTO `dostupni_resursi` VALUES (11, 81, 172);
+INSERT INTO `dostupni_resursi` VALUES (12, 42, 197);
+INSERT INTO `dostupni_resursi` VALUES (12, 48, 10);
+INSERT INTO `dostupni_resursi` VALUES (12, 59, 197);
+INSERT INTO `dostupni_resursi` VALUES (12, 63, 33);
+INSERT INTO `dostupni_resursi` VALUES (12, 89, 158);
+INSERT INTO `dostupni_resursi` VALUES (13, 9, 136);
+INSERT INTO `dostupni_resursi` VALUES (13, 46, 64);
+INSERT INTO `dostupni_resursi` VALUES (13, 69, 78);
+INSERT INTO `dostupni_resursi` VALUES (13, 82, 111);
+INSERT INTO `dostupni_resursi` VALUES (13, 86, 65);
+INSERT INTO `dostupni_resursi` VALUES (13, 90, 119);
+INSERT INTO `dostupni_resursi` VALUES (14, 17, 22);
+INSERT INTO `dostupni_resursi` VALUES (14, 37, 154);
+INSERT INTO `dostupni_resursi` VALUES (14, 44, 134);
+INSERT INTO `dostupni_resursi` VALUES (14, 71, 97);
+INSERT INTO `dostupni_resursi` VALUES (14, 74, 184);
+INSERT INTO `dostupni_resursi` VALUES (15, 13, 14);
+INSERT INTO `dostupni_resursi` VALUES (15, 59, 50);
+INSERT INTO `dostupni_resursi` VALUES (15, 81, 41);
+INSERT INTO `dostupni_resursi` VALUES (16, 1, 87);
+INSERT INTO `dostupni_resursi` VALUES (16, 17, 177);
+INSERT INTO `dostupni_resursi` VALUES (16, 26, 80);
+INSERT INTO `dostupni_resursi` VALUES (16, 55, 50);
+INSERT INTO `dostupni_resursi` VALUES (16, 59, 176);
+INSERT INTO `dostupni_resursi` VALUES (16, 89, 33);
+INSERT INTO `dostupni_resursi` VALUES (17, 11, 23);
+INSERT INTO `dostupni_resursi` VALUES (17, 33, 52);
+INSERT INTO `dostupni_resursi` VALUES (17, 48, 111);
+INSERT INTO `dostupni_resursi` VALUES (17, 84, 88);
+INSERT INTO `dostupni_resursi` VALUES (17, 86, 170);
+INSERT INTO `dostupni_resursi` VALUES (18, 12, 64);
+INSERT INTO `dostupni_resursi` VALUES (18, 55, 34);
+INSERT INTO `dostupni_resursi` VALUES (18, 84, 10);
+INSERT INTO `dostupni_resursi` VALUES (18, 91, 132);
+INSERT INTO `dostupni_resursi` VALUES (19, 17, 142);
+INSERT INTO `dostupni_resursi` VALUES (19, 29, 123);
+INSERT INTO `dostupni_resursi` VALUES (19, 76, 184);
+INSERT INTO `dostupni_resursi` VALUES (20, 2, 40);
+INSERT INTO `dostupni_resursi` VALUES (20, 44, 187);
+INSERT INTO `dostupni_resursi` VALUES (20, 90, 118);
+INSERT INTO `dostupni_resursi` VALUES (21, 10, 197);
+INSERT INTO `dostupni_resursi` VALUES (21, 30, 36);
+INSERT INTO `dostupni_resursi` VALUES (21, 50, 36);
+INSERT INTO `dostupni_resursi` VALUES (21, 62, 32);
+INSERT INTO `dostupni_resursi` VALUES (22, 18, 183);
+INSERT INTO `dostupni_resursi` VALUES (22, 39, 174);
+INSERT INTO `dostupni_resursi` VALUES (22, 48, 44);
+INSERT INTO `dostupni_resursi` VALUES (22, 49, 46);
+INSERT INTO `dostupni_resursi` VALUES (22, 100, 27);
+INSERT INTO `dostupni_resursi` VALUES (23, 22, 194);
+INSERT INTO `dostupni_resursi` VALUES (23, 79, 122);
+INSERT INTO `dostupni_resursi` VALUES (23, 84, 99);
+INSERT INTO `dostupni_resursi` VALUES (24, 20, 123);
+INSERT INTO `dostupni_resursi` VALUES (24, 53, 65);
+INSERT INTO `dostupni_resursi` VALUES (24, 81, 167);
+INSERT INTO `dostupni_resursi` VALUES (24, 96, 185);
+INSERT INTO `dostupni_resursi` VALUES (25, 13, 41);
+INSERT INTO `dostupni_resursi` VALUES (25, 18, 160);
+INSERT INTO `dostupni_resursi` VALUES (25, 97, 196);
+INSERT INTO `dostupni_resursi` VALUES (26, 18, 151);
+INSERT INTO `dostupni_resursi` VALUES (26, 32, 163);
+INSERT INTO `dostupni_resursi` VALUES (26, 36, 163);
+INSERT INTO `dostupni_resursi` VALUES (26, 41, 73);
+INSERT INTO `dostupni_resursi` VALUES (26, 45, 175);
+INSERT INTO `dostupni_resursi` VALUES (26, 55, 31);
+INSERT INTO `dostupni_resursi` VALUES (27, 4, 165);
+INSERT INTO `dostupni_resursi` VALUES (27, 39, 58);
+INSERT INTO `dostupni_resursi` VALUES (27, 85, 140);
+INSERT INTO `dostupni_resursi` VALUES (27, 89, 142);
+INSERT INTO `dostupni_resursi` VALUES (27, 100, 62);
+INSERT INTO `dostupni_resursi` VALUES (28, 7, 137);
+INSERT INTO `dostupni_resursi` VALUES (28, 31, 173);
+INSERT INTO `dostupni_resursi` VALUES (28, 38, 38);
+INSERT INTO `dostupni_resursi` VALUES (28, 50, 28);
+INSERT INTO `dostupni_resursi` VALUES (28, 64, 162);
+INSERT INTO `dostupni_resursi` VALUES (28, 83, 71);
+INSERT INTO `dostupni_resursi` VALUES (29, 17, 117);
+INSERT INTO `dostupni_resursi` VALUES (29, 41, 155);
+INSERT INTO `dostupni_resursi` VALUES (29, 47, 109);
+INSERT INTO `dostupni_resursi` VALUES (30, 23, 160);
+INSERT INTO `dostupni_resursi` VALUES (30, 61, 13);
+INSERT INTO `dostupni_resursi` VALUES (30, 70, 28);
+INSERT INTO `dostupni_resursi` VALUES (30, 88, 14);
+INSERT INTO `dostupni_resursi` VALUES (30, 98, 27);
+INSERT INTO `dostupni_resursi` VALUES (31, 6, 170);
+INSERT INTO `dostupni_resursi` VALUES (31, 8, 192);
+INSERT INTO `dostupni_resursi` VALUES (31, 28, 83);
+INSERT INTO `dostupni_resursi` VALUES (31, 51, 138);
+INSERT INTO `dostupni_resursi` VALUES (31, 65, 116);
+INSERT INTO `dostupni_resursi` VALUES (32, 11, 31);
+INSERT INTO `dostupni_resursi` VALUES (32, 52, 81);
+INSERT INTO `dostupni_resursi` VALUES (32, 69, 30);
+INSERT INTO `dostupni_resursi` VALUES (32, 79, 140);
+INSERT INTO `dostupni_resursi` VALUES (32, 82, 89);
+INSERT INTO `dostupni_resursi` VALUES (32, 90, 49);
+INSERT INTO `dostupni_resursi` VALUES (33, 20, 160);
+INSERT INTO `dostupni_resursi` VALUES (33, 42, 176);
+INSERT INTO `dostupni_resursi` VALUES (33, 51, 184);
+INSERT INTO `dostupni_resursi` VALUES (33, 69, 172);
+INSERT INTO `dostupni_resursi` VALUES (34, 40, 196);
+INSERT INTO `dostupni_resursi` VALUES (34, 56, 24);
+INSERT INTO `dostupni_resursi` VALUES (34, 90, 71);
+INSERT INTO `dostupni_resursi` VALUES (35, 12, 166);
+INSERT INTO `dostupni_resursi` VALUES (35, 15, 24);
+INSERT INTO `dostupni_resursi` VALUES (35, 56, 165);
+INSERT INTO `dostupni_resursi` VALUES (35, 59, 89);
+INSERT INTO `dostupni_resursi` VALUES (36, 2, 12);
+INSERT INTO `dostupni_resursi` VALUES (36, 16, 189);
+INSERT INTO `dostupni_resursi` VALUES (36, 18, 137);
+INSERT INTO `dostupni_resursi` VALUES (36, 91, 51);
+INSERT INTO `dostupni_resursi` VALUES (37, 22, 40);
+INSERT INTO `dostupni_resursi` VALUES (37, 34, 197);
+INSERT INTO `dostupni_resursi` VALUES (37, 48, 17);
+INSERT INTO `dostupni_resursi` VALUES (37, 67, 42);
+INSERT INTO `dostupni_resursi` VALUES (37, 93, 78);
+INSERT INTO `dostupni_resursi` VALUES (38, 9, 29);
+INSERT INTO `dostupni_resursi` VALUES (38, 34, 137);
+INSERT INTO `dostupni_resursi` VALUES (38, 35, 157);
+INSERT INTO `dostupni_resursi` VALUES (38, 55, 192);
+INSERT INTO `dostupni_resursi` VALUES (38, 68, 170);
+INSERT INTO `dostupni_resursi` VALUES (39, 8, 75);
+INSERT INTO `dostupni_resursi` VALUES (39, 22, 182);
+INSERT INTO `dostupni_resursi` VALUES (39, 47, 50);
+INSERT INTO `dostupni_resursi` VALUES (39, 64, 36);
+INSERT INTO `dostupni_resursi` VALUES (39, 66, 104);
+INSERT INTO `dostupni_resursi` VALUES (39, 73, 156);
+INSERT INTO `dostupni_resursi` VALUES (40, 30, 10);
+INSERT INTO `dostupni_resursi` VALUES (40, 66, 13);
+INSERT INTO `dostupni_resursi` VALUES (40, 95, 21);
+INSERT INTO `dostupni_resursi` VALUES (41, 6, 48);
+INSERT INTO `dostupni_resursi` VALUES (41, 47, 19);
+INSERT INTO `dostupni_resursi` VALUES (41, 50, 151);
+INSERT INTO `dostupni_resursi` VALUES (41, 61, 55);
+INSERT INTO `dostupni_resursi` VALUES (42, 29, 79);
+INSERT INTO `dostupni_resursi` VALUES (42, 32, 156);
+INSERT INTO `dostupni_resursi` VALUES (42, 41, 138);
+INSERT INTO `dostupni_resursi` VALUES (42, 42, 29);
+INSERT INTO `dostupni_resursi` VALUES (42, 54, 105);
+INSERT INTO `dostupni_resursi` VALUES (42, 93, 40);
+INSERT INTO `dostupni_resursi` VALUES (43, 23, 21);
+INSERT INTO `dostupni_resursi` VALUES (43, 29, 112);
+INSERT INTO `dostupni_resursi` VALUES (43, 67, 27);
+INSERT INTO `dostupni_resursi` VALUES (44, 12, 84);
+INSERT INTO `dostupni_resursi` VALUES (44, 37, 126);
+INSERT INTO `dostupni_resursi` VALUES (44, 40, 104);
+INSERT INTO `dostupni_resursi` VALUES (44, 42, 61);
+INSERT INTO `dostupni_resursi` VALUES (44, 71, 154);
+INSERT INTO `dostupni_resursi` VALUES (44, 100, 12);
+INSERT INTO `dostupni_resursi` VALUES (45, 32, 60);
+INSERT INTO `dostupni_resursi` VALUES (45, 48, 149);
+INSERT INTO `dostupni_resursi` VALUES (45, 60, 197);
+INSERT INTO `dostupni_resursi` VALUES (45, 80, 136);
+INSERT INTO `dostupni_resursi` VALUES (45, 95, 161);
+INSERT INTO `dostupni_resursi` VALUES (46, 1, 148);
+INSERT INTO `dostupni_resursi` VALUES (46, 4, 172);
+INSERT INTO `dostupni_resursi` VALUES (46, 20, 69);
+INSERT INTO `dostupni_resursi` VALUES (46, 53, 98);
+INSERT INTO `dostupni_resursi` VALUES (47, 1, 106);
+INSERT INTO `dostupni_resursi` VALUES (47, 43, 178);
+INSERT INTO `dostupni_resursi` VALUES (47, 98, 198);
+INSERT INTO `dostupni_resursi` VALUES (48, 14, 135);
+INSERT INTO `dostupni_resursi` VALUES (48, 27, 25);
+INSERT INTO `dostupni_resursi` VALUES (48, 31, 192);
+INSERT INTO `dostupni_resursi` VALUES (48, 54, 81);
+INSERT INTO `dostupni_resursi` VALUES (48, 68, 46);
+INSERT INTO `dostupni_resursi` VALUES (49, 6, 115);
+INSERT INTO `dostupni_resursi` VALUES (49, 30, 189);
+INSERT INTO `dostupni_resursi` VALUES (49, 67, 105);
+INSERT INTO `dostupni_resursi` VALUES (50, 11, 110);
+INSERT INTO `dostupni_resursi` VALUES (50, 13, 161);
+INSERT INTO `dostupni_resursi` VALUES (50, 18, 25);
+INSERT INTO `dostupni_resursi` VALUES (50, 65, 155);
+INSERT INTO `dostupni_resursi` VALUES (50, 75, 29);
+INSERT INTO `dostupni_resursi` VALUES (50, 96, 173);
+INSERT INTO `dostupni_resursi` VALUES (51, 17, 189);
+INSERT INTO `dostupni_resursi` VALUES (51, 31, 198);
+INSERT INTO `dostupni_resursi` VALUES (51, 34, 91);
+INSERT INTO `dostupni_resursi` VALUES (51, 38, 93);
+INSERT INTO `dostupni_resursi` VALUES (51, 41, 125);
+INSERT INTO `dostupni_resursi` VALUES (51, 85, 110);
+INSERT INTO `dostupni_resursi` VALUES (52, 10, 37);
+INSERT INTO `dostupni_resursi` VALUES (52, 18, 37);
+INSERT INTO `dostupni_resursi` VALUES (52, 26, 49);
+INSERT INTO `dostupni_resursi` VALUES (52, 30, 159);
+INSERT INTO `dostupni_resursi` VALUES (52, 100, 52);
+INSERT INTO `dostupni_resursi` VALUES (53, 16, 128);
+INSERT INTO `dostupni_resursi` VALUES (53, 41, 125);
+INSERT INTO `dostupni_resursi` VALUES (53, 46, 40);
+INSERT INTO `dostupni_resursi` VALUES (53, 53, 88);
+INSERT INTO `dostupni_resursi` VALUES (53, 60, 63);
+INSERT INTO `dostupni_resursi` VALUES (53, 69, 77);
+INSERT INTO `dostupni_resursi` VALUES (54, 21, 190);
+INSERT INTO `dostupni_resursi` VALUES (54, 39, 164);
+INSERT INTO `dostupni_resursi` VALUES (54, 88, 188);
+INSERT INTO `dostupni_resursi` VALUES (55, 19, 73);
+INSERT INTO `dostupni_resursi` VALUES (55, 28, 33);
+INSERT INTO `dostupni_resursi` VALUES (55, 42, 192);
+INSERT INTO `dostupni_resursi` VALUES (56, 7, 17);
+INSERT INTO `dostupni_resursi` VALUES (56, 39, 125);
+INSERT INTO `dostupni_resursi` VALUES (56, 51, 76);
+INSERT INTO `dostupni_resursi` VALUES (56, 66, 54);
+INSERT INTO `dostupni_resursi` VALUES (56, 87, 113);
+INSERT INTO `dostupni_resursi` VALUES (57, 13, 41);
+INSERT INTO `dostupni_resursi` VALUES (57, 14, 25);
+INSERT INTO `dostupni_resursi` VALUES (57, 18, 66);
+INSERT INTO `dostupni_resursi` VALUES (57, 60, 13);
+INSERT INTO `dostupni_resursi` VALUES (58, 26, 171);
+INSERT INTO `dostupni_resursi` VALUES (58, 48, 31);
+INSERT INTO `dostupni_resursi` VALUES (58, 52, 175);
+INSERT INTO `dostupni_resursi` VALUES (58, 88, 159);
+INSERT INTO `dostupni_resursi` VALUES (59, 3, 42);
+INSERT INTO `dostupni_resursi` VALUES (59, 9, 33);
+INSERT INTO `dostupni_resursi` VALUES (59, 10, 123);
+INSERT INTO `dostupni_resursi` VALUES (59, 26, 94);
+INSERT INTO `dostupni_resursi` VALUES (59, 83, 41);
+INSERT INTO `dostupni_resursi` VALUES (60, 7, 120);
+INSERT INTO `dostupni_resursi` VALUES (60, 22, 195);
+INSERT INTO `dostupni_resursi` VALUES (60, 60, 156);
+INSERT INTO `dostupni_resursi` VALUES (61, 4, 64);
+INSERT INTO `dostupni_resursi` VALUES (61, 23, 124);
+INSERT INTO `dostupni_resursi` VALUES (61, 49, 57);
+INSERT INTO `dostupni_resursi` VALUES (61, 55, 81);
+INSERT INTO `dostupni_resursi` VALUES (61, 64, 100);
+INSERT INTO `dostupni_resursi` VALUES (61, 88, 80);
+INSERT INTO `dostupni_resursi` VALUES (62, 5, 175);
+INSERT INTO `dostupni_resursi` VALUES (62, 32, 115);
+INSERT INTO `dostupni_resursi` VALUES (62, 79, 85);
+INSERT INTO `dostupni_resursi` VALUES (62, 80, 137);
+INSERT INTO `dostupni_resursi` VALUES (63, 8, 61);
+INSERT INTO `dostupni_resursi` VALUES (63, 12, 174);
+INSERT INTO `dostupni_resursi` VALUES (63, 18, 171);
+INSERT INTO `dostupni_resursi` VALUES (63, 36, 144);
+INSERT INTO `dostupni_resursi` VALUES (63, 50, 73);
+INSERT INTO `dostupni_resursi` VALUES (63, 54, 149);
+INSERT INTO `dostupni_resursi` VALUES (64, 46, 134);
+INSERT INTO `dostupni_resursi` VALUES (64, 49, 132);
+INSERT INTO `dostupni_resursi` VALUES (64, 92, 149);
+INSERT INTO `dostupni_resursi` VALUES (65, 35, 66);
+INSERT INTO `dostupni_resursi` VALUES (65, 42, 91);
+INSERT INTO `dostupni_resursi` VALUES (65, 50, 162);
+INSERT INTO `dostupni_resursi` VALUES (65, 65, 16);
+INSERT INTO `dostupni_resursi` VALUES (65, 73, 56);
+INSERT INTO `dostupni_resursi` VALUES (66, 8, 101);
+INSERT INTO `dostupni_resursi` VALUES (66, 36, 145);
+INSERT INTO `dostupni_resursi` VALUES (66, 100, 130);
+INSERT INTO `dostupni_resursi` VALUES (67, 13, 78);
+INSERT INTO `dostupni_resursi` VALUES (67, 21, 71);
+INSERT INTO `dostupni_resursi` VALUES (67, 32, 146);
+INSERT INTO `dostupni_resursi` VALUES (67, 85, 198);
+INSERT INTO `dostupni_resursi` VALUES (68, 29, 100);
+INSERT INTO `dostupni_resursi` VALUES (68, 74, 54);
+INSERT INTO `dostupni_resursi` VALUES (68, 98, 109);
+INSERT INTO `dostupni_resursi` VALUES (69, 31, 188);
+INSERT INTO `dostupni_resursi` VALUES (69, 41, 161);
+INSERT INTO `dostupni_resursi` VALUES (69, 76, 101);
+INSERT INTO `dostupni_resursi` VALUES (69, 95, 17);
+INSERT INTO `dostupni_resursi` VALUES (70, 19, 54);
+INSERT INTO `dostupni_resursi` VALUES (70, 25, 135);
+INSERT INTO `dostupni_resursi` VALUES (70, 64, 19);
+INSERT INTO `dostupni_resursi` VALUES (70, 70, 33);
+INSERT INTO `dostupni_resursi` VALUES (70, 73, 89);
+INSERT INTO `dostupni_resursi` VALUES (71, 29, 132);
+INSERT INTO `dostupni_resursi` VALUES (71, 30, 15);
+INSERT INTO `dostupni_resursi` VALUES (71, 78, 144);
+INSERT INTO `dostupni_resursi` VALUES (72, 26, 193);
+INSERT INTO `dostupni_resursi` VALUES (72, 43, 43);
+INSERT INTO `dostupni_resursi` VALUES (72, 79, 97);
+INSERT INTO `dostupni_resursi` VALUES (73, 3, 46);
+INSERT INTO `dostupni_resursi` VALUES (73, 8, 190);
+INSERT INTO `dostupni_resursi` VALUES (73, 19, 38);
+INSERT INTO `dostupni_resursi` VALUES (73, 42, 160);
+INSERT INTO `dostupni_resursi` VALUES (74, 10, 160);
+INSERT INTO `dostupni_resursi` VALUES (74, 48, 35);
+INSERT INTO `dostupni_resursi` VALUES (74, 51, 92);
+INSERT INTO `dostupni_resursi` VALUES (74, 85, 87);
+INSERT INTO `dostupni_resursi` VALUES (74, 91, 96);
+INSERT INTO `dostupni_resursi` VALUES (75, 21, 134);
+INSERT INTO `dostupni_resursi` VALUES (75, 56, 91);
+INSERT INTO `dostupni_resursi` VALUES (75, 82, 54);
+INSERT INTO `dostupni_resursi` VALUES (75, 94, 176);
+INSERT INTO `dostupni_resursi` VALUES (76, 23, 85);
+INSERT INTO `dostupni_resursi` VALUES (76, 29, 88);
+INSERT INTO `dostupni_resursi` VALUES (76, 49, 42);
+INSERT INTO `dostupni_resursi` VALUES (76, 76, 186);
+INSERT INTO `dostupni_resursi` VALUES (76, 86, 197);
+INSERT INTO `dostupni_resursi` VALUES (77, 1, 155);
+INSERT INTO `dostupni_resursi` VALUES (77, 74, 56);
+INSERT INTO `dostupni_resursi` VALUES (77, 90, 18);
+INSERT INTO `dostupni_resursi` VALUES (77, 94, 110);
+INSERT INTO `dostupni_resursi` VALUES (78, 14, 29);
+INSERT INTO `dostupni_resursi` VALUES (78, 29, 46);
+INSERT INTO `dostupni_resursi` VALUES (78, 73, 200);
+INSERT INTO `dostupni_resursi` VALUES (78, 79, 137);
+INSERT INTO `dostupni_resursi` VALUES (78, 82, 94);
+INSERT INTO `dostupni_resursi` VALUES (79, 22, 181);
+INSERT INTO `dostupni_resursi` VALUES (79, 41, 191);
+INSERT INTO `dostupni_resursi` VALUES (79, 45, 32);
+INSERT INTO `dostupni_resursi` VALUES (79, 82, 173);
+INSERT INTO `dostupni_resursi` VALUES (80, 2, 27);
+INSERT INTO `dostupni_resursi` VALUES (80, 27, 75);
+INSERT INTO `dostupni_resursi` VALUES (80, 32, 37);
+INSERT INTO `dostupni_resursi` VALUES (80, 34, 99);
+INSERT INTO `dostupni_resursi` VALUES (80, 58, 187);
+INSERT INTO `dostupni_resursi` VALUES (81, 7, 197);
+INSERT INTO `dostupni_resursi` VALUES (81, 50, 117);
+INSERT INTO `dostupni_resursi` VALUES (81, 57, 52);
+INSERT INTO `dostupni_resursi` VALUES (82, 13, 51);
+INSERT INTO `dostupni_resursi` VALUES (82, 45, 185);
+INSERT INTO `dostupni_resursi` VALUES (82, 49, 176);
+INSERT INTO `dostupni_resursi` VALUES (82, 62, 125);
+INSERT INTO `dostupni_resursi` VALUES (82, 64, 157);
+INSERT INTO `dostupni_resursi` VALUES (82, 70, 67);
+INSERT INTO `dostupni_resursi` VALUES (83, 3, 36);
+INSERT INTO `dostupni_resursi` VALUES (83, 5, 91);
+INSERT INTO `dostupni_resursi` VALUES (83, 38, 76);
+INSERT INTO `dostupni_resursi` VALUES (84, 22, 197);
+INSERT INTO `dostupni_resursi` VALUES (84, 44, 51);
+INSERT INTO `dostupni_resursi` VALUES (84, 49, 29);
+INSERT INTO `dostupni_resursi` VALUES (85, 44, 133);
+INSERT INTO `dostupni_resursi` VALUES (85, 77, 190);
+INSERT INTO `dostupni_resursi` VALUES (85, 79, 17);
+INSERT INTO `dostupni_resursi` VALUES (86, 7, 188);
+INSERT INTO `dostupni_resursi` VALUES (86, 21, 114);
+INSERT INTO `dostupni_resursi` VALUES (86, 22, 94);
+INSERT INTO `dostupni_resursi` VALUES (86, 56, 58);
+INSERT INTO `dostupni_resursi` VALUES (86, 78, 62);
+INSERT INTO `dostupni_resursi` VALUES (86, 84, 35);
+INSERT INTO `dostupni_resursi` VALUES (87, 13, 135);
+INSERT INTO `dostupni_resursi` VALUES (87, 31, 150);
+INSERT INTO `dostupni_resursi` VALUES (87, 37, 110);
+INSERT INTO `dostupni_resursi` VALUES (87, 39, 156);
+INSERT INTO `dostupni_resursi` VALUES (87, 85, 22);
+INSERT INTO `dostupni_resursi` VALUES (88, 1, 179);
+INSERT INTO `dostupni_resursi` VALUES (88, 7, 32);
+INSERT INTO `dostupni_resursi` VALUES (88, 47, 85);
+INSERT INTO `dostupni_resursi` VALUES (88, 55, 170);
+INSERT INTO `dostupni_resursi` VALUES (89, 4, 131);
+INSERT INTO `dostupni_resursi` VALUES (89, 13, 30);
+INSERT INTO `dostupni_resursi` VALUES (89, 22, 88);
+INSERT INTO `dostupni_resursi` VALUES (89, 26, 84);
+INSERT INTO `dostupni_resursi` VALUES (89, 27, 39);
+INSERT INTO `dostupni_resursi` VALUES (89, 82, 111);
+INSERT INTO `dostupni_resursi` VALUES (90, 12, 107);
+INSERT INTO `dostupni_resursi` VALUES (90, 34, 104);
+INSERT INTO `dostupni_resursi` VALUES (90, 63, 109);
+INSERT INTO `dostupni_resursi` VALUES (90, 70, 57);
+INSERT INTO `dostupni_resursi` VALUES (90, 83, 104);
+INSERT INTO `dostupni_resursi` VALUES (90, 85, 57);
+INSERT INTO `dostupni_resursi` VALUES (91, 6, 154);
+INSERT INTO `dostupni_resursi` VALUES (91, 29, 180);
+INSERT INTO `dostupni_resursi` VALUES (91, 34, 25);
+INSERT INTO `dostupni_resursi` VALUES (91, 35, 34);
+INSERT INTO `dostupni_resursi` VALUES (91, 57, 48);
+INSERT INTO `dostupni_resursi` VALUES (91, 60, 188);
+INSERT INTO `dostupni_resursi` VALUES (92, 45, 160);
+INSERT INTO `dostupni_resursi` VALUES (92, 70, 68);
+INSERT INTO `dostupni_resursi` VALUES (92, 86, 115);
+INSERT INTO `dostupni_resursi` VALUES (93, 50, 147);
+INSERT INTO `dostupni_resursi` VALUES (93, 54, 131);
+INSERT INTO `dostupni_resursi` VALUES (93, 67, 185);
+INSERT INTO `dostupni_resursi` VALUES (94, 11, 138);
+INSERT INTO `dostupni_resursi` VALUES (94, 39, 18);
+INSERT INTO `dostupni_resursi` VALUES (94, 51, 156);
+INSERT INTO `dostupni_resursi` VALUES (94, 61, 192);
+INSERT INTO `dostupni_resursi` VALUES (95, 16, 52);
+INSERT INTO `dostupni_resursi` VALUES (95, 23, 42);
+INSERT INTO `dostupni_resursi` VALUES (95, 58, 59);
+INSERT INTO `dostupni_resursi` VALUES (95, 97, 64);
+INSERT INTO `dostupni_resursi` VALUES (96, 11, 61);
+INSERT INTO `dostupni_resursi` VALUES (96, 55, 121);
+INSERT INTO `dostupni_resursi` VALUES (96, 88, 170);
+INSERT INTO `dostupni_resursi` VALUES (97, 34, 32);
+INSERT INTO `dostupni_resursi` VALUES (97, 41, 109);
+INSERT INTO `dostupni_resursi` VALUES (97, 77, 27);
+INSERT INTO `dostupni_resursi` VALUES (97, 94, 152);
+INSERT INTO `dostupni_resursi` VALUES (98, 2, 38);
+INSERT INTO `dostupni_resursi` VALUES (98, 36, 160);
+INSERT INTO `dostupni_resursi` VALUES (98, 42, 169);
+INSERT INTO `dostupni_resursi` VALUES (98, 59, 117);
+INSERT INTO `dostupni_resursi` VALUES (98, 67, 143);
+INSERT INTO `dostupni_resursi` VALUES (98, 71, 189);
+INSERT INTO `dostupni_resursi` VALUES (99, 19, 37);
+INSERT INTO `dostupni_resursi` VALUES (99, 20, 35);
+INSERT INTO `dostupni_resursi` VALUES (99, 73, 154);
+INSERT INTO `dostupni_resursi` VALUES (99, 75, 83);
+INSERT INTO `dostupni_resursi` VALUES (99, 76, 35);
+INSERT INTO `dostupni_resursi` VALUES (99, 98, 147);
+INSERT INTO `dostupni_resursi` VALUES (100, 34, 165);
+INSERT INTO `dostupni_resursi` VALUES (100, 50, 131);
+INSERT INTO `dostupni_resursi` VALUES (100, 53, 156);
+INSERT INTO `dostupni_resursi` VALUES (100, 63, 54);
+INSERT INTO `dostupni_resursi` VALUES (100, 84, 19);
 
+-- -----------------------------------------------------
+-- izvodjenje
+-- -----------------------------------------------------
+INSERT INTO `izvodjenje` VALUES (1, '2023-09-26', 1, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 36, 52, 14);
+INSERT INTO `izvodjenje` VALUES (2, '2022-02-09', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 88, 89, 129);
+INSERT INTO `izvodjenje` VALUES (3, '2022-02-20', 1, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 43, 89, 129);
+INSERT INTO `izvodjenje` VALUES (4, '2022-01-21', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 61, 35, 81);
+INSERT INTO `izvodjenje` VALUES (5, '2024-05-13', 2, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 39, 40, 67);
+INSERT INTO `izvodjenje` VALUES (6, '2024-06-08', 3, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 90, 88, 128);
+INSERT INTO `izvodjenje` VALUES (7, '2024-03-03', 2, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 18, 39, 40);
+INSERT INTO `izvodjenje` VALUES (8, '2023-09-12', 3, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 42, 35, 81);
+INSERT INTO `izvodjenje` VALUES (9, '2022-08-05', 2, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 12, 25, 109);
+INSERT INTO `izvodjenje` VALUES (10, '2024-02-17', 4, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 53, 95, 133);
+INSERT INTO `izvodjenje` VALUES (11, '2022-03-09', 5, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 48, 8, 36);
+INSERT INTO `izvodjenje` VALUES (12, '2022-05-19', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 91, 65, 76);
+INSERT INTO `izvodjenje` VALUES (13, '2022-06-27', 3, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 68, 73, 124);
+INSERT INTO `izvodjenje` VALUES (14, '2022-02-03', 4, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 26, 8, 36);
+INSERT INTO `izvodjenje` VALUES (15, '2022-10-08', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 7, 47, 115);
+INSERT INTO `izvodjenje` VALUES (16, '2023-10-13', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 60, 65, 76);
+INSERT INTO `izvodjenje` VALUES (17, '2022-09-05', 4, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 16, 88, 128);
+INSERT INTO `izvodjenje` VALUES (18, '2022-07-01', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 63, 77, 73);
+INSERT INTO `izvodjenje` VALUES (19, '2022-12-19', 3, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 61, 76, 71);
+INSERT INTO `izvodjenje` VALUES (20, '2022-04-03', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 34, 96, 66);
+INSERT INTO `izvodjenje` VALUES (21, '2022-06-16', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 4, 50, 37);
+INSERT INTO `izvodjenje` VALUES (22, '2024-05-27', 5, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 74, 100, 16);
+INSERT INTO `izvodjenje` VALUES (23, '2022-10-03', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 83, 29, 42);
+INSERT INTO `izvodjenje` VALUES (24, '2024-06-04', 4, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 53, 66, 122);
+INSERT INTO `izvodjenje` VALUES (25, '2023-05-01', 1, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 99, 88, 128);
+INSERT INTO `izvodjenje` VALUES (26, '2023-09-08', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 17, 83, 50);
+INSERT INTO `izvodjenje` VALUES (27, '2023-09-15', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 2, 29, 98);
+INSERT INTO `izvodjenje` VALUES (28, '2023-03-10', 1, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 40, 92, 70);
+INSERT INTO `izvodjenje` VALUES (29, '2022-09-16', 4, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 49, 45, 58);
+INSERT INTO `izvodjenje` VALUES (30, '2023-08-22', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 60, 39, 40);
+INSERT INTO `izvodjenje` VALUES (31, '2023-07-29', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 1, 66, 122);
+INSERT INTO `izvodjenje` VALUES (32, '2022-11-02', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 77, 78, 126);
+INSERT INTO `izvodjenje` VALUES (33, '2022-12-11', 5, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 14, 62, 39);
+INSERT INTO `izvodjenje` VALUES (34, '2022-09-25', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 82, 42, 84);
+INSERT INTO `izvodjenje` VALUES (35, '2022-07-12', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 92, 84, 15);
+INSERT INTO `izvodjenje` VALUES (36, '2022-02-28', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 67, 98, 134);
+INSERT INTO `izvodjenje` VALUES (37, '2023-11-29', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 77, 52, 14);
+INSERT INTO `izvodjenje` VALUES (38, '2023-05-25', 5, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 93, 4, 88);
+INSERT INTO `izvodjenje` VALUES (39, '2023-02-02', 1, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 34, 54, 34);
+INSERT INTO `izvodjenje` VALUES (40, '2022-12-18', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 5, 75, 1);
+INSERT INTO `izvodjenje` VALUES (41, '2023-11-19', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 92, 29, 98);
+INSERT INTO `izvodjenje` VALUES (42, '2024-05-10', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 65, 39, 40);
+INSERT INTO `izvodjenje` VALUES (43, '2022-04-10', 3, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 72, 24, 89);
+INSERT INTO `izvodjenje` VALUES (44, '2024-01-13', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 17, 95, 133);
+INSERT INTO `izvodjenje` VALUES (45, '2023-11-28', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 72, 98, 134);
+INSERT INTO `izvodjenje` VALUES (46, '2022-08-16', 1, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 43, 84, 15);
+INSERT INTO `izvodjenje` VALUES (47, '2023-03-07', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 29, 96, 57);
+INSERT INTO `izvodjenje` VALUES (48, '2023-08-23', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 43, 48, 116);
+INSERT INTO `izvodjenje` VALUES (49, '2022-02-24', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 60, 16, 19);
+INSERT INTO `izvodjenje` VALUES (50, '2023-04-29', 4, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 82, 75, 1);
+INSERT INTO `izvodjenje` VALUES (51, '2024-06-07', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 25, 65, 76);
+INSERT INTO `izvodjenje` VALUES (52, '2023-02-28', 4, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 49, 68, 123);
+INSERT INTO `izvodjenje` VALUES (53, '2022-12-17', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 20, 18, 107);
+INSERT INTO `izvodjenje` VALUES (54, '2022-11-20', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 73, 59, 79);
+INSERT INTO `izvodjenje` VALUES (55, '2023-05-15', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 92, 24, 89);
+INSERT INTO `izvodjenje` VALUES (56, '2023-10-12', 4, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 81, 23, 80);
+INSERT INTO `izvodjenje` VALUES (57, '2022-08-03', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 1, 58, 119);
+INSERT INTO `izvodjenje` VALUES (58, '2023-05-17', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 100, 22, 46);
+INSERT INTO `izvodjenje` VALUES (59, '2022-05-13', 1, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 98, 100, 16);
+INSERT INTO `izvodjenje` VALUES (60, '2023-02-18', 5, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 56, 82, 127);
+INSERT INTO `izvodjenje` VALUES (61, '2022-02-08', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 62, 50, 37);
+INSERT INTO `izvodjenje` VALUES (62, '2022-01-15', 4, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 26, 94, 132);
+INSERT INTO `izvodjenje` VALUES (63, '2022-01-19', 3, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 42, 97, 55);
+INSERT INTO `izvodjenje` VALUES (64, '2022-08-20', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 1, 81, 27);
+INSERT INTO `izvodjenje` VALUES (65, '2022-04-16', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 45, 40, 8);
+INSERT INTO `izvodjenje` VALUES (66, '2022-06-21', 2, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 65, 76, 71);
+INSERT INTO `izvodjenje` VALUES (67, '2023-04-12', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 6, 39, 40);
+INSERT INTO `izvodjenje` VALUES (68, '2023-03-21', 5, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 67, 77, 73);
+INSERT INTO `izvodjenje` VALUES (69, '2023-05-17', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 88, 18, 107);
+INSERT INTO `izvodjenje` VALUES (70, '2024-04-11', 1, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 97, 25, 109);
+INSERT INTO `izvodjenje` VALUES (71, '2024-01-15', 1, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 3, 30, 32);
+INSERT INTO `izvodjenje` VALUES (72, '2023-08-27', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 28, 94, 132);
+INSERT INTO `izvodjenje` VALUES (73, '2023-12-30', 5, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 22, 16, 19);
+INSERT INTO `izvodjenje` VALUES (74, '2024-02-29', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 5, 49, 117);
+INSERT INTO `izvodjenje` VALUES (75, '2023-11-09', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 80, 7, 18);
+INSERT INTO `izvodjenje` VALUES (76, '2023-12-08', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 84, 3, 38);
+INSERT INTO `izvodjenje` VALUES (77, '2022-05-07', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 54, 57, 28);
+INSERT INTO `izvodjenje` VALUES (78, '2022-07-30', 4, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 33, 61, 4);
+INSERT INTO `izvodjenje` VALUES (79, '2022-11-05', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 88, 81, 27);
+INSERT INTO `izvodjenje` VALUES (80, '2023-09-30', 5, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 85, 13, 105);
+INSERT INTO `izvodjenje` VALUES (81, '2024-04-30', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 90, 18, 107);
+INSERT INTO `izvodjenje` VALUES (82, '2022-10-17', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 14, 66, 122);
+INSERT INTO `izvodjenje` VALUES (83, '2023-09-16', 5, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 14, 64, 121);
+INSERT INTO `izvodjenje` VALUES (84, '2023-01-02', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 100, 34, 25);
+INSERT INTO `izvodjenje` VALUES (85, '2022-02-10', 4, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 53, 38, 113);
+INSERT INTO `izvodjenje` VALUES (86, '2022-12-05', 1, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 64, 27, 111);
+INSERT INTO `izvodjenje` VALUES (87, '2022-04-24', 2, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 1, 2, 102);
+INSERT INTO `izvodjenje` VALUES (88, '2022-06-02', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 74, 86, 45);
+INSERT INTO `izvodjenje` VALUES (89, '2024-01-11', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 100, 66, 122);
+INSERT INTO `izvodjenje` VALUES (90, '2023-04-13', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 13, 33, 112);
+INSERT INTO `izvodjenje` VALUES (91, '2022-04-13', 1, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 34, 60, 20);
+INSERT INTO `izvodjenje` VALUES (92, '2023-01-04', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 23, 6, 74);
+INSERT INTO `izvodjenje` VALUES (93, '2024-01-27', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 87, 41, 114);
+INSERT INTO `izvodjenje` VALUES (94, '2022-01-10', 1, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 13, 98, 134);
+INSERT INTO `izvodjenje` VALUES (95, '2022-12-03', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 18, 85, 6);
+INSERT INTO `izvodjenje` VALUES (96, '2024-06-18', 1, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 57, 80, 61);
+INSERT INTO `izvodjenje` VALUES (97, '2022-07-07', 2, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 12, 48, 116);
+INSERT INTO `izvodjenje` VALUES (98, '2022-10-06', 4, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 52, 52, 14);
+INSERT INTO `izvodjenje` VALUES (99, '2024-03-30', 2, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 50, 89, 129);
+INSERT INTO `izvodjenje` VALUES (100, '2022-05-16', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 84, 22, 46);
+INSERT INTO `izvodjenje` VALUES (101, '2022-04-17', 5, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 93, 8, 36);
+INSERT INTO `izvodjenje` VALUES (102, '2022-07-05', 2, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 76, 62, 39);
+INSERT INTO `izvodjenje` VALUES (103, '2023-09-19', 4, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 49, 100, 82);
+INSERT INTO `izvodjenje` VALUES (104, '2023-05-10', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 88, 94, 132);
+INSERT INTO `izvodjenje` VALUES (105, '2023-03-28', 5, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 63, 15, 63);
+INSERT INTO `izvodjenje` VALUES (106, '2022-01-13', 1, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 9, 34, 52);
+INSERT INTO `izvodjenje` VALUES (107, '2023-11-17', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 87, 68, 123);
+INSERT INTO `izvodjenje` VALUES (108, '2023-03-20', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 44, 67, 93);
+INSERT INTO `izvodjenje` VALUES (109, '2022-12-21', 5, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 94, 32, 60);
+INSERT INTO `izvodjenje` VALUES (110, '2022-06-02', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 87, 83, 50);
+INSERT INTO `izvodjenje` VALUES (111, '2022-01-12', 3, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 72, 79, 22);
+INSERT INTO `izvodjenje` VALUES (112, '2024-05-22', 1, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 21, 65, 76);
+INSERT INTO `izvodjenje` VALUES (113, '2022-11-25', 5, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 22, 10, 104);
+INSERT INTO `izvodjenje` VALUES (114, '2023-06-04', 1, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 43, 36, 26);
+INSERT INTO `izvodjenje` VALUES (115, '2023-02-17', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 71, 83, 50);
+INSERT INTO `izvodjenje` VALUES (116, '2023-03-31', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 31, 11, 31);
+INSERT INTO `izvodjenje` VALUES (117, '2024-05-27', 5, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 74, 58, 119);
+INSERT INTO `izvodjenje` VALUES (118, '2023-05-25', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 58, 41, 114);
+INSERT INTO `izvodjenje` VALUES (119, '2023-02-18', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 84, 3, 38);
+INSERT INTO `izvodjenje` VALUES (120, '2024-04-25', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 5, 72, 95);
+INSERT INTO `izvodjenje` VALUES (121, '2024-06-30', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 78, 80, 61);
+INSERT INTO `izvodjenje` VALUES (122, '2022-12-16', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 72, 27, 111);
+INSERT INTO `izvodjenje` VALUES (123, '2022-12-06', 2, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 7, 29, 98);
+INSERT INTO `izvodjenje` VALUES (124, '2024-01-04', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 99, 80, 61);
+INSERT INTO `izvodjenje` VALUES (125, '2022-04-27', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 47, 92, 70);
+INSERT INTO `izvodjenje` VALUES (126, '2022-01-03', 1, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 98, 85, 6);
+INSERT INTO `izvodjenje` VALUES (127, '2023-07-15', 4, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 46, 82, 127);
+INSERT INTO `izvodjenje` VALUES (128, '2022-02-16', 5, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 48, 90, 72);
+INSERT INTO `izvodjenje` VALUES (129, '2024-04-21', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 22, 64, 121);
+INSERT INTO `izvodjenje` VALUES (130, '2022-04-20', 4, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 96, 93, 131);
+INSERT INTO `izvodjenje` VALUES (131, '2022-05-04', 2, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 79, 26, 110);
+INSERT INTO `izvodjenje` VALUES (132, '2024-04-24', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 51, 28, 53);
+INSERT INTO `izvodjenje` VALUES (133, '2022-04-21', 4, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 25, 92, 70);
+INSERT INTO `izvodjenje` VALUES (134, '2024-03-01', 1, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 54, 6, 74);
+INSERT INTO `izvodjenje` VALUES (135, '2023-05-26', 2, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 58, 59, 79);
+INSERT INTO `izvodjenje` VALUES (136, '2023-07-21', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 68, 95, 133);
+INSERT INTO `izvodjenje` VALUES (137, '2023-06-05', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 56, 75, 100);
+INSERT INTO `izvodjenje` VALUES (138, '2024-01-19', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 23, 89, 129);
+INSERT INTO `izvodjenje` VALUES (139, '2023-11-05', 5, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 17, 14, 106);
+INSERT INTO `izvodjenje` VALUES (140, '2023-03-05', 5, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 78, 42, 84);
+INSERT INTO `izvodjenje` VALUES (141, '2022-10-08', 4, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 89, 98, 134);
+INSERT INTO `izvodjenje` VALUES (142, '2024-04-04', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 44, 38, 113);
+INSERT INTO `izvodjenje` VALUES (143, '2024-05-13', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 18, 53, 118);
+INSERT INTO `izvodjenje` VALUES (144, '2022-07-25', 3, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 71, 41, 114);
+INSERT INTO `izvodjenje` VALUES (145, '2023-12-05', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 80, 92, 70);
+INSERT INTO `izvodjenje` VALUES (146, '2023-05-31', 3, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 87, 17, 62);
+INSERT INTO `izvodjenje` VALUES (147, '2023-12-29', 4, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 89, 82, 127);
+INSERT INTO `izvodjenje` VALUES (148, '2023-08-20', 1, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 98, 46, 90);
+INSERT INTO `izvodjenje` VALUES (149, '2023-11-22', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 86, 91, 130);
+INSERT INTO `izvodjenje` VALUES (150, '2024-04-07', 2, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 69, 37, 29);
+INSERT INTO `izvodjenje` VALUES (151, '2023-01-26', 5, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 67, 14, 106);
+INSERT INTO `izvodjenje` VALUES (152, '2022-07-24', 2, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 7, 86, 45);
+INSERT INTO `izvodjenje` VALUES (153, '2023-12-01', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 97, 21, 108);
+INSERT INTO `izvodjenje` VALUES (154, '2022-07-28', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 19, 8, 36);
+INSERT INTO `izvodjenje` VALUES (155, '2024-04-13', 3, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 70, 5, 103);
+INSERT INTO `izvodjenje` VALUES (156, '2024-01-31', 5, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 14, 79, 22);
+INSERT INTO `izvodjenje` VALUES (157, '2023-06-08', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 72, 50, 37);
+INSERT INTO `izvodjenje` VALUES (158, '2023-01-26', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 90, 37, 29);
+INSERT INTO `izvodjenje` VALUES (159, '2023-07-20', 1, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 54, 88, 128);
+INSERT INTO `izvodjenje` VALUES (160, '2022-07-27', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 2, 96, 57);
+INSERT INTO `izvodjenje` VALUES (161, '2023-10-11', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 100, 57, 3);
+INSERT INTO `izvodjenje` VALUES (162, '2024-02-13', 5, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 91, 83, 50);
+INSERT INTO `izvodjenje` VALUES (163, '2024-03-05', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 70, 95, 133);
+INSERT INTO `izvodjenje` VALUES (164, '2022-07-01', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 25, 38, 113);
+INSERT INTO `izvodjenje` VALUES (165, '2024-01-23', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 10, 24, 89);
+INSERT INTO `izvodjenje` VALUES (166, '2023-03-15', 4, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 16, 49, 117);
+INSERT INTO `izvodjenje` VALUES (167, '2022-06-14', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 72, 34, 25);
+INSERT INTO `izvodjenje` VALUES (168, '2023-04-23', 4, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 33, 1, 101);
+INSERT INTO `izvodjenje` VALUES (169, '2022-11-27', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 20, 6, 74);
+INSERT INTO `izvodjenje` VALUES (170, '2023-05-18', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 7, 100, 82);
+INSERT INTO `izvodjenje` VALUES (171, '2022-03-16', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 74, 71, 23);
+INSERT INTO `izvodjenje` VALUES (172, '2022-07-08', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 91, 41, 114);
+INSERT INTO `izvodjenje` VALUES (173, '2023-03-02', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 9, 65, 76);
+INSERT INTO `izvodjenje` VALUES (174, '2022-12-24', 2, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 69, 52, 14);
+INSERT INTO `izvodjenje` VALUES (175, '2022-12-06', 1, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 28, 85, 49);
+INSERT INTO `izvodjenje` VALUES (176, '2023-07-29', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 38, 28, 53);
+INSERT INTO `izvodjenje` VALUES (177, '2022-04-28', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 97, 84, 15);
+INSERT INTO `izvodjenje` VALUES (178, '2023-10-20', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 45, 58, 119);
+INSERT INTO `izvodjenje` VALUES (179, '2023-11-30', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 80, 32, 10);
+INSERT INTO `izvodjenje` VALUES (180, '2023-01-31', 3, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 42, 49, 117);
+INSERT INTO `izvodjenje` VALUES (181, '2022-01-26', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 70, 93, 131);
+INSERT INTO `izvodjenje` VALUES (182, '2023-06-11', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 67, 99, 11);
+INSERT INTO `izvodjenje` VALUES (183, '2022-02-14', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 66, 58, 119);
+INSERT INTO `izvodjenje` VALUES (184, '2023-06-11', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 84, 25, 109);
+INSERT INTO `izvodjenje` VALUES (185, '2023-10-04', 1, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 13, 22, 46);
+INSERT INTO `izvodjenje` VALUES (186, '2024-06-04', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 27, 86, 45);
+INSERT INTO `izvodjenje` VALUES (187, '2023-07-05', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 55, 14, 106);
+INSERT INTO `izvodjenje` VALUES (188, '2023-10-25', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 90, 95, 133);
+INSERT INTO `izvodjenje` VALUES (189, '2022-06-07', 1, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 10, 96, 66);
+INSERT INTO `izvodjenje` VALUES (190, '2022-02-08', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 59, 92, 70);
+INSERT INTO `izvodjenje` VALUES (191, '2024-03-24', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 10, 7, 18);
+INSERT INTO `izvodjenje` VALUES (192, '2022-09-22', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 72, 10, 104);
+INSERT INTO `izvodjenje` VALUES (193, '2023-03-20', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 50, 58, 119);
+INSERT INTO `izvodjenje` VALUES (194, '2023-07-02', 1, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 3, 50, 37);
+INSERT INTO `izvodjenje` VALUES (195, '2024-02-14', 4, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 83, 93, 131);
+INSERT INTO `izvodjenje` VALUES (196, '2023-01-02', 1, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 75, 6, 74);
+INSERT INTO `izvodjenje` VALUES (197, '2024-03-16', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 65, 14, 106);
+INSERT INTO `izvodjenje` VALUES (198, '2022-10-16', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 39, 78, 126);
+INSERT INTO `izvodjenje` VALUES (199, '2024-04-21', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 57, 49, 117);
+INSERT INTO `izvodjenje` VALUES (200, '2023-07-01', 3, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 4, 61, 4);
+INSERT INTO `izvodjenje` VALUES (201, '2024-03-26', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 18, 96, 57);
+INSERT INTO `izvodjenje` VALUES (202, '2022-11-02', 3, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 70, 38, 113);
+INSERT INTO `izvodjenje` VALUES (203, '2022-01-12', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 94, 83, 50);
+INSERT INTO `izvodjenje` VALUES (204, '2022-02-12', 3, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 72, 19, 9);
+INSERT INTO `izvodjenje` VALUES (205, '2023-07-05', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 74, 77, 73);
+INSERT INTO `izvodjenje` VALUES (206, '2024-02-06', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 11, 40, 8);
+INSERT INTO `izvodjenje` VALUES (207, '2023-02-27', 5, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 93, 45, 58);
+INSERT INTO `izvodjenje` VALUES (208, '2022-06-14', 4, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 83, 66, 122);
+INSERT INTO `izvodjenje` VALUES (209, '2022-07-18', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 29, 79, 87);
+INSERT INTO `izvodjenje` VALUES (210, '2024-05-21', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 24, 86, 45);
+INSERT INTO `izvodjenje` VALUES (211, '2023-07-17', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 71, 60, 64);
+INSERT INTO `izvodjenje` VALUES (212, '2022-09-14', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 38, 86, 45);
+INSERT INTO `izvodjenje` VALUES (213, '2022-12-05', 4, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 26, 93, 131);
+INSERT INTO `izvodjenje` VALUES (214, '2022-04-13', 5, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 17, 86, 45);
+INSERT INTO `izvodjenje` VALUES (215, '2022-11-22', 3, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 80, 9, 59);
+INSERT INTO `izvodjenje` VALUES (216, '2023-12-12', 2, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 58, 43, 30);
+INSERT INTO `izvodjenje` VALUES (217, '2024-04-07', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 20, 73, 124);
+INSERT INTO `izvodjenje` VALUES (218, '2022-11-17', 5, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 55, 22, 46);
+INSERT INTO `izvodjenje` VALUES (219, '2022-10-11', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 29, 92, 70);
+INSERT INTO `izvodjenje` VALUES (220, '2024-06-17', 3, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 47, 18, 107);
+INSERT INTO `izvodjenje` VALUES (221, '2024-03-04', 3, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 60, 58, 119);
+INSERT INTO `izvodjenje` VALUES (222, '2022-06-29', 5, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 63, 71, 23);
+INSERT INTO `izvodjenje` VALUES (223, '2024-05-29', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 78, 11, 31);
+INSERT INTO `izvodjenje` VALUES (224, '2022-09-27', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 18, 69, 41);
+INSERT INTO `izvodjenje` VALUES (225, '2022-01-20', 4, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 81, 10, 104);
+INSERT INTO `izvodjenje` VALUES (226, '2024-04-12', 2, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 65, 81, 27);
+INSERT INTO `izvodjenje` VALUES (227, '2022-02-07', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 75, 52, 14);
+INSERT INTO `izvodjenje` VALUES (228, '2023-11-01', 1, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 34, 70, 35);
+INSERT INTO `izvodjenje` VALUES (229, '2022-08-17', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 20, 47, 115);
+INSERT INTO `izvodjenje` VALUES (230, '2022-05-18', 1, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 99, 76, 71);
+INSERT INTO `izvodjenje` VALUES (231, '2023-02-11', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 65, 66, 122);
+INSERT INTO `izvodjenje` VALUES (232, '2024-05-18', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 65, 2, 102);
+INSERT INTO `izvodjenje` VALUES (233, '2024-02-15', 2, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 79, 88, 128);
+INSERT INTO `izvodjenje` VALUES (234, '2022-07-03', 2, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 18, 58, 119);
+INSERT INTO `izvodjenje` VALUES (235, '2024-01-24', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 73, 85, 6);
+INSERT INTO `izvodjenje` VALUES (236, '2022-08-13', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 62, 46, 90);
+INSERT INTO `izvodjenje` VALUES (237, '2022-09-28', 5, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 63, 30, 32);
+INSERT INTO `izvodjenje` VALUES (238, '2023-06-15', 2, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 30, 6, 74);
+INSERT INTO `izvodjenje` VALUES (239, '2023-04-11', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 47, 50, 37);
+INSERT INTO `izvodjenje` VALUES (240, '2022-04-16', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 6, 6, 74);
+INSERT INTO `izvodjenje` VALUES (241, '2024-05-04', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 67, 82, 127);
+INSERT INTO `izvodjenje` VALUES (242, '2023-01-21', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 34, 75, 1);
+INSERT INTO `izvodjenje` VALUES (243, '2023-06-14', 4, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 49, 47, 115);
+INSERT INTO `izvodjenje` VALUES (244, '2022-12-28', 4, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 49, 29, 98);
+INSERT INTO `izvodjenje` VALUES (245, '2024-06-27', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 45, 63, 120);
+INSERT INTO `izvodjenje` VALUES (246, '2023-03-27', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 1, 65, 76);
+INSERT INTO `izvodjenje` VALUES (247, '2022-08-05', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 30, 10, 104);
+INSERT INTO `izvodjenje` VALUES (248, '2023-09-09', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 24, 21, 108);
+INSERT INTO `izvodjenje` VALUES (249, '2023-03-01', 4, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 16, 85, 6);
+INSERT INTO `izvodjenje` VALUES (250, '2023-05-09', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 43, 93, 131);
 
-INSERT INTO Istrazivac (id_istrazivac, ime, prezime, email, zvanje, oblast, kvalifikacije, iskustvo)
-VALUES
-(1, 'Marko', 'Petrovic', 'marko.petrovic1@lab.rs', 'Docent', 'Kognitivna', 'Doktor psihologije', '5 godina'),
-(2, 'Ana', 'Nikolic', 'ana.nikolic2@lab.rs', 'Profesor', 'Klinička', 'Doktor psihologije', '12 godina'),
-(3, 'Jovan', 'Jovanovic', 'jovan.jovanovic3@lab.rs', 'Asistent', 'Razvojna', 'Master psihologije', '3 godine'),
-(4, 'Milica', 'Ilic', 'milica.ilic4@lab.rs', 'Docent', 'Socijalna', 'Doktor psihologije', '6 godina'),
-(5, 'Nikola', 'Stojanovic', 'nikola.stojanovic5@lab.rs', 'Profesor', 'Psihometrija', 'Doktor psihologije', '14 godina'),
-(6, 'Sara', 'Pavlovic', 'sara.pavlovic6@lab.rs', 'Asistent', 'Kognitivna', 'Master psihologije', '2 godine'),
-(7, 'Luka', 'Milosevic', 'luka.milosevic7@lab.rs', 'Docent', 'Klinička', 'Doktor psihologije', '7 godina'),
-(8, 'Jelena', 'Simic', 'jelena.simic8@lab.rs', 'Profesor', 'Razvojna', 'Doktor psihologije', '15 godina'),
-(9, 'Stefan', 'Markovic', 'stefan.markovic9@lab.rs', 'Asistent', 'Socijalna', 'Master psihologije', '4 godine'),
-(10, 'Ivana', 'Popovic', 'ivana.popovic10@lab.rs', 'Docent', 'Psihometrija', 'Doktor psihologije', '8 godina'),
-(11, 'Petar', 'Ristic', 'petar.ristic11@lab.rs', 'Profesor', 'Kognitivna', 'Doktor psihologije', '16 godina'),
-(12, 'Marija', 'Lazic', 'marija.lazic12@lab.rs', 'Asistent', 'Klinička', 'Master psihologije', '2 godine'),
-(13, 'Vuk', 'Kostic', 'vuk.kostic13@lab.rs', 'Docent', 'Razvojna', 'Doktor psihologije', '6 godina'),
-(14, 'Tijana', 'Savic', 'tijana.savic14@lab.rs', 'Profesor', 'Socijalna', 'Doktor psihologije', '13 godina'),
-(15, 'Andrej', 'Djordjevic', 'andrej.djordjevic15@lab.rs', 'Asistent', 'Psihometrija', 'Master psihologije', '3 godine'),
-(16, 'Katarina', 'Vasic', 'katarina.vasic16@lab.rs', 'Docent', 'Kognitivna', 'Doktor psihologije', '7 godina'),
-(17, 'Filip', 'Matic', 'filip.matic17@lab.rs', 'Profesor', 'Klinička', 'Doktor psihologije', '18 godina'),
-(18, 'Dunja', 'Radovic', 'dunja.radovic18@lab.rs', 'Asistent', 'Razvojna', 'Master psihologije', '1 godina'),
-(19, 'Uros', 'Todorovic', 'uros.todorovic19@lab.rs', 'Docent', 'Socijalna', 'Doktor psihologije', '9 godina'),
-(20, 'Teodora', 'Zivkovic', 'teodora.zivkovic20@lab.rs', 'Profesor', 'Psihometrija', 'Doktor psihologije', '17 godina'),
-(21, 'Milos', 'Pantic', 'milos.pantic21@lab.rs', 'Asistent', 'Kognitivna', 'Master psihologije', '4 godine'),
-(22, 'Nina', 'Mihajlovic', 'nina.mihajlovic22@lab.rs', 'Docent', 'Klinička', 'Doktor psihologije', '6 godina'),
-(23, 'Vanja', 'Stevanovic', 'vanja.stevanovic23@lab.rs', 'Profesor', 'Razvojna', 'Doktor psihologije', '15 godina'),
-(24, 'Tamara', 'Obradovic', 'tamara.obradovic24@lab.rs', 'Asistent', 'Socijalna', 'Master psihologije', '2 godine'),
-(25, 'Aleksa', 'Gajic', 'aleksa.gajic25@lab.rs', 'Docent', 'Psihometrija', 'Doktor psihologije', '8 godina'),
-(26, 'Mina', 'Krstic', 'mina.krstic26@lab.rs', 'Profesor', 'Kognitivna', 'Doktor psihologije', '14 godina'),
-(27, 'Ognjen', 'Jankovic', 'ognjen.jankovic27@lab.rs', 'Asistent', 'Klinička', 'Master psihologije', '3 godine'),
-(28, 'Isidora', 'Peric', 'isidora.peric28@lab.rs', 'Docent', 'Razvojna', 'Doktor psihologije', '5 godina'),
-(29, 'Dusan', 'Mirkovic', 'dusan.mirkovic29@lab.rs', 'Profesor', 'Socijalna', 'Doktor psihologije', '19 godina'),
-(30, 'Lena', 'Mitrovic', 'lena.mitrovic30@lab.rs', 'Asistent', 'Psihometrija', 'Master psihologije', '2 godine'),
-(31, 'Pavle', 'Stankovic', 'pavle.stankovic31@lab.rs', 'Docent', 'Kognitivna', 'Doktor psihologije', '9 godina'),
-(32, 'Sofija', 'Vukovic', 'sofija.vukovic32@lab.rs', 'Profesor', 'Klinička', 'Doktor psihologije', '16 godina'),
-(33, 'Matija', 'Bojovic', 'matija.bojovic33@lab.rs', 'Asistent', 'Razvojna', 'Master psihologije', '1 godina'),
-(34, 'Anja', 'Marinkovic', 'anja.marinkovic34@lab.rs', 'Docent', 'Socijalna', 'Doktor psihologije', '7 godina'),
-(35, 'Relja', 'Knezevic', 'relja.knezevic35@lab.rs', 'Profesor', 'Psihometrija', 'Doktor psihologije', '20 godina'),
-(36, 'Iva', 'Mladenovic', 'iva.mladenovic36@lab.rs', 'Asistent', 'Kognitivna', 'Master psihologije', '3 godine'),
-(37, 'Bogdan', 'Dimitrijevic', 'bogdan.dimitrijevic37@lab.rs', 'Docent', 'Klinička', 'Doktor psihologije', '6 godina'),
-(38, 'Una', 'Stamenkovic', 'una.stamenkovic38@lab.rs', 'Profesor', 'Razvojna', 'Doktor psihologije', '13 godina'),
-(39, 'Viktor', 'Lukic', 'viktor.lukic39@lab.rs', 'Asistent', 'Socijalna', 'Master psihologije', '4 godine'),
-(40, 'Helena', 'Blagojevic', 'helena.blagojevic40@lab.rs', 'Docent', 'Psihometrija', 'Doktor psihologije', '8 godina'),
-(41, 'Mihailo', 'Pavicevic', 'mihailo.pavicevic41@lab.rs', 'Profesor', 'Kognitivna', 'Doktor psihologije', '17 godina'),
-(42, 'Natalija', 'Veselinovic', 'natalija.veselinovic42@lab.rs', 'Asistent', 'Klinička', 'Master psihologije', '2 godine'),
-(43, 'Damjan', 'Radosavljevic', 'damjan.radosavljevic43@lab.rs', 'Docent', 'Razvojna', 'Doktor psihologije', '5 godina'),
-(44, 'Emilija', 'Milovanovic', 'emilija.milovanovic44@lab.rs', 'Profesor', 'Socijalna', 'Doktor psihologije', '18 godina'),
-(45, 'Kosta', 'Vujovic', 'kosta.vujovic45@lab.rs', 'Asistent', 'Psihometrija', 'Master psihologije', '3 godine'),
-(46, 'Lenka', 'Maksimovic', 'lenka.maksimovic46@lab.rs', 'Docent', 'Kognitivna', 'Doktor psihologije', '7 godina'),
-(47, 'Vasilije', 'Tomic', 'vasilije.tomic47@lab.rs', 'Profesor', 'Klinička', 'Doktor psihologije', '15 godina'),
-(48, 'Petra', 'Nedic', 'petra.nedic48@lab.rs', 'Asistent', 'Razvojna', 'Master psihologije', '1 godina'),
-(49, 'Sava', 'Jovic', 'sava.jovic49@lab.rs', 'Docent', 'Socijalna', 'Doktor psihologije', '9 godina'),
-(50, 'Marta', 'Jelic', 'marta.jelic50@lab.rs', 'Profesor', 'Psihometrija', 'Doktor psihologije', '16 godina'),
-(51, 'Maksim', 'Bogdanovic', 'maksim.bogdanovic51@lab.rs', 'Asistent', 'Kognitivna', 'Master psihologije', '4 godine'),
-(52, 'Klara', 'Djuric', 'klara.djuric52@lab.rs', 'Docent', 'Klinička', 'Doktor psihologije', '6 godina'),
-(53, 'Ilija', 'Rankovic', 'ilija.rankovic53@lab.rs', 'Profesor', 'Razvojna', 'Doktor psihologije', '14 godina'),
-(54, 'Lana', 'Jevtic', 'lana.jevtic54@lab.rs', 'Asistent', 'Socijalna', 'Master psihologije', '2 godine'),
-(55, 'Danilo', 'Sretenovic', 'danilo.sretenovic55@lab.rs', 'Docent', 'Psihometrija', 'Doktor psihologije', '8 godina'),
-(56, 'Nađa', 'Vasiljevic', 'nadja.vasiljevic56@lab.rs', 'Profesor', 'Kognitivna', 'Doktor psihologije', '19 godina'),
-(57, 'Vladimir', 'Cvetkovic', 'vladimir.cvetkovic57@lab.rs', 'Asistent', 'Klinička', 'Master psihologije', '3 godine'),
-(58, 'Elena', 'Pavlov', 'elena.pavlov58@lab.rs', 'Docent', 'Razvojna', 'Doktor psihologije', '5 godina'),
-(59, 'Rastko', 'Spasic', 'rastko.spasic59@lab.rs', 'Profesor', 'Socijalna', 'Doktor psihologije', '13 godina'),
-(60, 'Mila', 'Veljkovic', 'mila.veljkovic60@lab.rs', 'Asistent', 'Psihometrija', 'Master psihologije', '2 godine'),
-(61, 'Andrija', 'Zaric', 'andrija.zaric61@lab.rs', 'Docent', 'Kognitivna', 'Doktor psihologije', '6 godina'),
-(62, 'Maša', 'Kovacevic', 'masa.kovacevic62@lab.rs', 'Profesor', 'Klinička', 'Doktor psihologije', '17 godina'),
-(63, 'Oleg', 'Maksimovic', 'oleg.maksimovic63@lab.rs', 'Asistent', 'Razvojna', 'Master psihologije', '1 godina'),
-(64, 'Lea', 'Tasic', 'lea.tasic64@lab.rs', 'Docent', 'Socijalna', 'Doktor psihologije', '7 godina'),
-(65, 'Veljko', 'Stojkovic', 'veljko.stojkovic65@lab.rs', 'Profesor', 'Psihometrija', 'Doktor psihologije', '15 godina'),
-(66, 'Jana', 'Milosavljevic', 'jana.milosavljevic66@lab.rs', 'Asistent', 'Kognitivna', 'Master psihologije', '4 godine'),
-(67, 'Boris', 'Vranic', 'boris.vranic67@lab.rs', 'Docent', 'Klinička', 'Doktor psihologije', '8 godina'),
-(68, 'Irina', 'Lazarevic', 'irina.lazarevic68@lab.rs', 'Profesor', 'Razvojna', 'Doktor psihologije', '20 godina'),
-(69, 'Milan', 'Zoric', 'milan.zoric69@lab.rs', 'Asistent', 'Socijalna', 'Master psihologije', '2 godine'),
-(70, 'Olga', 'Pavicevic', 'olga.pavicevic70@lab.rs', 'Docent', 'Psihometrija', 'Doktor psihologije', '6 godina'),
-(71, 'Dimitrije', 'Sekulic', 'dimitrije.sekulic71@lab.rs', 'Profesor', 'Kognitivna', 'Doktor psihologije', '18 godina'),
-(72, 'Nevena', 'Radojicic', 'nevena.radojicic72@lab.rs', 'Asistent', 'Klinička', 'Master psihologije', '3 godine'),
-(73, 'Miodrag', 'Karanovic', 'miodrag.karanovic73@lab.rs', 'Docent', 'Razvojna', 'Doktor psihologije', '5 godina'),
-(74, 'Tea', 'Ivković', 'tea.ivkovic74@lab.rs', 'Profesor', 'Socijalna', 'Doktor psihologije', '16 godina'),
-(75, 'Goran', 'Antonic', 'goran.antonic75@lab.rs', 'Asistent', 'Psihometrija', 'Master psihologije', '1 godina'),
-(76, 'Bojana', 'Radulovic', 'bojana.radulovic76@lab.rs', 'Docent', 'Kognitivna', 'Doktor psihologije', '9 godina'),
-(77, 'Lazar', 'Filipovic', 'lazar.filipovic77@lab.rs', 'Profesor', 'Klinička', 'Doktor psihologije', '14 godina'),
-(78, 'Kristina', 'Zivanovic', 'kristina.zivanovic78@lab.rs', 'Asistent', 'Razvojna', 'Master psihologije', '4 godine'),
-(79, 'Vera', 'Joksimovic', 'vera.joksimovic79@lab.rs', 'Docent', 'Socijalna', 'Doktor psihologije', '6 godina'),
-(80, 'Nemanja', 'Milic', 'nemanja.milic80@lab.rs', 'Profesor', 'Psihometrija', 'Doktor psihologije', '19 godina'),
-(81, 'Aleksandra', 'Pavlovic', 'aleksandra.pavlovic81@lab.rs', 'Asistent', 'Kognitivna', 'Master psihologije', '2 godine'),
-(82, 'Ognjen', 'Maric', 'ognjen.maric82@lab.rs', 'Docent', 'Klinička', 'Doktor psihologije', '7 godina'),
-(83, 'Tamara', 'Ristic', 'tamara.ristic83@lab.rs', 'Profesor', 'Razvojna', 'Doktor psihologije', '15 godina'),
-(84, 'Stefan', 'Perisic', 'stefan.perisic84@lab.rs', 'Asistent', 'Socijalna', 'Master psihologije', '3 godine'),
-(85, 'Milena', 'Kuzmanovic', 'milena.kuzmanovic85@lab.rs', 'Docent', 'Psihometrija', 'Doktor psihologije', '8 godina'),
-(86, 'Luka', 'Savic', 'luka.savic86@lab.rs', 'Profesor', 'Kognitivna', 'Doktor psihologije', '17 godina'),
-(87, 'Jovana', 'Ristic', 'jovana.ristic87@lab.rs', 'Asistent', 'Klinička', 'Master psihologije', '2 godine'),
-(88, 'Mihajlo', 'Todorovic', 'mihajlo.todorovic88@lab.rs', 'Docent', 'Razvojna', 'Doktor psihologije', '5 godina'),
-(89, 'Anđela', 'Kostic', 'andjela.kostic89@lab.rs', 'Profesor', 'Socijalna', 'Doktor psihologije', '13 godina'),
-(90, 'Filip', 'Jovanovic', 'filip.jovanovic90@lab.rs', 'Asistent', 'Psihometrija', 'Master psihologije', '4 godine'),
-(91, 'Teodor', 'Markovic', 'teodor.markovic91@lab.rs', 'Docent', 'Kognitivna', 'Doktor psihologije', '6 godina'),
-(92, 'Sanja', 'Nikolic', 'sanja.nikolic92@lab.rs', 'Profesor', 'Klinička', 'Doktor psihologije', '18 godina'),
-(93, 'Matea', 'Stojanovic', 'matea.stojanovic93@lab.rs', 'Asistent', 'Razvojna', 'Master psihologije', '1 godina'),
-(94, 'Ivan', 'Popovic', 'ivan.popovic94@lab.rs', 'Docent', 'Socijalna', 'Doktor psihologije', '9 godina'),
-(95, 'Nadja', 'Vasic', 'nadja.vasic95@lab.rs', 'Profesor', 'Psihometrija', 'Doktor psihologije', '16 godina'),
-(96, 'Vukasin', 'Jelic', 'vukasin.jelic96@lab.rs', 'Asistent', 'Kognitivna', 'Master psihologije', '3 godine'),
-(97, 'Lidija', 'Milosevic', 'lidija.milosevic97@lab.rs', 'Docent', 'Klinička', 'Doktor psihologije', '7 godina'),
-(98, 'Miroslav', 'Simic', 'miroslav.simic98@lab.rs', 'Profesor', 'Razvojna', 'Doktor psihologije', '14 godina'),
-(99, 'Irena', 'Djordjevic', 'irena.djordjevic99@lab.rs', 'Asistent', 'Socijalna', 'Master psihologije', '2 godine'),
-(100, 'Mladen', 'Lazic', 'mladen.lazic100@lab.rs', 'Docent', 'Psihometrija', 'Doktor psihologije', '8 godina'),
-(101, 'Viktorija', 'Tomic', 'viktorija.tomic101@lab.rs', 'Profesor', 'Kognitivna', 'Doktor psihologije', '20 godina'),
-(102, 'Aleksandar', 'Gajic', 'aleksandar.gajic102@lab.rs', 'Asistent', 'Klinička', 'Master psihologije', '4 godine'),
-(103, 'Ksenija', 'Matic', 'ksenija.matic103@lab.rs', 'Docent', 'Razvojna', 'Doktor psihologije', '6 godina'),
-(104, 'Petar', 'Radovic', 'petar.radovic104@lab.rs', 'Profesor', 'Socijalna', 'Doktor psihologije', '15 godina'),
-(105, 'Marina', 'Stevanovic', 'marina.stevanovic105@lab.rs', 'Asistent', 'Psihometrija', 'Master psihologije', '3 godine');
+-- -----------------------------------------------------
+-- potrebni_resursi
+-- -----------------------------------------------------
+INSERT INTO `potrebni_resursi` VALUES (18, 1, 36, 11);
+INSERT INTO `potrebni_resursi` VALUES (10, 1, 36, 27);
+INSERT INTO `potrebni_resursi` VALUES (13, 2, 88, 2);
+INSERT INTO `potrebni_resursi` VALUES (22, 3, 43, 38);
+INSERT INTO `potrebni_resursi` VALUES (56, 4, 61, 41);
+INSERT INTO `potrebni_resursi` VALUES (66, 5, 39, 3);
+INSERT INTO `potrebni_resursi` VALUES (47, 6, 90, 17);
+INSERT INTO `potrebni_resursi` VALUES (73, 7, 18, 26);
+INSERT INTO `potrebni_resursi` VALUES (15, 8, 42, 3);
+INSERT INTO `potrebni_resursi` VALUES (18, 9, 12, 39);
+INSERT INTO `potrebni_resursi` VALUES (23, 10, 53, 15);
+INSERT INTO `potrebni_resursi` VALUES (16, 10, 53, 27);
+INSERT INTO `potrebni_resursi` VALUES (8, 11, 48, 50);
+INSERT INTO `potrebni_resursi` VALUES (35, 12, 91, 43);
+INSERT INTO `potrebni_resursi` VALUES (8, 13, 68, 44);
+INSERT INTO `potrebni_resursi` VALUES (3, 13, 68, 22);
+INSERT INTO `potrebni_resursi` VALUES (8, 14, 26, 5);
+INSERT INTO `potrebni_resursi` VALUES (73, 14, 26, 15);
+INSERT INTO `potrebni_resursi` VALUES (1, 15, 7, 7);
+INSERT INTO `potrebni_resursi` VALUES (43, 15, 7, 2);
+INSERT INTO `potrebni_resursi` VALUES (35, 16, 60, 33);
+INSERT INTO `potrebni_resursi` VALUES (47, 17, 16, 7);
+INSERT INTO `potrebni_resursi` VALUES (1, 17, 16, 12);
+INSERT INTO `potrebni_resursi` VALUES (94, 18, 63, 33);
+INSERT INTO `potrebni_resursi` VALUES (90, 18, 63, 4);
+INSERT INTO `potrebni_resursi` VALUES (23, 19, 61, 43);
+INSERT INTO `potrebni_resursi` VALUES (88, 20, 34, 35);
+INSERT INTO `potrebni_resursi` VALUES (18, 21, 4, 21);
+INSERT INTO `potrebni_resursi` VALUES (63, 22, 74, 24);
+INSERT INTO `potrebni_resursi` VALUES (84, 22, 74, 2);
+INSERT INTO `potrebni_resursi` VALUES (47, 23, 83, 50);
+INSERT INTO `potrebni_resursi` VALUES (41, 23, 83, 25);
+INSERT INTO `potrebni_resursi` VALUES (8, 24, 53, 28);
+INSERT INTO `potrebni_resursi` VALUES (100, 24, 53, 9);
+INSERT INTO `potrebni_resursi` VALUES (55, 25, 99, 6);
+INSERT INTO `potrebni_resursi` VALUES (7, 25, 99, 19);
+INSERT INTO `potrebni_resursi` VALUES (38, 26, 17, 1);
+INSERT INTO `potrebni_resursi` VALUES (5, 26, 17, 46);
+INSERT INTO `potrebni_resursi` VALUES (17, 27, 2, 34);
+INSERT INTO `potrebni_resursi` VALUES (70, 28, 40, 1);
+INSERT INTO `potrebni_resursi` VALUES (80, 29, 49, 27);
+INSERT INTO `potrebni_resursi` VALUES (32, 29, 49, 24);
+INSERT INTO `potrebni_resursi` VALUES (47, 30, 60, 28);
+INSERT INTO `potrebni_resursi` VALUES (36, 31, 1, 37);
+INSERT INTO `potrebni_resursi` VALUES (8, 31, 1, 24);
+INSERT INTO `potrebni_resursi` VALUES (73, 32, 77, 27);
+INSERT INTO `potrebni_resursi` VALUES (29, 32, 77, 36);
+INSERT INTO `potrebni_resursi` VALUES (79, 33, 14, 36);
+INSERT INTO `potrebni_resursi` VALUES (32, 33, 14, 36);
+INSERT INTO `potrebni_resursi` VALUES (32, 34, 82, 37);
+INSERT INTO `potrebni_resursi` VALUES (41, 34, 82, 23);
+INSERT INTO `potrebni_resursi` VALUES (49, 35, 92, 28);
+INSERT INTO `potrebni_resursi` VALUES (44, 35, 92, 43);
+INSERT INTO `potrebni_resursi` VALUES (2, 36, 67, 15);
+INSERT INTO `potrebni_resursi` VALUES (10, 37, 77, 14);
+INSERT INTO `potrebni_resursi` VALUES (30, 37, 77, 33);
+INSERT INTO `potrebni_resursi` VALUES (15, 38, 93, 11);
+INSERT INTO `potrebni_resursi` VALUES (74, 38, 93, 25);
+INSERT INTO `potrebni_resursi` VALUES (21, 39, 34, 10);
+INSERT INTO `potrebni_resursi` VALUES (82, 40, 5, 5);
+INSERT INTO `potrebni_resursi` VALUES (21, 40, 5, 17);
+INSERT INTO `potrebni_resursi` VALUES (41, 41, 92, 6);
+INSERT INTO `potrebni_resursi` VALUES (22, 42, 65, 25);
+INSERT INTO `potrebni_resursi` VALUES (20, 43, 72, 39);
+INSERT INTO `potrebni_resursi` VALUES (53, 43, 72, 4);
+INSERT INTO `potrebni_resursi` VALUES (23, 44, 17, 29);
+INSERT INTO `potrebni_resursi` VALUES (42, 45, 72, 43);
+INSERT INTO `potrebni_resursi` VALUES (44, 46, 43, 39);
+INSERT INTO `potrebni_resursi` VALUES (49, 46, 43, 17);
+INSERT INTO `potrebni_resursi` VALUES (88, 47, 29, 11);
+INSERT INTO `potrebni_resursi` VALUES (68, 48, 43, 16);
+INSERT INTO `potrebni_resursi` VALUES (1, 49, 60, 6);
+INSERT INTO `potrebni_resursi` VALUES (82, 50, 82, 43);
+INSERT INTO `potrebni_resursi` VALUES (94, 50, 82, 26);
+INSERT INTO `potrebni_resursi` VALUES (35, 51, 25, 34);
+INSERT INTO `potrebni_resursi` VALUES (65, 51, 25, 1);
+INSERT INTO `potrebni_resursi` VALUES (98, 52, 49, 36);
+INSERT INTO `potrebni_resursi` VALUES (12, 53, 20, 18);
+INSERT INTO `potrebni_resursi` VALUES (84, 53, 20, 4);
+INSERT INTO `potrebni_resursi` VALUES (26, 54, 73, 26);
+INSERT INTO `potrebni_resursi` VALUES (20, 55, 92, 12);
+INSERT INTO `potrebni_resursi` VALUES (22, 56, 81, 36);
+INSERT INTO `potrebni_resursi` VALUES (79, 56, 81, 5);
+INSERT INTO `potrebni_resursi` VALUES (48, 57, 1, 26);
+INSERT INTO `potrebni_resursi` VALUES (26, 57, 1, 33);
+INSERT INTO `potrebni_resursi` VALUES (100, 58, 100, 23);
+INSERT INTO `potrebni_resursi` VALUES (18, 58, 100, 29);
+INSERT INTO `potrebni_resursi` VALUES (63, 59, 98, 50);
+INSERT INTO `potrebni_resursi` VALUES (84, 59, 98, 8);
+INSERT INTO `potrebni_resursi` VALUES (70, 60, 56, 38);
+INSERT INTO `potrebni_resursi` VALUES (62, 60, 56, 2);
+INSERT INTO `potrebni_resursi` VALUES (96, 61, 62, 5);
+INSERT INTO `potrebni_resursi` VALUES (75, 61, 62, 13);
+INSERT INTO `potrebni_resursi` VALUES (39, 62, 26, 11);
+INSERT INTO `potrebni_resursi` VALUES (41, 63, 42, 35);
+INSERT INTO `potrebni_resursi` VALUES (94, 63, 42, 1);
+INSERT INTO `potrebni_resursi` VALUES (7, 64, 1, 6);
+INSERT INTO `potrebni_resursi` VALUES (50, 64, 1, 26);
+INSERT INTO `potrebni_resursi` VALUES (30, 65, 45, 8);
+INSERT INTO `potrebni_resursi` VALUES (66, 65, 45, 6);
+INSERT INTO `potrebni_resursi` VALUES (86, 66, 65, 12);
+INSERT INTO `potrebni_resursi` VALUES (76, 66, 65, 48);
+INSERT INTO `potrebni_resursi` VALUES (64, 67, 6, 13);
+INSERT INTO `potrebni_resursi` VALUES (1, 68, 67, 17);
+INSERT INTO `potrebni_resursi` VALUES (84, 69, 88, 4);
+INSERT INTO `potrebni_resursi` VALUES (97, 70, 97, 23);
+INSERT INTO `potrebni_resursi` VALUES (70, 71, 3, 4);
+INSERT INTO `potrebni_resursi` VALUES (51, 72, 28, 40);
+INSERT INTO `potrebni_resursi` VALUES (89, 73, 22, 3);
+INSERT INTO `potrebni_resursi` VALUES (30, 74, 5, 32);
+INSERT INTO `potrebni_resursi` VALUES (67, 74, 5, 37);
+INSERT INTO `potrebni_resursi` VALUES (57, 75, 80, 49);
+INSERT INTO `potrebni_resursi` VALUES (45, 75, 80, 33);
+INSERT INTO `potrebni_resursi` VALUES (22, 76, 84, 49);
+INSERT INTO `potrebni_resursi` VALUES (69, 76, 84, 37);
+INSERT INTO `potrebni_resursi` VALUES (13, 77, 54, 34);
+INSERT INTO `potrebni_resursi` VALUES (88, 78, 33, 3);
+INSERT INTO `potrebni_resursi` VALUES (55, 78, 33, 33);
+INSERT INTO `potrebni_resursi` VALUES (50, 79, 88, 30);
+INSERT INTO `potrebni_resursi` VALUES (7, 79, 88, 8);
+INSERT INTO `potrebni_resursi` VALUES (90, 80, 85, 1);
+INSERT INTO `potrebni_resursi` VALUES (82, 80, 85, 44);
+INSERT INTO `potrebni_resursi` VALUES (91, 81, 90, 38);
+INSERT INTO `potrebni_resursi` VALUES (36, 82, 14, 24);
+INSERT INTO `potrebni_resursi` VALUES (49, 83, 14, 16);
+INSERT INTO `potrebni_resursi` VALUES (92, 83, 14, 18);
+INSERT INTO `potrebni_resursi` VALUES (56, 84, 100, 12);
+INSERT INTO `potrebni_resursi` VALUES (90, 84, 100, 12);
+INSERT INTO `potrebni_resursi` VALUES (9, 85, 53, 14);
+INSERT INTO `potrebni_resursi` VALUES (35, 85, 53, 45);
+INSERT INTO `potrebni_resursi` VALUES (4, 86, 64, 18);
+INSERT INTO `potrebni_resursi` VALUES (85, 86, 64, 29);
+INSERT INTO `potrebni_resursi` VALUES (98, 87, 1, 5);
+INSERT INTO `potrebni_resursi` VALUES (84, 88, 74, 18);
+INSERT INTO `potrebni_resursi` VALUES (8, 89, 100, 28);
+INSERT INTO `potrebni_resursi` VALUES (69, 90, 13, 48);
+INSERT INTO `potrebni_resursi` VALUES (20, 90, 13, 10);
+INSERT INTO `potrebni_resursi` VALUES (60, 91, 34, 27);
+INSERT INTO `potrebni_resursi` VALUES (22, 91, 34, 32);
+INSERT INTO `potrebni_resursi` VALUES (97, 92, 23, 17);
+INSERT INTO `potrebni_resursi` VALUES (50, 93, 87, 17);
+INSERT INTO `potrebni_resursi` VALUES (61, 93, 87, 36);
+INSERT INTO `potrebni_resursi` VALUES (67, 94, 13, 7);
+INSERT INTO `potrebni_resursi` VALUES (44, 95, 18, 14);
+INSERT INTO `potrebni_resursi` VALUES (27, 96, 57, 29);
+INSERT INTO `potrebni_resursi` VALUES (58, 96, 57, 48);
+INSERT INTO `potrebni_resursi` VALUES (68, 97, 12, 24);
+INSERT INTO `potrebni_resursi` VALUES (54, 97, 12, 36);
+INSERT INTO `potrebni_resursi` VALUES (26, 98, 52, 27);
+INSERT INTO `potrebni_resursi` VALUES (30, 98, 52, 8);
+INSERT INTO `potrebni_resursi` VALUES (82, 99, 50, 13);
+INSERT INTO `potrebni_resursi` VALUES (22, 99, 50, 37);
+INSERT INTO `potrebni_resursi` VALUES (18, 100, 84, 23);
+INSERT INTO `potrebni_resursi` VALUES (73, 101, 93, 32);
+INSERT INTO `potrebni_resursi` VALUES (8, 101, 93, 50);
+INSERT INTO `potrebni_resursi` VALUES (5, 102, 76, 40);
+INSERT INTO `potrebni_resursi` VALUES (79, 102, 76, 19);
+INSERT INTO `potrebni_resursi` VALUES (34, 103, 49, 41);
+INSERT INTO `potrebni_resursi` VALUES (63, 103, 49, 22);
+INSERT INTO `potrebni_resursi` VALUES (51, 104, 88, 6);
+INSERT INTO `potrebni_resursi` VALUES (61, 104, 88, 11);
+INSERT INTO `potrebni_resursi` VALUES (13, 105, 63, 6);
+INSERT INTO `potrebni_resursi` VALUES (81, 105, 63, 19);
+INSERT INTO `potrebni_resursi` VALUES (56, 106, 9, 9);
+INSERT INTO `potrebni_resursi` VALUES (90, 106, 9, 29);
+INSERT INTO `potrebni_resursi` VALUES (74, 107, 87, 27);
+INSERT INTO `potrebni_resursi` VALUES (29, 107, 87, 11);
+INSERT INTO `potrebni_resursi` VALUES (21, 108, 44, 9);
+INSERT INTO `potrebni_resursi` VALUES (79, 109, 94, 17);
+INSERT INTO `potrebni_resursi` VALUES (5, 110, 87, 11);
+INSERT INTO `potrebni_resursi` VALUES (45, 111, 72, 5);
+INSERT INTO `potrebni_resursi` VALUES (82, 111, 72, 31);
+INSERT INTO `potrebni_resursi` VALUES (73, 112, 21, 50);
+INSERT INTO `potrebni_resursi` VALUES (19, 113, 22, 7);
+INSERT INTO `potrebni_resursi` VALUES (84, 113, 22, 17);
+INSERT INTO `potrebni_resursi` VALUES (16, 114, 43, 42);
+INSERT INTO `potrebni_resursi` VALUES (38, 115, 71, 16);
+INSERT INTO `potrebni_resursi` VALUES (5, 115, 71, 48);
+INSERT INTO `potrebni_resursi` VALUES (35, 116, 31, 9);
+INSERT INTO `potrebni_resursi` VALUES (74, 116, 31, 17);
+INSERT INTO `potrebni_resursi` VALUES (26, 117, 74, 3);
+INSERT INTO `potrebni_resursi` VALUES (47, 118, 58, 15);
+INSERT INTO `potrebni_resursi` VALUES (61, 118, 58, 35);
+INSERT INTO `potrebni_resursi` VALUES (100, 119, 84, 9);
+INSERT INTO `potrebni_resursi` VALUES (22, 119, 84, 45);
+INSERT INTO `potrebni_resursi` VALUES (26, 120, 5, 39);
+INSERT INTO `potrebni_resursi` VALUES (32, 121, 78, 34);
+INSERT INTO `potrebni_resursi` VALUES (27, 121, 78, 41);
+INSERT INTO `potrebni_resursi` VALUES (4, 122, 72, 35);
+INSERT INTO `potrebni_resursi` VALUES (85, 122, 72, 15);
+INSERT INTO `potrebni_resursi` VALUES (41, 123, 7, 20);
+INSERT INTO `potrebni_resursi` VALUES (27, 124, 99, 10);
+INSERT INTO `potrebni_resursi` VALUES (34, 124, 99, 20);
+INSERT INTO `potrebni_resursi` VALUES (86, 125, 47, 34);
+INSERT INTO `potrebni_resursi` VALUES (77, 126, 98, 19);
+INSERT INTO `potrebni_resursi` VALUES (13, 127, 46, 45);
+INSERT INTO `potrebni_resursi` VALUES (64, 127, 46, 32);
+INSERT INTO `potrebni_resursi` VALUES (34, 128, 48, 50);
+INSERT INTO `potrebni_resursi` VALUES (63, 128, 48, 28);
+INSERT INTO `potrebni_resursi` VALUES (46, 129, 22, 1);
+INSERT INTO `potrebni_resursi` VALUES (49, 129, 22, 36);
+INSERT INTO `potrebni_resursi` VALUES (50, 130, 96, 36);
+INSERT INTO `potrebni_resursi` VALUES (67, 130, 96, 28);
+INSERT INTO `potrebni_resursi` VALUES (55, 131, 79, 23);
+INSERT INTO `potrebni_resursi` VALUES (36, 131, 79, 48);
+INSERT INTO `potrebni_resursi` VALUES (31, 132, 51, 17);
+INSERT INTO `potrebni_resursi` VALUES (83, 132, 51, 6);
+INSERT INTO `potrebni_resursi` VALUES (70, 133, 25, 34);
+INSERT INTO `potrebni_resursi` VALUES (86, 133, 25, 49);
+INSERT INTO `potrebni_resursi` VALUES (84, 134, 54, 27);
+INSERT INTO `potrebni_resursi` VALUES (97, 134, 54, 7);
+INSERT INTO `potrebni_resursi` VALUES (3, 135, 58, 9);
+INSERT INTO `potrebni_resursi` VALUES (16, 136, 68, 30);
+INSERT INTO `potrebni_resursi` VALUES (58, 136, 68, 40);
+INSERT INTO `potrebni_resursi` VALUES (56, 137, 56, 40);
+INSERT INTO `potrebni_resursi` VALUES (82, 137, 56, 32);
+INSERT INTO `potrebni_resursi` VALUES (4, 138, 23, 2);
+INSERT INTO `potrebni_resursi` VALUES (37, 139, 17, 35);
+INSERT INTO `potrebni_resursi` VALUES (42, 140, 78, 4);
+INSERT INTO `potrebni_resursi` VALUES (36, 141, 89, 46);
+INSERT INTO `potrebni_resursi` VALUES (42, 141, 89, 29);
+INSERT INTO `potrebni_resursi` VALUES (35, 142, 44, 6);
+INSERT INTO `potrebni_resursi` VALUES (60, 143, 18, 32);
+INSERT INTO `potrebni_resursi` VALUES (47, 144, 71, 14);
+INSERT INTO `potrebni_resursi` VALUES (45, 145, 80, 30);
+INSERT INTO `potrebni_resursi` VALUES (70, 145, 80, 45);
+INSERT INTO `potrebni_resursi` VALUES (48, 146, 87, 6);
+INSERT INTO `potrebni_resursi` VALUES (64, 147, 89, 18);
+INSERT INTO `potrebni_resursi` VALUES (20, 148, 98, 31);
+INSERT INTO `potrebni_resursi` VALUES (53, 148, 98, 12);
+INSERT INTO `potrebni_resursi` VALUES (57, 149, 86, 25);
+INSERT INTO `potrebni_resursi` VALUES (67, 150, 69, 16);
+INSERT INTO `potrebni_resursi` VALUES (74, 151, 67, 48);
+INSERT INTO `potrebni_resursi` VALUES (44, 151, 67, 3);
+INSERT INTO `potrebni_resursi` VALUES (56, 152, 7, 48);
+INSERT INTO `potrebni_resursi` VALUES (10, 153, 97, 31);
+INSERT INTO `potrebni_resursi` VALUES (73, 154, 19, 21);
+INSERT INTO `potrebni_resursi` VALUES (18, 154, 19, 11);
+INSERT INTO `potrebni_resursi` VALUES (57, 155, 70, 36);
+INSERT INTO `potrebni_resursi` VALUES (22, 156, 14, 31);
+INSERT INTO `potrebni_resursi` VALUES (11, 157, 72, 4);
+INSERT INTO `potrebni_resursi` VALUES (75, 157, 72, 28);
+INSERT INTO `potrebni_resursi` VALUES (67, 158, 90, 16);
+INSERT INTO `potrebni_resursi` VALUES (1, 159, 54, 11);
+INSERT INTO `potrebni_resursi` VALUES (7, 159, 54, 18);
+INSERT INTO `potrebni_resursi` VALUES (11, 160, 2, 16);
+INSERT INTO `potrebni_resursi` VALUES (13, 161, 100, 38);
+INSERT INTO `potrebni_resursi` VALUES (3, 162, 91, 24);
+INSERT INTO `potrebni_resursi` VALUES (5, 162, 91, 50);
+INSERT INTO `potrebni_resursi` VALUES (97, 163, 70, 11);
+INSERT INTO `potrebni_resursi` VALUES (55, 164, 25, 49);
+INSERT INTO `potrebni_resursi` VALUES (68, 164, 25, 41);
+INSERT INTO `potrebni_resursi` VALUES (81, 165, 10, 23);
+INSERT INTO `potrebni_resursi` VALUES (67, 166, 16, 35);
+INSERT INTO `potrebni_resursi` VALUES (40, 167, 72, 32);
+INSERT INTO `potrebni_resursi` VALUES (84, 168, 33, 36);
+INSERT INTO `potrebni_resursi` VALUES (84, 169, 20, 2);
+INSERT INTO `potrebni_resursi` VALUES (95, 169, 20, 45);
+INSERT INTO `potrebni_resursi` VALUES (50, 170, 7, 17);
+INSERT INTO `potrebni_resursi` VALUES (34, 170, 7, 3);
+INSERT INTO `potrebni_resursi` VALUES (29, 171, 74, 36);
+INSERT INTO `potrebni_resursi` VALUES (78, 171, 74, 19);
+INSERT INTO `potrebni_resursi` VALUES (61, 172, 91, 12);
+INSERT INTO `potrebni_resursi` VALUES (47, 172, 91, 18);
+INSERT INTO `potrebni_resursi` VALUES (42, 173, 9, 18);
+INSERT INTO `potrebni_resursi` VALUES (50, 173, 9, 39);
+INSERT INTO `potrebni_resursi` VALUES (30, 174, 69, 34);
+INSERT INTO `potrebni_resursi` VALUES (77, 175, 28, 19);
+INSERT INTO `potrebni_resursi` VALUES (64, 176, 38, 30);
+INSERT INTO `potrebni_resursi` VALUES (7, 176, 38, 1);
+INSERT INTO `potrebni_resursi` VALUES (49, 177, 97, 29);
+INSERT INTO `potrebni_resursi` VALUES (44, 177, 97, 2);
+INSERT INTO `potrebni_resursi` VALUES (52, 178, 45, 47);
+INSERT INTO `potrebni_resursi` VALUES (88, 178, 45, 5);
+INSERT INTO `potrebni_resursi` VALUES (52, 179, 80, 44);
+INSERT INTO `potrebni_resursi` VALUES (69, 179, 80, 16);
+INSERT INTO `potrebni_resursi` VALUES (67, 180, 42, 19);
+INSERT INTO `potrebni_resursi` VALUES (67, 181, 70, 8);
+INSERT INTO `potrebni_resursi` VALUES (54, 181, 70, 7);
+INSERT INTO `potrebni_resursi` VALUES (20, 182, 67, 9);
+INSERT INTO `potrebni_resursi` VALUES (26, 183, 66, 13);
+INSERT INTO `potrebni_resursi` VALUES (18, 184, 84, 13);
+INSERT INTO `potrebni_resursi` VALUES (48, 185, 13, 37);
+INSERT INTO `potrebni_resursi` VALUES (7, 186, 27, 34);
+INSERT INTO `potrebni_resursi` VALUES (56, 186, 27, 40);
+INSERT INTO `potrebni_resursi` VALUES (37, 187, 55, 15);
+INSERT INTO `potrebni_resursi` VALUES (71, 187, 55, 39);
+INSERT INTO `potrebni_resursi` VALUES (16, 188, 90, 14);
+INSERT INTO `potrebni_resursi` VALUES (55, 189, 10, 41);
+INSERT INTO `potrebni_resursi` VALUES (11, 189, 10, 4);
+INSERT INTO `potrebni_resursi` VALUES (70, 190, 59, 24);
+INSERT INTO `potrebni_resursi` VALUES (45, 190, 59, 46);
+INSERT INTO `potrebni_resursi` VALUES (16, 191, 10, 18);
+INSERT INTO `potrebni_resursi` VALUES (84, 192, 72, 20);
+INSERT INTO `potrebni_resursi` VALUES (52, 193, 50, 34);
+INSERT INTO `potrebni_resursi` VALUES (96, 194, 3, 47);
+INSERT INTO `potrebni_resursi` VALUES (54, 195, 83, 25);
+INSERT INTO `potrebni_resursi` VALUES (95, 196, 75, 34);
+INSERT INTO `potrebni_resursi` VALUES (17, 197, 65, 21);
+INSERT INTO `potrebni_resursi` VALUES (14, 198, 39, 24);
+INSERT INTO `potrebni_resursi` VALUES (67, 199, 57, 50);
+INSERT INTO `potrebni_resursi` VALUES (6, 199, 57, 41);
+INSERT INTO `potrebni_resursi` VALUES (23, 200, 4, 45);
+INSERT INTO `potrebni_resursi` VALUES (88, 200, 4, 43);
+INSERT INTO `potrebni_resursi` VALUES (55, 201, 18, 12);
+INSERT INTO `potrebni_resursi` VALUES (88, 201, 18, 36);
+INSERT INTO `potrebni_resursi` VALUES (34, 202, 70, 43);
+INSERT INTO `potrebni_resursi` VALUES (68, 202, 70, 11);
+INSERT INTO `potrebni_resursi` VALUES (38, 203, 94, 36);
+INSERT INTO `potrebni_resursi` VALUES (3, 203, 94, 21);
+INSERT INTO `potrebni_resursi` VALUES (76, 204, 72, 47);
+INSERT INTO `potrebni_resursi` VALUES (29, 204, 72, 21);
+INSERT INTO `potrebni_resursi` VALUES (1, 205, 74, 25);
+INSERT INTO `potrebni_resursi` VALUES (95, 206, 11, 15);
+INSERT INTO `potrebni_resursi` VALUES (66, 206, 11, 7);
+INSERT INTO `potrebni_resursi` VALUES (95, 207, 93, 19);
+INSERT INTO `potrebni_resursi` VALUES (8, 208, 83, 9);
+INSERT INTO `potrebni_resursi` VALUES (45, 209, 29, 15);
+INSERT INTO `potrebni_resursi` VALUES (41, 209, 29, 14);
+INSERT INTO `potrebni_resursi` VALUES (84, 210, 24, 33);
+INSERT INTO `potrebni_resursi` VALUES (78, 210, 24, 36);
+INSERT INTO `potrebni_resursi` VALUES (60, 211, 71, 3);
+INSERT INTO `potrebni_resursi` VALUES (78, 212, 38, 9);
+INSERT INTO `potrebni_resursi` VALUES (22, 212, 38, 17);
+INSERT INTO `potrebni_resursi` VALUES (54, 213, 26, 15);
+INSERT INTO `potrebni_resursi` VALUES (50, 213, 26, 17);
+INSERT INTO `potrebni_resursi` VALUES (84, 214, 17, 26);
+INSERT INTO `potrebni_resursi` VALUES (21, 214, 17, 37);
+INSERT INTO `potrebni_resursi` VALUES (91, 215, 80, 47);
+INSERT INTO `potrebni_resursi` VALUES (29, 216, 58, 32);
+INSERT INTO `potrebni_resursi` VALUES (23, 216, 58, 19);
+INSERT INTO `potrebni_resursi` VALUES (3, 217, 20, 3);
+INSERT INTO `potrebni_resursi` VALUES (48, 218, 55, 22);
+INSERT INTO `potrebni_resursi` VALUES (100, 218, 55, 12);
+INSERT INTO `potrebni_resursi` VALUES (45, 219, 29, 50);
+INSERT INTO `potrebni_resursi` VALUES (86, 219, 29, 15);
+INSERT INTO `potrebni_resursi` VALUES (91, 220, 47, 4);
+INSERT INTO `potrebni_resursi` VALUES (26, 221, 60, 35);
+INSERT INTO `potrebni_resursi` VALUES (52, 221, 60, 37);
+INSERT INTO `potrebni_resursi` VALUES (78, 222, 63, 33);
+INSERT INTO `potrebni_resursi` VALUES (74, 223, 78, 2);
+INSERT INTO `potrebni_resursi` VALUES (95, 224, 18, 17);
+INSERT INTO `potrebni_resursi` VALUES (41, 224, 18, 6);
+INSERT INTO `potrebni_resursi` VALUES (32, 225, 81, 19);
+INSERT INTO `potrebni_resursi` VALUES (7, 226, 65, 22);
+INSERT INTO `potrebni_resursi` VALUES (57, 226, 65, 6);
+INSERT INTO `potrebni_resursi` VALUES (100, 227, 75, 36);
+INSERT INTO `potrebni_resursi` VALUES (30, 227, 75, 26);
+INSERT INTO `potrebni_resursi` VALUES (73, 228, 34, 33);
+INSERT INTO `potrebni_resursi` VALUES (64, 228, 34, 14);
+INSERT INTO `potrebni_resursi` VALUES (43, 229, 20, 31);
+INSERT INTO `potrebni_resursi` VALUES (23, 230, 99, 26);
+INSERT INTO `potrebni_resursi` VALUES (8, 231, 65, 40);
+INSERT INTO `potrebni_resursi` VALUES (73, 232, 65, 5);
+INSERT INTO `potrebni_resursi` VALUES (55, 233, 79, 44);
+INSERT INTO `potrebni_resursi` VALUES (47, 233, 79, 37);
+INSERT INTO `potrebni_resursi` VALUES (26, 234, 18, 43);
+INSERT INTO `potrebni_resursi` VALUES (77, 235, 73, 23);
+INSERT INTO `potrebni_resursi` VALUES (79, 235, 73, 7);
+INSERT INTO `potrebni_resursi` VALUES (53, 236, 62, 42);
+INSERT INTO `potrebni_resursi` VALUES (4, 236, 62, 2);
+INSERT INTO `potrebni_resursi` VALUES (88, 237, 63, 10);
+INSERT INTO `potrebni_resursi` VALUES (23, 237, 63, 29);
+INSERT INTO `potrebni_resursi` VALUES (84, 238, 30, 3);
+INSERT INTO `potrebni_resursi` VALUES (11, 239, 47, 44);
+INSERT INTO `potrebni_resursi` VALUES (95, 240, 6, 8);
+INSERT INTO `potrebni_resursi` VALUES (97, 240, 6, 2);
+INSERT INTO `potrebni_resursi` VALUES (13, 241, 67, 10);
+INSERT INTO `potrebni_resursi` VALUES (21, 242, 34, 45);
+INSERT INTO `potrebni_resursi` VALUES (94, 242, 34, 8);
+INSERT INTO `potrebni_resursi` VALUES (1, 243, 49, 2);
+INSERT INTO `potrebni_resursi` VALUES (98, 243, 49, 22);
+INSERT INTO `potrebni_resursi` VALUES (17, 244, 49, 35);
+INSERT INTO `potrebni_resursi` VALUES (12, 245, 45, 35);
+INSERT INTO `potrebni_resursi` VALUES (35, 246, 1, 40);
+INSERT INTO `potrebni_resursi` VALUES (50, 246, 1, 47);
+INSERT INTO `potrebni_resursi` VALUES (84, 247, 30, 25);
+INSERT INTO `potrebni_resursi` VALUES (30, 248, 24, 11);
+INSERT INTO `potrebni_resursi` VALUES (77, 249, 16, 13);
+INSERT INTO `potrebni_resursi` VALUES (50, 250, 43, 42);
+INSERT INTO `potrebni_resursi` VALUES (67, 250, 43, 1);
 
+-- -----------------------------------------------------
+-- dizajnira
+-- -----------------------------------------------------
+INSERT INTO `dizajnira` VALUES (45, 1);
+INSERT INTO `dizajnira` VALUES (65, 2);
+INSERT INTO `dizajnira` VALUES (83, 3);
+INSERT INTO `dizajnira` VALUES (58, 4);
+INSERT INTO `dizajnira` VALUES (83, 5);
+INSERT INTO `dizajnira` VALUES (95, 6);
+INSERT INTO `dizajnira` VALUES (99, 7);
+INSERT INTO `dizajnira` VALUES (83, 8);
+INSERT INTO `dizajnira` VALUES (64, 9);
+INSERT INTO `dizajnira` VALUES (96, 10);
+INSERT INTO `dizajnira` VALUES (47, 11);
+INSERT INTO `dizajnira` VALUES (42, 12);
+INSERT INTO `dizajnira` VALUES (59, 13);
+INSERT INTO `dizajnira` VALUES (96, 14);
+INSERT INTO `dizajnira` VALUES (97, 15);
+INSERT INTO `dizajnira` VALUES (82, 16);
+INSERT INTO `dizajnira` VALUES (65, 17);
+INSERT INTO `dizajnira` VALUES (55, 18);
+INSERT INTO `dizajnira` VALUES (65, 19);
+INSERT INTO `dizajnira` VALUES (73, 20);
+INSERT INTO `dizajnira` VALUES (86, 21);
+INSERT INTO `dizajnira` VALUES (47, 22);
+INSERT INTO `dizajnira` VALUES (98, 23);
+INSERT INTO `dizajnira` VALUES (61, 24);
+INSERT INTO `dizajnira` VALUES (72, 25);
+INSERT INTO `dizajnira` VALUES (96, 26);
+INSERT INTO `dizajnira` VALUES (79, 27);
+INSERT INTO `dizajnira` VALUES (75, 28);
+INSERT INTO `dizajnira` VALUES (46, 29);
+INSERT INTO `dizajnira` VALUES (52, 30);
+INSERT INTO `dizajnira` VALUES (53, 31);
+INSERT INTO `dizajnira` VALUES (73, 32);
+INSERT INTO `dizajnira` VALUES (70, 33);
+INSERT INTO `dizajnira` VALUES (76, 34);
+INSERT INTO `dizajnira` VALUES (100, 35);
+INSERT INTO `dizajnira` VALUES (86, 36);
+INSERT INTO `dizajnira` VALUES (42, 37);
+INSERT INTO `dizajnira` VALUES (43, 38);
+INSERT INTO `dizajnira` VALUES (56, 39);
+INSERT INTO `dizajnira` VALUES (100, 40);
+INSERT INTO `dizajnira` VALUES (74, 41);
+INSERT INTO `dizajnira` VALUES (60, 42);
+INSERT INTO `dizajnira` VALUES (62, 43);
+INSERT INTO `dizajnira` VALUES (72, 44);
+INSERT INTO `dizajnira` VALUES (66, 45);
+INSERT INTO `dizajnira` VALUES (88, 46);
+INSERT INTO `dizajnira` VALUES (51, 47);
+INSERT INTO `dizajnira` VALUES (42, 48);
+INSERT INTO `dizajnira` VALUES (63, 49);
+INSERT INTO `dizajnira` VALUES (84, 50);
+INSERT INTO `dizajnira` VALUES (63, 51);
+INSERT INTO `dizajnira` VALUES (63, 52);
+INSERT INTO `dizajnira` VALUES (81, 53);
+INSERT INTO `dizajnira` VALUES (60, 54);
+INSERT INTO `dizajnira` VALUES (56, 55);
+INSERT INTO `dizajnira` VALUES (73, 56);
+INSERT INTO `dizajnira` VALUES (58, 57);
+INSERT INTO `dizajnira` VALUES (92, 58);
+INSERT INTO `dizajnira` VALUES (44, 59);
+INSERT INTO `dizajnira` VALUES (81, 60);
+INSERT INTO `dizajnira` VALUES (57, 61);
+INSERT INTO `dizajnira` VALUES (97, 62);
+INSERT INTO `dizajnira` VALUES (65, 63);
+INSERT INTO `dizajnira` VALUES (97, 64);
+INSERT INTO `dizajnira` VALUES (93, 65);
+INSERT INTO `dizajnira` VALUES (42, 66);
+INSERT INTO `dizajnira` VALUES (76, 67);
+INSERT INTO `dizajnira` VALUES (58, 68);
+INSERT INTO `dizajnira` VALUES (55, 69);
+INSERT INTO `dizajnira` VALUES (50, 70);
+INSERT INTO `dizajnira` VALUES (62, 71);
+INSERT INTO `dizajnira` VALUES (98, 72);
+INSERT INTO `dizajnira` VALUES (66, 73);
+INSERT INTO `dizajnira` VALUES (83, 74);
+INSERT INTO `dizajnira` VALUES (49, 75);
+INSERT INTO `dizajnira` VALUES (46, 76);
+INSERT INTO `dizajnira` VALUES (87, 77);
+INSERT INTO `dizajnira` VALUES (65, 78);
+INSERT INTO `dizajnira` VALUES (74, 79);
+INSERT INTO `dizajnira` VALUES (84, 80);
+INSERT INTO `dizajnira` VALUES (80, 81);
+INSERT INTO `dizajnira` VALUES (96, 82);
+INSERT INTO `dizajnira` VALUES (81, 83);
+INSERT INTO `dizajnira` VALUES (84, 84);
+INSERT INTO `dizajnira` VALUES (55, 85);
+INSERT INTO `dizajnira` VALUES (67, 86);
+INSERT INTO `dizajnira` VALUES (56, 87);
+INSERT INTO `dizajnira` VALUES (77, 88);
+INSERT INTO `dizajnira` VALUES (50, 89);
+INSERT INTO `dizajnira` VALUES (68, 90);
+INSERT INTO `dizajnira` VALUES (60, 91);
+INSERT INTO `dizajnira` VALUES (99, 92);
+INSERT INTO `dizajnira` VALUES (79, 93);
+INSERT INTO `dizajnira` VALUES (62, 94);
+INSERT INTO `dizajnira` VALUES (69, 95);
+INSERT INTO `dizajnira` VALUES (75, 96);
+INSERT INTO `dizajnira` VALUES (49, 97);
+INSERT INTO `dizajnira` VALUES (54, 98);
+INSERT INTO `dizajnira` VALUES (82, 99);
+INSERT INTO `dizajnira` VALUES (49, 100);
+INSERT INTO `dizajnira` VALUES (78, 70);
+INSERT INTO `dizajnira` VALUES (84, 26);
+INSERT INTO `dizajnira` VALUES (96, 18);
+INSERT INTO `dizajnira` VALUES (60, 89);
+INSERT INTO `dizajnira` VALUES (86, 68);
+INSERT INTO `dizajnira` VALUES (99, 18);
+INSERT INTO `dizajnira` VALUES (68, 99);
+INSERT INTO `dizajnira` VALUES (50, 84);
+INSERT INTO `dizajnira` VALUES (100, 73);
+INSERT INTO `dizajnira` VALUES (99, 21);
+INSERT INTO `dizajnira` VALUES (61, 9);
+INSERT INTO `dizajnira` VALUES (76, 69);
+INSERT INTO `dizajnira` VALUES (87, 16);
+INSERT INTO `dizajnira` VALUES (52, 41);
+INSERT INTO `dizajnira` VALUES (94, 19);
+INSERT INTO `dizajnira` VALUES (87, 4);
+INSERT INTO `dizajnira` VALUES (89, 41);
+INSERT INTO `dizajnira` VALUES (97, 53);
+INSERT INTO `dizajnira` VALUES (67, 39);
+INSERT INTO `dizajnira` VALUES (69, 96);
+INSERT INTO `dizajnira` VALUES (100, 82);
+INSERT INTO `dizajnira` VALUES (100, 95);
+INSERT INTO `dizajnira` VALUES (58, 20);
+INSERT INTO `dizajnira` VALUES (90, 25);
+INSERT INTO `dizajnira` VALUES (47, 17);
+INSERT INTO `dizajnira` VALUES (52, 4);
+INSERT INTO `dizajnira` VALUES (89, 79);
+INSERT INTO `dizajnira` VALUES (80, 35);
+INSERT INTO `dizajnira` VALUES (79, 73);
+INSERT INTO `dizajnira` VALUES (80, 30);
+INSERT INTO `dizajnira` VALUES (79, 30);
+INSERT INTO `dizajnira` VALUES (55, 88);
+INSERT INTO `dizajnira` VALUES (42, 46);
+INSERT INTO `dizajnira` VALUES (46, 89);
+INSERT INTO `dizajnira` VALUES (90, 62);
+INSERT INTO `dizajnira` VALUES (49, 65);
+INSERT INTO `dizajnira` VALUES (95, 78);
+INSERT INTO `dizajnira` VALUES (71, 92);
+INSERT INTO `dizajnira` VALUES (82, 48);
+INSERT INTO `dizajnira` VALUES (52, 50);
+INSERT INTO `dizajnira` VALUES (72, 61);
+INSERT INTO `dizajnira` VALUES (49, 21);
+INSERT INTO `dizajnira` VALUES (53, 29);
+INSERT INTO `dizajnira` VALUES (43, 53);
+INSERT INTO `dizajnira` VALUES (89, 2);
+INSERT INTO `dizajnira` VALUES (67, 29);
+INSERT INTO `dizajnira` VALUES (88, 86);
+INSERT INTO `dizajnira` VALUES (53, 97);
+INSERT INTO `dizajnira` VALUES (54, 9);
+INSERT INTO `dizajnira` VALUES (52, 57);
+INSERT INTO `dizajnira` VALUES (96, 79);
+INSERT INTO `dizajnira` VALUES (72, 89);
+INSERT INTO `dizajnira` VALUES (61, 59);
+INSERT INTO `dizajnira` VALUES (97, 32);
+INSERT INTO `dizajnira` VALUES (68, 52);
+INSERT INTO `dizajnira` VALUES (90, 6);
+INSERT INTO `dizajnira` VALUES (79, 95);
+INSERT INTO `dizajnira` VALUES (93, 49);
+INSERT INTO `dizajnira` VALUES (87, 41);
+INSERT INTO `dizajnira` VALUES (66, 79);
+INSERT INTO `dizajnira` VALUES (88, 74);
+INSERT INTO `dizajnira` VALUES (79, 69);
+INSERT INTO `dizajnira` VALUES (74, 83);
+INSERT INTO `dizajnira` VALUES (97, 91);
+INSERT INTO `dizajnira` VALUES (91, 5);
+INSERT INTO `dizajnira` VALUES (74, 14);
+INSERT INTO `dizajnira` VALUES (69, 59);
+INSERT INTO `dizajnira` VALUES (93, 6);
+INSERT INTO `dizajnira` VALUES (74, 69);
+INSERT INTO `dizajnira` VALUES (66, 95);
+INSERT INTO `dizajnira` VALUES (43, 72);
+INSERT INTO `dizajnira` VALUES (65, 67);
+INSERT INTO `dizajnira` VALUES (89, 81);
+INSERT INTO `dizajnira` VALUES (44, 25);
+INSERT INTO `dizajnira` VALUES (59, 57);
+INSERT INTO `dizajnira` VALUES (66, 39);
+INSERT INTO `dizajnira` VALUES (90, 37);
+INSERT INTO `dizajnira` VALUES (70, 22);
+INSERT INTO `dizajnira` VALUES (68, 38);
+INSERT INTO `dizajnira` VALUES (80, 7);
+INSERT INTO `dizajnira` VALUES (85, 67);
+INSERT INTO `dizajnira` VALUES (98, 19);
+INSERT INTO `dizajnira` VALUES (70, 83);
+INSERT INTO `dizajnira` VALUES (69, 12);
+INSERT INTO `dizajnira` VALUES (87, 65);
+INSERT INTO `dizajnira` VALUES (48, 24);
+INSERT INTO `dizajnira` VALUES (90, 75);
+INSERT INTO `dizajnira` VALUES (98, 90);
+INSERT INTO `dizajnira` VALUES (75, 18);
+INSERT INTO `dizajnira` VALUES (66, 53);
+INSERT INTO `dizajnira` VALUES (61, 58);
+INSERT INTO `dizajnira` VALUES (42, 23);
+INSERT INTO `dizajnira` VALUES (70, 76);
+INSERT INTO `dizajnira` VALUES (98, 92);
+INSERT INTO `dizajnira` VALUES (98, 26);
+INSERT INTO `dizajnira` VALUES (97, 59);
+INSERT INTO `dizajnira` VALUES (46, 33);
+INSERT INTO `dizajnira` VALUES (61, 89);
+INSERT INTO `dizajnira` VALUES (82, 92);
+INSERT INTO `dizajnira` VALUES (91, 21);
+INSERT INTO `dizajnira` VALUES (86, 94);
+INSERT INTO `dizajnira` VALUES (48, 12);
+INSERT INTO `dizajnira` VALUES (48, 91);
+INSERT INTO `dizajnira` VALUES (69, 82);
+INSERT INTO `dizajnira` VALUES (64, 11);
+INSERT INTO `dizajnira` VALUES (74, 91);
+INSERT INTO `dizajnira` VALUES (65, 94);
+INSERT INTO `dizajnira` VALUES (91, 66);
+INSERT INTO `dizajnira` VALUES (80, 21);
+INSERT INTO `dizajnira` VALUES (65, 71);
+INSERT INTO `dizajnira` VALUES (65, 6);
+INSERT INTO `dizajnira` VALUES (90, 22);
+INSERT INTO `dizajnira` VALUES (99, 43);
+INSERT INTO `dizajnira` VALUES (77, 85);
+INSERT INTO `dizajnira` VALUES (96, 20);
+INSERT INTO `dizajnira` VALUES (51, 19);
+INSERT INTO `dizajnira` VALUES (52, 99);
+INSERT INTO `dizajnira` VALUES (86, 7);
+INSERT INTO `dizajnira` VALUES (67, 40);
+INSERT INTO `dizajnira` VALUES (60, 94);
+INSERT INTO `dizajnira` VALUES (90, 58);
+INSERT INTO `dizajnira` VALUES (59, 81);
+INSERT INTO `dizajnira` VALUES (52, 16);
+INSERT INTO `dizajnira` VALUES (98, 17);
+INSERT INTO `dizajnira` VALUES (53, 1);
+INSERT INTO `dizajnira` VALUES (80, 98);
+INSERT INTO `dizajnira` VALUES (57, 2);
+INSERT INTO `dizajnira` VALUES (70, 64);
+INSERT INTO `dizajnira` VALUES (95, 64);
+INSERT INTO `dizajnira` VALUES (75, 1);
+INSERT INTO `dizajnira` VALUES (79, 64);
+INSERT INTO `dizajnira` VALUES (56, 28);
+INSERT INTO `dizajnira` VALUES (78, 85);
+INSERT INTO `dizajnira` VALUES (71, 59);
+INSERT INTO `dizajnira` VALUES (67, 57);
+INSERT INTO `dizajnira` VALUES (46, 77);
+INSERT INTO `dizajnira` VALUES (79, 1);
+INSERT INTO `dizajnira` VALUES (56, 71);
+INSERT INTO `dizajnira` VALUES (58, 80);
+INSERT INTO `dizajnira` VALUES (81, 72);
+INSERT INTO `dizajnira` VALUES (93, 27);
+INSERT INTO `dizajnira` VALUES (44, 24);
+INSERT INTO `dizajnira` VALUES (50, 8);
+INSERT INTO `dizajnira` VALUES (82, 45);
+INSERT INTO `dizajnira` VALUES (43, 19);
+INSERT INTO `dizajnira` VALUES (95, 5);
+INSERT INTO `dizajnira` VALUES (94, 78);
+INSERT INTO `dizajnira` VALUES (60, 43);
+INSERT INTO `dizajnira` VALUES (99, 12);
+INSERT INTO `dizajnira` VALUES (44, 14);
+INSERT INTO `dizajnira` VALUES (67, 23);
+INSERT INTO `dizajnira` VALUES (51, 87);
+INSERT INTO `dizajnira` VALUES (59, 79);
+INSERT INTO `dizajnira` VALUES (83, 89);
+INSERT INTO `dizajnira` VALUES (85, 77);
+INSERT INTO `dizajnira` VALUES (77, 72);
+INSERT INTO `dizajnira` VALUES (52, 59);
+INSERT INTO `dizajnira` VALUES (88, 75);
+INSERT INTO `dizajnira` VALUES (64, 5);
+INSERT INTO `dizajnira` VALUES (46, 99);
+INSERT INTO `dizajnira` VALUES (64, 49);
+INSERT INTO `dizajnira` VALUES (93, 9);
+INSERT INTO `dizajnira` VALUES (89, 55);
+INSERT INTO `dizajnira` VALUES (94, 71);
+INSERT INTO `dizajnira` VALUES (45, 38);
+INSERT INTO `dizajnira` VALUES (71, 18);
+INSERT INTO `dizajnira` VALUES (48, 89);
+INSERT INTO `dizajnira` VALUES (96, 36);
+INSERT INTO `dizajnira` VALUES (62, 68);
+INSERT INTO `dizajnira` VALUES (67, 68);
+INSERT INTO `dizajnira` VALUES (54, 90);
+INSERT INTO `dizajnira` VALUES (54, 79);
+INSERT INTO `dizajnira` VALUES (77, 94);
+INSERT INTO `dizajnira` VALUES (81, 68);
+INSERT INTO `dizajnira` VALUES (46, 62);
+INSERT INTO `dizajnira` VALUES (87, 89);
+INSERT INTO `dizajnira` VALUES (79, 91);
+INSERT INTO `dizajnira` VALUES (59, 55);
+INSERT INTO `dizajnira` VALUES (79, 41);
+INSERT INTO `dizajnira` VALUES (57, 68);
+INSERT INTO `dizajnira` VALUES (77, 80);
+INSERT INTO `dizajnira` VALUES (63, 17);
+INSERT INTO `dizajnira` VALUES (80, 73);
+INSERT INTO `dizajnira` VALUES (72, 67);
+INSERT INTO `dizajnira` VALUES (87, 81);
+INSERT INTO `dizajnira` VALUES (72, 64);
+INSERT INTO `dizajnira` VALUES (92, 24);
+INSERT INTO `dizajnira` VALUES (97, 79);
+INSERT INTO `dizajnira` VALUES (55, 91);
+INSERT INTO `dizajnira` VALUES (59, 25);
+INSERT INTO `dizajnira` VALUES (41, 16);
+INSERT INTO `dizajnira` VALUES (42, 60);
+INSERT INTO `dizajnira` VALUES (81, 16);
+INSERT INTO `dizajnira` VALUES (88, 27);
+INSERT INTO `dizajnira` VALUES (92, 79);
+INSERT INTO `dizajnira` VALUES (67, 53);
+INSERT INTO `dizajnira` VALUES (43, 43);
+INSERT INTO `dizajnira` VALUES (63, 72);
+INSERT INTO `dizajnira` VALUES (92, 82);
+INSERT INTO `dizajnira` VALUES (54, 2);
 
-INSERT INTO Dizajner (id_istrazivac, oblast_dizajna, specijalizacija)
-VALUES
-(1, 'Kognitivna psihologija', 'Eksperimenti pažnje'),
-(2, 'Klinička psihologija', 'Dizajn upitnika'),
-(3, 'Razvojna psihologija', 'Razvojne studije'),
-(4, 'Socijalna psihologija', 'Grupni eksperimenti'),
-(5, 'Psihometrija', 'Psihološke skale'),
-(6, 'Kognitivna psihologija', 'Testovi pamćenja'),
-(7, 'Klinička psihologija', 'Procena stresa'),
-(8, 'Razvojna psihologija', 'Adolescenti'),
-(9, 'Socijalna psihologija', 'Socijalna percepcija'),
-(10, 'Psihometrija', 'Validacija testova'),
-(11, 'Kognitivna psihologija', 'Reakcioni testovi'),
-(12, 'Klinička psihologija', 'Anksioznost'),
-(13, 'Razvojna psihologija', 'Učenje i razvoj'),
-(14, 'Socijalna psihologija', 'Ponašanje u grupi'),
-(15, 'Psihometrija', 'Konstrukcija anketa'),
-(16, 'Kognitivna psihologija', 'Vizuelna pažnja'),
-(17, 'Klinička psihologija', 'Klinički protokoli'),
-(18, 'Razvojna psihologija', 'Razvoj pažnje'),
-(19, 'Socijalna psihologija', 'Socijalna anksioznost'),
-(20, 'Psihometrija', 'Statistička procena'),
-(21, 'Kognitivna psihologija', 'Pamćenje reči'),
-(22, 'Klinička psihologija', 'Emocionalna regulacija'),
-(23, 'Razvojna psihologija', 'Razvoj pamćenja'),
-(24, 'Socijalna psihologija', 'Socijalna podrška'),
-(25, 'Psihometrija', 'Standardizacija testova'),
-(26, 'Kognitivna psihologija', 'Kognitivna fleksibilnost'),
-(27, 'Klinička psihologija', 'Procena umora'),
-(28, 'Razvojna psihologija', 'Razvojne ankete'),
-(29, 'Socijalna psihologija', 'Grupna dinamika'),
-(30, 'Psihometrija', 'Merenje osobina'),
-(31, 'Kognitivna psihologija', 'Donošenje odluka'),
-(32, 'Klinička psihologija', 'Klinički intervjui'),
-(33, 'Razvojna psihologija', 'Obrazovne metode'),
-(34, 'Socijalna psihologija', 'Socijalni eksperimenti'),
-(35, 'Psihometrija', 'Analiza odgovora'),
-(36, 'Kognitivna psihologija', 'Testovi koncentracije'),
-(37, 'Klinička psihologija', 'Psihološka procena'),
-(38, 'Razvojna psihologija', 'Razvoj dece'),
-(39, 'Socijalna psihologija', 'Percepcija emocija'),
-(40, 'Psihometrija', 'Test pouzdanosti'),
-(41, 'Kognitivna psihologija', 'Obrada informacija'),
-(42, 'Klinička psihologija', 'Procena raspoloženja'),
-(43, 'Razvojna psihologija', 'Učenje kod mladih'),
-(44, 'Socijalna psihologija', 'Socijalne situacije'),
-(45, 'Psihometrija', 'Skale samoprocene'),
-(46, 'Kognitivna psihologija', 'Pažnja pod stresom'),
-(47, 'Klinička psihologija', 'Procena simptoma'),
-(48, 'Razvojna psihologija', 'Razvoj motivacije'),
-(49, 'Socijalna psihologija', 'Procena poverenja'),
-(50, 'Psihometrija', 'Merenje motivacije'),
-(51, 'Kognitivna psihologija', 'Brzina reakcije'),
-(52, 'Klinička psihologija', 'Procena anksioznosti'),
-(53, 'Razvojna psihologija', 'Razvojne skale'),
-(54, 'Socijalna psihologija', 'Interakcija u grupi'),
-(55, 'Psihometrija', 'Procena validnosti'),
-(56, 'Kognitivna psihologija', 'Percepcija stimulusa'),
-(57, 'Klinička psihologija', 'Procena stanja pacijenta'),
-(58, 'Razvojna psihologija', 'Razvoj kognicije'),
-(59, 'Socijalna psihologija', 'Socijalna motivacija'),
-(60, 'Psihometrija', 'Obrada rezultata'),
-(61, 'Kognitivna psihologija', 'Eksperimenti učenja'),
-(62, 'Klinička psihologija', 'Kliničke ankete'),
-(63, 'Razvojna psihologija', 'Razvoj ponašanja'),
-(64, 'Socijalna psihologija', 'Socijalni stavovi'),
-(65, 'Psihometrija', 'Psihološko merenje'),
-(66, 'Kognitivna psihologija', 'Vizuelno pamćenje'),
-(67, 'Klinička psihologija', 'Stres i emocije'),
-(68, 'Razvojna psihologija', 'Razvoj navika'),
-(69, 'Socijalna psihologija', 'Ponašanje pacijenata'),
-(70, 'Psihometrija', 'Skaliranje odgovora');
+-- -----------------------------------------------------
+-- angazovanje_izvodjaca
+-- -----------------------------------------------------
+INSERT INTO `angazovanje_izvodjaca` VALUES (41, 1, 36);
+INSERT INTO `angazovanje_izvodjaca` VALUES (13, 2, 88);
+INSERT INTO `angazovanje_izvodjaca` VALUES (45, 3, 43);
+INSERT INTO `angazovanje_izvodjaca` VALUES (19, 4, 61);
+INSERT INTO `angazovanje_izvodjaca` VALUES (17, 5, 39);
+INSERT INTO `angazovanje_izvodjaca` VALUES (51, 6, 90);
+INSERT INTO `angazovanje_izvodjaca` VALUES (5, 7, 18);
+INSERT INTO `angazovanje_izvodjaca` VALUES (20, 8, 42);
+INSERT INTO `angazovanje_izvodjaca` VALUES (20, 9, 12);
+INSERT INTO `angazovanje_izvodjaca` VALUES (33, 10, 53);
+INSERT INTO `angazovanje_izvodjaca` VALUES (36, 11, 48);
+INSERT INTO `angazovanje_izvodjaca` VALUES (21, 12, 91);
+INSERT INTO `angazovanje_izvodjaca` VALUES (50, 13, 68);
+INSERT INTO `angazovanje_izvodjaca` VALUES (1, 14, 26);
+INSERT INTO `angazovanje_izvodjaca` VALUES (8, 15, 7);
+INSERT INTO `angazovanje_izvodjaca` VALUES (44, 16, 60);
+INSERT INTO `angazovanje_izvodjaca` VALUES (22, 17, 16);
+INSERT INTO `angazovanje_izvodjaca` VALUES (22, 18, 63);
+INSERT INTO `angazovanje_izvodjaca` VALUES (26, 19, 61);
+INSERT INTO `angazovanje_izvodjaca` VALUES (47, 20, 34);
+INSERT INTO `angazovanje_izvodjaca` VALUES (37, 21, 4);
+INSERT INTO `angazovanje_izvodjaca` VALUES (40, 22, 74);
+INSERT INTO `angazovanje_izvodjaca` VALUES (2, 23, 83);
+INSERT INTO `angazovanje_izvodjaca` VALUES (54, 24, 53);
+INSERT INTO `angazovanje_izvodjaca` VALUES (12, 25, 99);
+INSERT INTO `angazovanje_izvodjaca` VALUES (13, 26, 17);
+INSERT INTO `angazovanje_izvodjaca` VALUES (22, 27, 2);
+INSERT INTO `angazovanje_izvodjaca` VALUES (54, 28, 40);
+INSERT INTO `angazovanje_izvodjaca` VALUES (22, 29, 49);
+INSERT INTO `angazovanje_izvodjaca` VALUES (60, 30, 60);
+INSERT INTO `angazovanje_izvodjaca` VALUES (44, 31, 1);
+INSERT INTO `angazovanje_izvodjaca` VALUES (31, 32, 77);
+INSERT INTO `angazovanje_izvodjaca` VALUES (59, 33, 14);
+INSERT INTO `angazovanje_izvodjaca` VALUES (31, 34, 82);
+INSERT INTO `angazovanje_izvodjaca` VALUES (52, 35, 92);
+INSERT INTO `angazovanje_izvodjaca` VALUES (3, 36, 67);
+INSERT INTO `angazovanje_izvodjaca` VALUES (42, 37, 77);
+INSERT INTO `angazovanje_izvodjaca` VALUES (9, 38, 93);
+INSERT INTO `angazovanje_izvodjaca` VALUES (31, 39, 34);
+INSERT INTO `angazovanje_izvodjaca` VALUES (10, 40, 5);
+INSERT INTO `angazovanje_izvodjaca` VALUES (41, 41, 92);
+INSERT INTO `angazovanje_izvodjaca` VALUES (30, 42, 65);
+INSERT INTO `angazovanje_izvodjaca` VALUES (58, 43, 72);
+INSERT INTO `angazovanje_izvodjaca` VALUES (56, 44, 17);
+INSERT INTO `angazovanje_izvodjaca` VALUES (35, 45, 72);
+INSERT INTO `angazovanje_izvodjaca` VALUES (58, 46, 43);
+INSERT INTO `angazovanje_izvodjaca` VALUES (22, 47, 29);
+INSERT INTO `angazovanje_izvodjaca` VALUES (30, 48, 43);
+INSERT INTO `angazovanje_izvodjaca` VALUES (51, 49, 60);
+INSERT INTO `angazovanje_izvodjaca` VALUES (53, 50, 82);
+INSERT INTO `angazovanje_izvodjaca` VALUES (27, 51, 25);
+INSERT INTO `angazovanje_izvodjaca` VALUES (60, 52, 49);
+INSERT INTO `angazovanje_izvodjaca` VALUES (48, 53, 20);
+INSERT INTO `angazovanje_izvodjaca` VALUES (4, 54, 73);
+INSERT INTO `angazovanje_izvodjaca` VALUES (54, 55, 92);
+INSERT INTO `angazovanje_izvodjaca` VALUES (34, 56, 81);
+INSERT INTO `angazovanje_izvodjaca` VALUES (20, 57, 1);
+INSERT INTO `angazovanje_izvodjaca` VALUES (37, 58, 100);
+INSERT INTO `angazovanje_izvodjaca` VALUES (47, 59, 98);
+INSERT INTO `angazovanje_izvodjaca` VALUES (44, 60, 56);
+INSERT INTO `angazovanje_izvodjaca` VALUES (21, 61, 62);
+INSERT INTO `angazovanje_izvodjaca` VALUES (36, 62, 26);
+INSERT INTO `angazovanje_izvodjaca` VALUES (35, 63, 42);
+INSERT INTO `angazovanje_izvodjaca` VALUES (2, 64, 1);
+INSERT INTO `angazovanje_izvodjaca` VALUES (14, 65, 45);
+INSERT INTO `angazovanje_izvodjaca` VALUES (37, 66, 65);
+INSERT INTO `angazovanje_izvodjaca` VALUES (44, 67, 6);
+INSERT INTO `angazovanje_izvodjaca` VALUES (22, 68, 67);
+INSERT INTO `angazovanje_izvodjaca` VALUES (52, 69, 88);
+INSERT INTO `angazovanje_izvodjaca` VALUES (59, 70, 97);
+INSERT INTO `angazovanje_izvodjaca` VALUES (57, 71, 3);
+INSERT INTO `angazovanje_izvodjaca` VALUES (51, 72, 28);
+INSERT INTO `angazovanje_izvodjaca` VALUES (23, 73, 22);
+INSERT INTO `angazovanje_izvodjaca` VALUES (5, 74, 5);
+INSERT INTO `angazovanje_izvodjaca` VALUES (10, 75, 80);
+INSERT INTO `angazovanje_izvodjaca` VALUES (18, 76, 84);
+INSERT INTO `angazovanje_izvodjaca` VALUES (54, 77, 54);
+INSERT INTO `angazovanje_izvodjaca` VALUES (2, 78, 33);
+INSERT INTO `angazovanje_izvodjaca` VALUES (22, 79, 88);
+INSERT INTO `angazovanje_izvodjaca` VALUES (25, 80, 85);
+INSERT INTO `angazovanje_izvodjaca` VALUES (41, 81, 90);
+INSERT INTO `angazovanje_izvodjaca` VALUES (35, 82, 14);
+INSERT INTO `angazovanje_izvodjaca` VALUES (54, 83, 14);
+INSERT INTO `angazovanje_izvodjaca` VALUES (11, 84, 100);
+INSERT INTO `angazovanje_izvodjaca` VALUES (37, 85, 53);
+INSERT INTO `angazovanje_izvodjaca` VALUES (39, 86, 64);
+INSERT INTO `angazovanje_izvodjaca` VALUES (25, 87, 1);
+INSERT INTO `angazovanje_izvodjaca` VALUES (12, 88, 74);
+INSERT INTO `angazovanje_izvodjaca` VALUES (39, 89, 100);
+INSERT INTO `angazovanje_izvodjaca` VALUES (8, 90, 13);
+INSERT INTO `angazovanje_izvodjaca` VALUES (56, 91, 34);
+INSERT INTO `angazovanje_izvodjaca` VALUES (51, 92, 23);
+INSERT INTO `angazovanje_izvodjaca` VALUES (49, 93, 87);
+INSERT INTO `angazovanje_izvodjaca` VALUES (20, 94, 13);
+INSERT INTO `angazovanje_izvodjaca` VALUES (46, 95, 18);
+INSERT INTO `angazovanje_izvodjaca` VALUES (55, 96, 57);
+INSERT INTO `angazovanje_izvodjaca` VALUES (21, 97, 12);
+INSERT INTO `angazovanje_izvodjaca` VALUES (46, 98, 52);
+INSERT INTO `angazovanje_izvodjaca` VALUES (3, 99, 50);
+INSERT INTO `angazovanje_izvodjaca` VALUES (18, 100, 84);
+INSERT INTO `angazovanje_izvodjaca` VALUES (27, 101, 93);
+INSERT INTO `angazovanje_izvodjaca` VALUES (6, 102, 76);
+INSERT INTO `angazovanje_izvodjaca` VALUES (32, 103, 49);
+INSERT INTO `angazovanje_izvodjaca` VALUES (57, 104, 88);
+INSERT INTO `angazovanje_izvodjaca` VALUES (16, 105, 63);
+INSERT INTO `angazovanje_izvodjaca` VALUES (24, 106, 9);
+INSERT INTO `angazovanje_izvodjaca` VALUES (29, 107, 87);
+INSERT INTO `angazovanje_izvodjaca` VALUES (54, 108, 44);
+INSERT INTO `angazovanje_izvodjaca` VALUES (20, 109, 94);
+INSERT INTO `angazovanje_izvodjaca` VALUES (14, 110, 87);
+INSERT INTO `angazovanje_izvodjaca` VALUES (34, 111, 72);
+INSERT INTO `angazovanje_izvodjaca` VALUES (20, 112, 21);
+INSERT INTO `angazovanje_izvodjaca` VALUES (12, 113, 22);
+INSERT INTO `angazovanje_izvodjaca` VALUES (8, 114, 43);
+INSERT INTO `angazovanje_izvodjaca` VALUES (24, 115, 71);
+INSERT INTO `angazovanje_izvodjaca` VALUES (51, 116, 31);
+INSERT INTO `angazovanje_izvodjaca` VALUES (3, 117, 74);
+INSERT INTO `angazovanje_izvodjaca` VALUES (50, 118, 58);
+INSERT INTO `angazovanje_izvodjaca` VALUES (13, 119, 84);
+INSERT INTO `angazovanje_izvodjaca` VALUES (59, 120, 5);
+INSERT INTO `angazovanje_izvodjaca` VALUES (6, 121, 78);
+INSERT INTO `angazovanje_izvodjaca` VALUES (29, 122, 72);
+INSERT INTO `angazovanje_izvodjaca` VALUES (33, 123, 7);
+INSERT INTO `angazovanje_izvodjaca` VALUES (2, 124, 99);
+INSERT INTO `angazovanje_izvodjaca` VALUES (52, 125, 47);
+INSERT INTO `angazovanje_izvodjaca` VALUES (31, 126, 98);
+INSERT INTO `angazovanje_izvodjaca` VALUES (58, 127, 46);
+INSERT INTO `angazovanje_izvodjaca` VALUES (33, 128, 48);
+INSERT INTO `angazovanje_izvodjaca` VALUES (10, 129, 22);
+INSERT INTO `angazovanje_izvodjaca` VALUES (13, 130, 96);
+INSERT INTO `angazovanje_izvodjaca` VALUES (22, 131, 79);
+INSERT INTO `angazovanje_izvodjaca` VALUES (60, 132, 51);
+INSERT INTO `angazovanje_izvodjaca` VALUES (31, 133, 25);
+INSERT INTO `angazovanje_izvodjaca` VALUES (47, 134, 54);
+INSERT INTO `angazovanje_izvodjaca` VALUES (56, 135, 58);
+INSERT INTO `angazovanje_izvodjaca` VALUES (34, 136, 68);
+INSERT INTO `angazovanje_izvodjaca` VALUES (20, 137, 56);
+INSERT INTO `angazovanje_izvodjaca` VALUES (50, 138, 23);
+INSERT INTO `angazovanje_izvodjaca` VALUES (21, 139, 17);
+INSERT INTO `angazovanje_izvodjaca` VALUES (10, 140, 78);
+INSERT INTO `angazovanje_izvodjaca` VALUES (50, 141, 89);
+INSERT INTO `angazovanje_izvodjaca` VALUES (56, 142, 44);
+INSERT INTO `angazovanje_izvodjaca` VALUES (7, 143, 18);
+INSERT INTO `angazovanje_izvodjaca` VALUES (53, 144, 71);
+INSERT INTO `angazovanje_izvodjaca` VALUES (34, 145, 80);
+INSERT INTO `angazovanje_izvodjaca` VALUES (44, 146, 87);
+INSERT INTO `angazovanje_izvodjaca` VALUES (9, 147, 89);
+INSERT INTO `angazovanje_izvodjaca` VALUES (14, 148, 98);
+INSERT INTO `angazovanje_izvodjaca` VALUES (47, 149, 86);
+INSERT INTO `angazovanje_izvodjaca` VALUES (3, 150, 69);
+INSERT INTO `angazovanje_izvodjaca` VALUES (30, 151, 67);
+INSERT INTO `angazovanje_izvodjaca` VALUES (25, 152, 7);
+INSERT INTO `angazovanje_izvodjaca` VALUES (46, 153, 97);
+INSERT INTO `angazovanje_izvodjaca` VALUES (56, 154, 19);
+INSERT INTO `angazovanje_izvodjaca` VALUES (34, 155, 70);
+INSERT INTO `angazovanje_izvodjaca` VALUES (8, 156, 14);
+INSERT INTO `angazovanje_izvodjaca` VALUES (1, 157, 72);
+INSERT INTO `angazovanje_izvodjaca` VALUES (20, 158, 90);
+INSERT INTO `angazovanje_izvodjaca` VALUES (60, 159, 54);
+INSERT INTO `angazovanje_izvodjaca` VALUES (3, 160, 2);
+INSERT INTO `angazovanje_izvodjaca` VALUES (44, 161, 100);
+INSERT INTO `angazovanje_izvodjaca` VALUES (55, 162, 91);
+INSERT INTO `angazovanje_izvodjaca` VALUES (39, 163, 70);
+INSERT INTO `angazovanje_izvodjaca` VALUES (56, 164, 25);
+INSERT INTO `angazovanje_izvodjaca` VALUES (6, 165, 10);
+INSERT INTO `angazovanje_izvodjaca` VALUES (22, 166, 16);
+INSERT INTO `angazovanje_izvodjaca` VALUES (30, 167, 72);
+INSERT INTO `angazovanje_izvodjaca` VALUES (57, 168, 33);
+INSERT INTO `angazovanje_izvodjaca` VALUES (3, 169, 20);
+INSERT INTO `angazovanje_izvodjaca` VALUES (7, 170, 7);
+INSERT INTO `angazovanje_izvodjaca` VALUES (34, 171, 74);
+INSERT INTO `angazovanje_izvodjaca` VALUES (50, 172, 91);
+INSERT INTO `angazovanje_izvodjaca` VALUES (43, 173, 9);
+INSERT INTO `angazovanje_izvodjaca` VALUES (48, 174, 69);
+INSERT INTO `angazovanje_izvodjaca` VALUES (20, 175, 28);
+INSERT INTO `angazovanje_izvodjaca` VALUES (2, 176, 38);
+INSERT INTO `angazovanje_izvodjaca` VALUES (37, 177, 97);
+INSERT INTO `angazovanje_izvodjaca` VALUES (49, 178, 45);
+INSERT INTO `angazovanje_izvodjaca` VALUES (20, 179, 80);
+INSERT INTO `angazovanje_izvodjaca` VALUES (41, 180, 42);
+INSERT INTO `angazovanje_izvodjaca` VALUES (58, 181, 70);
+INSERT INTO `angazovanje_izvodjaca` VALUES (14, 182, 67);
+INSERT INTO `angazovanje_izvodjaca` VALUES (21, 183, 66);
+INSERT INTO `angazovanje_izvodjaca` VALUES (13, 184, 84);
+INSERT INTO `angazovanje_izvodjaca` VALUES (13, 185, 13);
+INSERT INTO `angazovanje_izvodjaca` VALUES (19, 186, 27);
+INSERT INTO `angazovanje_izvodjaca` VALUES (18, 187, 55);
+INSERT INTO `angazovanje_izvodjaca` VALUES (35, 188, 90);
+INSERT INTO `angazovanje_izvodjaca` VALUES (21, 189, 10);
+INSERT INTO `angazovanje_izvodjaca` VALUES (50, 190, 59);
+INSERT INTO `angazovanje_izvodjaca` VALUES (29, 191, 10);
+INSERT INTO `angazovanje_izvodjaca` VALUES (43, 192, 72);
+INSERT INTO `angazovanje_izvodjaca` VALUES (8, 193, 50);
+INSERT INTO `angazovanje_izvodjaca` VALUES (18, 194, 3);
+INSERT INTO `angazovanje_izvodjaca` VALUES (10, 195, 83);
+INSERT INTO `angazovanje_izvodjaca` VALUES (11, 196, 75);
+INSERT INTO `angazovanje_izvodjaca` VALUES (18, 197, 65);
+INSERT INTO `angazovanje_izvodjaca` VALUES (8, 198, 39);
+INSERT INTO `angazovanje_izvodjaca` VALUES (1, 199, 57);
+INSERT INTO `angazovanje_izvodjaca` VALUES (40, 200, 4);
+INSERT INTO `angazovanje_izvodjaca` VALUES (36, 201, 18);
+INSERT INTO `angazovanje_izvodjaca` VALUES (33, 202, 70);
+INSERT INTO `angazovanje_izvodjaca` VALUES (7, 203, 94);
+INSERT INTO `angazovanje_izvodjaca` VALUES (14, 204, 72);
+INSERT INTO `angazovanje_izvodjaca` VALUES (35, 205, 74);
+INSERT INTO `angazovanje_izvodjaca` VALUES (23, 206, 11);
+INSERT INTO `angazovanje_izvodjaca` VALUES (36, 207, 93);
+INSERT INTO `angazovanje_izvodjaca` VALUES (21, 208, 83);
+INSERT INTO `angazovanje_izvodjaca` VALUES (18, 209, 29);
+INSERT INTO `angazovanje_izvodjaca` VALUES (10, 210, 24);
+INSERT INTO `angazovanje_izvodjaca` VALUES (46, 211, 71);
+INSERT INTO `angazovanje_izvodjaca` VALUES (52, 212, 38);
+INSERT INTO `angazovanje_izvodjaca` VALUES (19, 213, 26);
+INSERT INTO `angazovanje_izvodjaca` VALUES (37, 214, 17);
+INSERT INTO `angazovanje_izvodjaca` VALUES (16, 215, 80);
+INSERT INTO `angazovanje_izvodjaca` VALUES (11, 216, 58);
+INSERT INTO `angazovanje_izvodjaca` VALUES (5, 217, 20);
+INSERT INTO `angazovanje_izvodjaca` VALUES (20, 218, 55);
+INSERT INTO `angazovanje_izvodjaca` VALUES (40, 219, 29);
+INSERT INTO `angazovanje_izvodjaca` VALUES (58, 220, 47);
+INSERT INTO `angazovanje_izvodjaca` VALUES (22, 221, 60);
+INSERT INTO `angazovanje_izvodjaca` VALUES (35, 222, 63);
+INSERT INTO `angazovanje_izvodjaca` VALUES (29, 223, 78);
+INSERT INTO `angazovanje_izvodjaca` VALUES (4, 224, 18);
+INSERT INTO `angazovanje_izvodjaca` VALUES (9, 225, 81);
+INSERT INTO `angazovanje_izvodjaca` VALUES (2, 226, 65);
+INSERT INTO `angazovanje_izvodjaca` VALUES (31, 227, 75);
+INSERT INTO `angazovanje_izvodjaca` VALUES (58, 228, 34);
+INSERT INTO `angazovanje_izvodjaca` VALUES (44, 229, 20);
+INSERT INTO `angazovanje_izvodjaca` VALUES (4, 230, 99);
+INSERT INTO `angazovanje_izvodjaca` VALUES (7, 231, 65);
+INSERT INTO `angazovanje_izvodjaca` VALUES (25, 232, 65);
+INSERT INTO `angazovanje_izvodjaca` VALUES (4, 233, 79);
+INSERT INTO `angazovanje_izvodjaca` VALUES (6, 234, 18);
+INSERT INTO `angazovanje_izvodjaca` VALUES (28, 235, 73);
+INSERT INTO `angazovanje_izvodjaca` VALUES (26, 236, 62);
+INSERT INTO `angazovanje_izvodjaca` VALUES (12, 237, 63);
+INSERT INTO `angazovanje_izvodjaca` VALUES (46, 238, 30);
+INSERT INTO `angazovanje_izvodjaca` VALUES (39, 239, 47);
+INSERT INTO `angazovanje_izvodjaca` VALUES (58, 240, 6);
+INSERT INTO `angazovanje_izvodjaca` VALUES (38, 241, 67);
+INSERT INTO `angazovanje_izvodjaca` VALUES (41, 242, 34);
+INSERT INTO `angazovanje_izvodjaca` VALUES (54, 243, 49);
+INSERT INTO `angazovanje_izvodjaca` VALUES (45, 244, 49);
+INSERT INTO `angazovanje_izvodjaca` VALUES (45, 245, 45);
+INSERT INTO `angazovanje_izvodjaca` VALUES (29, 246, 1);
+INSERT INTO `angazovanje_izvodjaca` VALUES (40, 247, 30);
+INSERT INTO `angazovanje_izvodjaca` VALUES (23, 248, 24);
+INSERT INTO `angazovanje_izvodjaca` VALUES (20, 249, 16);
+INSERT INTO `angazovanje_izvodjaca` VALUES (22, 250, 43);
+INSERT INTO `angazovanje_izvodjaca` VALUES (13, 210, 24);
+INSERT INTO `angazovanje_izvodjaca` VALUES (49, 183, 66);
+INSERT INTO `angazovanje_izvodjaca` VALUES (52, 172, 91);
+INSERT INTO `angazovanje_izvodjaca` VALUES (6, 137, 56);
+INSERT INTO `angazovanje_izvodjaca` VALUES (60, 250, 43);
+INSERT INTO `angazovanje_izvodjaca` VALUES (49, 194, 3);
+INSERT INTO `angazovanje_izvodjaca` VALUES (37, 120, 5);
+INSERT INTO `angazovanje_izvodjaca` VALUES (6, 34, 82);
+INSERT INTO `angazovanje_izvodjaca` VALUES (52, 209, 29);
+INSERT INTO `angazovanje_izvodjaca` VALUES (45, 236, 62);
+INSERT INTO `angazovanje_izvodjaca` VALUES (7, 120, 5);
+INSERT INTO `angazovanje_izvodjaca` VALUES (20, 117, 74);
+INSERT INTO `angazovanje_izvodjaca` VALUES (42, 176, 38);
+INSERT INTO `angazovanje_izvodjaca` VALUES (50, 182, 67);
+INSERT INTO `angazovanje_izvodjaca` VALUES (31, 120, 5);
+INSERT INTO `angazovanje_izvodjaca` VALUES (15, 60, 56);
+INSERT INTO `angazovanje_izvodjaca` VALUES (56, 37, 77);
+INSERT INTO `angazovanje_izvodjaca` VALUES (40, 230, 99);
+INSERT INTO `angazovanje_izvodjaca` VALUES (59, 67, 6);
+INSERT INTO `angazovanje_izvodjaca` VALUES (26, 94, 13);
+INSERT INTO `angazovanje_izvodjaca` VALUES (45, 47, 29);
+INSERT INTO `angazovanje_izvodjaca` VALUES (43, 235, 73);
+INSERT INTO `angazovanje_izvodjaca` VALUES (51, 85, 53);
+INSERT INTO `angazovanje_izvodjaca` VALUES (57, 221, 60);
+INSERT INTO `angazovanje_izvodjaca` VALUES (30, 84, 100);
+INSERT INTO `angazovanje_izvodjaca` VALUES (2, 125, 47);
+INSERT INTO `angazovanje_izvodjaca` VALUES (31, 17, 16);
+INSERT INTO `angazovanje_izvodjaca` VALUES (23, 29, 49);
+INSERT INTO `angazovanje_izvodjaca` VALUES (30, 123, 7);
+INSERT INTO `angazovanje_izvodjaca` VALUES (11, 217, 20);
+INSERT INTO `angazovanje_izvodjaca` VALUES (50, 73, 22);
+INSERT INTO `angazovanje_izvodjaca` VALUES (39, 90, 13);
+INSERT INTO `angazovanje_izvodjaca` VALUES (9, 148, 98);
+INSERT INTO `angazovanje_izvodjaca` VALUES (7, 131, 79);
+INSERT INTO `angazovanje_izvodjaca` VALUES (53, 104, 88);
+INSERT INTO `angazovanje_izvodjaca` VALUES (51, 183, 66);
+INSERT INTO `angazovanje_izvodjaca` VALUES (21, 28, 40);
+INSERT INTO `angazovanje_izvodjaca` VALUES (42, 143, 18);
+INSERT INTO `angazovanje_izvodjaca` VALUES (51, 19, 61);
+INSERT INTO `angazovanje_izvodjaca` VALUES (35, 78, 33);
+INSERT INTO `angazovanje_izvodjaca` VALUES (26, 119, 84);
+INSERT INTO `angazovanje_izvodjaca` VALUES (27, 152, 7);
+INSERT INTO `angazovanje_izvodjaca` VALUES (40, 62, 26);
+INSERT INTO `angazovanje_izvodjaca` VALUES (36, 63, 42);
+INSERT INTO `angazovanje_izvodjaca` VALUES (31, 41, 92);
+INSERT INTO `angazovanje_izvodjaca` VALUES (5, 99, 50);
+INSERT INTO `angazovanje_izvodjaca` VALUES (14, 88, 74);
+INSERT INTO `angazovanje_izvodjaca` VALUES (45, 209, 29);
+INSERT INTO `angazovanje_izvodjaca` VALUES (28, 152, 7);
+INSERT INTO `angazovanje_izvodjaca` VALUES (28, 201, 18);
 
+-- -----------------------------------------------------
+-- sesija
+-- -----------------------------------------------------
+INSERT INTO `sesija` VALUES (1, '2023-09-26', '13:30:00', '16:00:00', 1, 36);
+INSERT INTO `sesija` VALUES (1, '2022-02-09', '10:30:00', '13:00:00', 2, 88);
+INSERT INTO `sesija` VALUES (2, '2022-02-16', '15:00:00', '18:30:00', 2, 88);
+INSERT INTO `sesija` VALUES (3, '2022-02-23', '15:15:00', '18:00:00', 2, 88);
+INSERT INTO `sesija` VALUES (1, '2022-02-20', '15:00:00', '17:15:00', 3, 43);
+INSERT INTO `sesija` VALUES (1, '2022-01-21', '09:30:00', '10:30:00', 4, 61);
+INSERT INTO `sesija` VALUES (2, '2022-01-28', '14:15:00', '16:30:00', 4, 61);
+INSERT INTO `sesija` VALUES (3, '2022-02-04', '08:00:00', '09:00:00', 4, 61);
+INSERT INTO `sesija` VALUES (1, '2024-05-13', '08:00:00', '11:00:00', 5, 39);
+INSERT INTO `sesija` VALUES (2, '2024-05-20', '15:30:00', '17:15:00', 5, 39);
+INSERT INTO `sesija` VALUES (1, '2024-06-08', '15:00:00', '16:30:00', 6, 90);
+INSERT INTO `sesija` VALUES (2, '2024-06-15', '13:15:00', '16:30:00', 6, 90);
+INSERT INTO `sesija` VALUES (3, '2024-06-22', '12:15:00', '15:15:00', 6, 90);
+INSERT INTO `sesija` VALUES (1, '2024-03-03', '09:30:00', '10:30:00', 7, 18);
+INSERT INTO `sesija` VALUES (2, '2024-03-10', '14:00:00', '16:00:00', 7, 18);
+INSERT INTO `sesija` VALUES (1, '2023-09-12', '13:30:00', '14:00:00', 8, 42);
+INSERT INTO `sesija` VALUES (2, '2023-09-19', '13:00:00', '15:00:00', 8, 42);
+INSERT INTO `sesija` VALUES (3, '2023-09-26', '11:15:00', '14:30:00', 8, 42);
+INSERT INTO `sesija` VALUES (1, '2022-08-05', '14:30:00', '16:30:00', 9, 12);
+INSERT INTO `sesija` VALUES (2, '2022-08-12', '14:15:00', '16:15:00', 9, 12);
+INSERT INTO `sesija` VALUES (1, '2024-02-17', '11:30:00', '12:15:00', 10, 53);
+INSERT INTO `sesija` VALUES (2, '2024-02-24', '10:00:00', '13:15:00', 10, 53);
+INSERT INTO `sesija` VALUES (3, '2024-03-02', '13:15:00', '14:15:00', 10, 53);
+INSERT INTO `sesija` VALUES (4, '2024-03-09', '10:00:00', '11:00:00', 10, 53);
+INSERT INTO `sesija` VALUES (1, '2022-03-09', '08:00:00', '11:15:00', 11, 48);
+INSERT INTO `sesija` VALUES (2, '2022-03-16', '14:00:00', '15:00:00', 11, 48);
+INSERT INTO `sesija` VALUES (3, '2022-03-23', '14:15:00', '17:30:00', 11, 48);
+INSERT INTO `sesija` VALUES (4, '2022-03-30', '14:30:00', '15:15:00', 11, 48);
+INSERT INTO `sesija` VALUES (5, '2022-04-06', '14:30:00', '16:15:00', 11, 48);
+INSERT INTO `sesija` VALUES (1, '2022-05-19', '13:00:00', '14:15:00', 12, 91);
+INSERT INTO `sesija` VALUES (2, '2022-05-26', '08:30:00', '10:30:00', 12, 91);
+INSERT INTO `sesija` VALUES (3, '2022-06-02', '11:30:00', '14:15:00', 12, 91);
+INSERT INTO `sesija` VALUES (4, '2022-06-09', '14:30:00', '17:15:00', 12, 91);
+INSERT INTO `sesija` VALUES (5, '2022-06-16', '08:00:00', '11:15:00', 12, 91);
+INSERT INTO `sesija` VALUES (1, '2022-06-27', '13:00:00', '16:15:00', 13, 68);
+INSERT INTO `sesija` VALUES (2, '2022-07-04', '09:00:00', '12:30:00', 13, 68);
+INSERT INTO `sesija` VALUES (3, '2022-07-11', '12:15:00', '15:00:00', 13, 68);
+INSERT INTO `sesija` VALUES (1, '2022-02-03', '09:00:00', '11:30:00', 14, 26);
+INSERT INTO `sesija` VALUES (2, '2022-02-10', '09:30:00', '12:30:00', 14, 26);
+INSERT INTO `sesija` VALUES (3, '2022-02-17', '12:30:00', '13:15:00', 14, 26);
+INSERT INTO `sesija` VALUES (4, '2022-02-24', '08:15:00', '10:30:00', 14, 26);
+INSERT INTO `sesija` VALUES (1, '2022-10-08', '15:30:00', '18:15:00', 15, 7);
+INSERT INTO `sesija` VALUES (2, '2022-10-15', '14:15:00', '16:15:00', 15, 7);
+INSERT INTO `sesija` VALUES (1, '2023-10-13', '10:00:00', '13:30:00', 16, 60);
+INSERT INTO `sesija` VALUES (2, '2023-10-20', '12:30:00', '15:15:00', 16, 60);
+INSERT INTO `sesija` VALUES (3, '2023-10-27', '08:30:00', '10:30:00', 16, 60);
+INSERT INTO `sesija` VALUES (1, '2022-09-05', '10:30:00', '11:30:00', 17, 16);
+INSERT INTO `sesija` VALUES (2, '2022-09-12', '12:30:00', '15:00:00', 17, 16);
+INSERT INTO `sesija` VALUES (3, '2022-09-19', '12:15:00', '13:00:00', 17, 16);
+INSERT INTO `sesija` VALUES (4, '2022-09-26', '09:15:00', '11:00:00', 17, 16);
+INSERT INTO `sesija` VALUES (1, '2022-07-01', '12:15:00', '14:00:00', 18, 63);
+INSERT INTO `sesija` VALUES (2, '2022-07-08', '09:30:00', '10:30:00', 18, 63);
+INSERT INTO `sesija` VALUES (3, '2022-07-15', '10:30:00', '12:15:00', 18, 63);
+INSERT INTO `sesija` VALUES (4, '2022-07-22', '10:15:00', '13:00:00', 18, 63);
+INSERT INTO `sesija` VALUES (5, '2022-07-29', '15:00:00', '18:00:00', 18, 63);
+INSERT INTO `sesija` VALUES (1, '2022-12-19', '13:00:00', '14:30:00', 19, 61);
+INSERT INTO `sesija` VALUES (2, '2022-12-26', '10:15:00', '12:15:00', 19, 61);
+INSERT INTO `sesija` VALUES (3, '2023-01-02', '11:30:00', '13:30:00', 19, 61);
+INSERT INTO `sesija` VALUES (1, '2022-04-03', '10:00:00', '13:30:00', 20, 34);
+INSERT INTO `sesija` VALUES (1, '2022-06-16', '13:00:00', '16:15:00', 21, 4);
+INSERT INTO `sesija` VALUES (2, '2022-06-23', '09:00:00', '10:15:00', 21, 4);
+INSERT INTO `sesija` VALUES (3, '2022-06-30', '14:15:00', '16:15:00', 21, 4);
+INSERT INTO `sesija` VALUES (1, '2024-05-27', '11:15:00', '14:30:00', 22, 74);
+INSERT INTO `sesija` VALUES (2, '2024-06-03', '14:15:00', '16:00:00', 22, 74);
+INSERT INTO `sesija` VALUES (3, '2024-06-10', '14:00:00', '16:15:00', 22, 74);
+INSERT INTO `sesija` VALUES (4, '2024-06-17', '14:30:00', '16:30:00', 22, 74);
+INSERT INTO `sesija` VALUES (5, '2024-06-24', '08:00:00', '11:30:00', 22, 74);
+INSERT INTO `sesija` VALUES (1, '2022-10-03', '13:15:00', '16:30:00', 23, 83);
+INSERT INTO `sesija` VALUES (2, '2022-10-10', '12:15:00', '14:15:00', 23, 83);
+INSERT INTO `sesija` VALUES (3, '2022-10-17', '09:15:00', '12:30:00', 23, 83);
+INSERT INTO `sesija` VALUES (4, '2022-10-24', '14:15:00', '17:30:00', 23, 83);
+INSERT INTO `sesija` VALUES (1, '2024-06-04', '11:30:00', '14:30:00', 24, 53);
+INSERT INTO `sesija` VALUES (2, '2024-06-11', '11:30:00', '13:30:00', 24, 53);
+INSERT INTO `sesija` VALUES (3, '2024-06-18', '10:15:00', '13:00:00', 24, 53);
+INSERT INTO `sesija` VALUES (4, '2024-06-25', '08:00:00', '09:15:00', 24, 53);
+INSERT INTO `sesija` VALUES (1, '2023-05-01', '09:30:00', '10:30:00', 25, 99);
+INSERT INTO `sesija` VALUES (1, '2023-09-08', '15:15:00', '16:30:00', 26, 17);
+INSERT INTO `sesija` VALUES (2, '2023-09-15', '12:15:00', '13:00:00', 26, 17);
+INSERT INTO `sesija` VALUES (3, '2023-09-22', '08:30:00', '09:00:00', 26, 17);
+INSERT INTO `sesija` VALUES (4, '2023-09-29', '11:30:00', '14:00:00', 26, 17);
+INSERT INTO `sesija` VALUES (5, '2023-10-06', '09:00:00', '12:00:00', 26, 17);
+INSERT INTO `sesija` VALUES (1, '2023-09-15', '14:30:00', '17:30:00', 27, 2);
+INSERT INTO `sesija` VALUES (2, '2023-09-22', '10:00:00', '13:00:00', 27, 2);
+INSERT INTO `sesija` VALUES (3, '2023-09-29', '12:15:00', '14:30:00', 27, 2);
+INSERT INTO `sesija` VALUES (1, '2023-03-10', '09:30:00', '11:15:00', 28, 40);
+INSERT INTO `sesija` VALUES (1, '2022-09-16', '14:30:00', '17:15:00', 29, 49);
+INSERT INTO `sesija` VALUES (2, '2022-09-23', '12:00:00', '13:15:00', 29, 49);
+INSERT INTO `sesija` VALUES (3, '2022-09-30', '08:15:00', '10:15:00', 29, 49);
+INSERT INTO `sesija` VALUES (4, '2022-10-07', '08:15:00', '10:00:00', 29, 49);
+INSERT INTO `sesija` VALUES (1, '2023-08-22', '15:00:00', '17:00:00', 30, 60);
+INSERT INTO `sesija` VALUES (2, '2023-08-29', '14:00:00', '17:15:00', 30, 60);
+INSERT INTO `sesija` VALUES (3, '2023-09-05', '09:00:00', '12:15:00', 30, 60);
+INSERT INTO `sesija` VALUES (1, '2023-07-29', '11:30:00', '14:00:00', 31, 1);
+INSERT INTO `sesija` VALUES (2, '2023-08-05', '15:30:00', '17:00:00', 31, 1);
+INSERT INTO `sesija` VALUES (1, '2022-11-02', '08:00:00', '09:30:00', 32, 77);
+INSERT INTO `sesija` VALUES (2, '2022-11-09', '12:15:00', '13:15:00', 32, 77);
+INSERT INTO `sesija` VALUES (1, '2022-12-11', '10:30:00', '13:00:00', 33, 14);
+INSERT INTO `sesija` VALUES (2, '2022-12-18', '08:30:00', '10:15:00', 33, 14);
+INSERT INTO `sesija` VALUES (3, '2022-12-25', '10:30:00', '12:15:00', 33, 14);
+INSERT INTO `sesija` VALUES (4, '2023-01-01', '08:30:00', '11:15:00', 33, 14);
+INSERT INTO `sesija` VALUES (5, '2023-01-08', '15:15:00', '17:30:00', 33, 14);
+INSERT INTO `sesija` VALUES (1, '2022-09-25', '09:30:00', '10:00:00', 34, 82);
+INSERT INTO `sesija` VALUES (2, '2022-10-02', '14:30:00', '16:00:00', 34, 82);
+INSERT INTO `sesija` VALUES (3, '2022-10-09', '13:15:00', '16:15:00', 34, 82);
+INSERT INTO `sesija` VALUES (4, '2022-10-16', '14:00:00', '17:30:00', 34, 82);
+INSERT INTO `sesija` VALUES (1, '2022-07-12', '09:15:00', '12:15:00', 35, 92);
+INSERT INTO `sesija` VALUES (2, '2022-07-19', '09:15:00', '11:30:00', 35, 92);
+INSERT INTO `sesija` VALUES (1, '2022-02-28', '11:00:00', '14:00:00', 36, 67);
+INSERT INTO `sesija` VALUES (2, '2022-03-07', '14:30:00', '15:15:00', 36, 67);
+INSERT INTO `sesija` VALUES (3, '2022-03-14', '14:00:00', '17:30:00', 36, 67);
+INSERT INTO `sesija` VALUES (4, '2022-03-21', '13:15:00', '14:30:00', 36, 67);
+INSERT INTO `sesija` VALUES (5, '2022-03-28', '15:30:00', '16:00:00', 36, 67);
+INSERT INTO `sesija` VALUES (1, '2023-11-29', '08:00:00', '09:30:00', 37, 77);
+INSERT INTO `sesija` VALUES (2, '2023-12-06', '11:15:00', '13:00:00', 37, 77);
+INSERT INTO `sesija` VALUES (1, '2023-05-25', '12:15:00', '15:15:00', 38, 93);
+INSERT INTO `sesija` VALUES (2, '2023-06-01', '08:00:00', '10:00:00', 38, 93);
+INSERT INTO `sesija` VALUES (3, '2023-06-08', '13:30:00', '14:15:00', 38, 93);
+INSERT INTO `sesija` VALUES (4, '2023-06-15', '09:00:00', '12:30:00', 38, 93);
+INSERT INTO `sesija` VALUES (5, '2023-06-22', '15:30:00', '18:00:00', 38, 93);
+INSERT INTO `sesija` VALUES (1, '2023-02-02', '11:00:00', '12:30:00', 39, 34);
+INSERT INTO `sesija` VALUES (1, '2022-12-18', '10:15:00', '13:00:00', 40, 5);
+INSERT INTO `sesija` VALUES (2, '2022-12-25', '15:30:00', '16:00:00', 40, 5);
+INSERT INTO `sesija` VALUES (3, '2023-01-01', '10:00:00', '11:30:00', 40, 5);
+INSERT INTO `sesija` VALUES (4, '2023-01-08', '08:15:00', '09:15:00', 40, 5);
+INSERT INTO `sesija` VALUES (5, '2023-01-15', '10:30:00', '11:00:00', 40, 5);
+INSERT INTO `sesija` VALUES (1, '2023-11-19', '09:15:00', '12:30:00', 41, 92);
+INSERT INTO `sesija` VALUES (2, '2023-11-26', '11:00:00', '12:15:00', 41, 92);
+INSERT INTO `sesija` VALUES (1, '2024-05-10', '13:30:00', '16:15:00', 42, 65);
+INSERT INTO `sesija` VALUES (2, '2024-05-17', '13:00:00', '16:30:00', 42, 65);
+INSERT INTO `sesija` VALUES (1, '2022-04-10', '10:15:00', '11:00:00', 43, 72);
+INSERT INTO `sesija` VALUES (2, '2022-04-17', '10:15:00', '11:00:00', 43, 72);
+INSERT INTO `sesija` VALUES (3, '2022-04-24', '12:00:00', '14:00:00', 43, 72);
+INSERT INTO `sesija` VALUES (1, '2024-01-13', '13:30:00', '14:15:00', 44, 17);
+INSERT INTO `sesija` VALUES (2, '2024-01-20', '11:30:00', '12:00:00', 44, 17);
+INSERT INTO `sesija` VALUES (3, '2024-01-27', '09:30:00', '12:15:00', 44, 17);
+INSERT INTO `sesija` VALUES (4, '2024-02-03', '10:00:00', '12:00:00', 44, 17);
+INSERT INTO `sesija` VALUES (5, '2024-02-10', '08:00:00', '09:00:00', 44, 17);
+INSERT INTO `sesija` VALUES (1, '2023-11-28', '12:15:00', '15:15:00', 45, 72);
+INSERT INTO `sesija` VALUES (2, '2023-12-05', '10:00:00', '11:30:00', 45, 72);
+INSERT INTO `sesija` VALUES (3, '2023-12-12', '12:30:00', '14:15:00', 45, 72);
+INSERT INTO `sesija` VALUES (1, '2022-08-16', '11:00:00', '14:30:00', 46, 43);
+INSERT INTO `sesija` VALUES (1, '2023-03-07', '08:30:00', '09:30:00', 47, 29);
+INSERT INTO `sesija` VALUES (2, '2023-03-14', '15:30:00', '16:30:00', 47, 29);
+INSERT INTO `sesija` VALUES (3, '2023-03-21', '12:15:00', '14:00:00', 47, 29);
+INSERT INTO `sesija` VALUES (1, '2023-08-23', '11:00:00', '12:30:00', 48, 43);
+INSERT INTO `sesija` VALUES (1, '2022-02-24', '09:30:00', '11:30:00', 49, 60);
+INSERT INTO `sesija` VALUES (2, '2022-03-03', '11:15:00', '14:30:00', 49, 60);
+INSERT INTO `sesija` VALUES (3, '2022-03-10', '11:15:00', '12:00:00', 49, 60);
+INSERT INTO `sesija` VALUES (1, '2023-04-29', '09:00:00', '12:15:00', 50, 82);
+INSERT INTO `sesija` VALUES (2, '2023-05-06', '15:00:00', '16:30:00', 50, 82);
+INSERT INTO `sesija` VALUES (3, '2023-05-13', '08:00:00', '11:15:00', 50, 82);
+INSERT INTO `sesija` VALUES (4, '2023-05-20', '12:00:00', '14:15:00', 50, 82);
+INSERT INTO `sesija` VALUES (1, '2024-06-07', '13:30:00', '15:00:00', 51, 25);
+INSERT INTO `sesija` VALUES (2, '2024-06-14', '09:30:00', '10:30:00', 51, 25);
+INSERT INTO `sesija` VALUES (3, '2024-06-21', '10:00:00', '11:15:00', 51, 25);
+INSERT INTO `sesija` VALUES (4, '2024-06-28', '09:00:00', '10:30:00', 51, 25);
+INSERT INTO `sesija` VALUES (1, '2023-02-28', '15:30:00', '18:15:00', 52, 49);
+INSERT INTO `sesija` VALUES (2, '2023-03-07', '14:00:00', '17:30:00', 52, 49);
+INSERT INTO `sesija` VALUES (3, '2023-03-14', '13:00:00', '14:15:00', 52, 49);
+INSERT INTO `sesija` VALUES (4, '2023-03-21', '11:00:00', '12:30:00', 52, 49);
+INSERT INTO `sesija` VALUES (1, '2022-12-17', '14:00:00', '16:00:00', 53, 20);
+INSERT INTO `sesija` VALUES (2, '2022-12-24', '09:15:00', '12:15:00', 53, 20);
+INSERT INTO `sesija` VALUES (3, '2022-12-31', '08:15:00', '09:00:00', 53, 20);
+INSERT INTO `sesija` VALUES (1, '2022-11-20', '15:00:00', '17:15:00', 54, 73);
+INSERT INTO `sesija` VALUES (2, '2022-11-27', '10:15:00', '13:00:00', 54, 73);
+INSERT INTO `sesija` VALUES (3, '2022-12-04', '13:15:00', '14:15:00', 54, 73);
+INSERT INTO `sesija` VALUES (4, '2022-12-11', '10:00:00', '13:30:00', 54, 73);
+INSERT INTO `sesija` VALUES (5, '2022-12-18', '08:15:00', '09:00:00', 54, 73);
+INSERT INTO `sesija` VALUES (1, '2023-05-15', '15:15:00', '17:00:00', 55, 92);
+INSERT INTO `sesija` VALUES (2, '2023-05-22', '13:00:00', '15:30:00', 55, 92);
+INSERT INTO `sesija` VALUES (1, '2023-10-12', '10:30:00', '13:00:00', 56, 81);
+INSERT INTO `sesija` VALUES (2, '2023-10-19', '11:00:00', '13:30:00', 56, 81);
+INSERT INTO `sesija` VALUES (3, '2023-10-26', '15:00:00', '18:15:00', 56, 81);
+INSERT INTO `sesija` VALUES (4, '2023-11-02', '15:15:00', '16:30:00', 56, 81);
+INSERT INTO `sesija` VALUES (1, '2022-08-03', '14:30:00', '15:00:00', 57, 1);
+INSERT INTO `sesija` VALUES (2, '2022-08-10', '13:15:00', '16:00:00', 57, 1);
+INSERT INTO `sesija` VALUES (1, '2023-05-17', '10:30:00', '11:15:00', 58, 100);
+INSERT INTO `sesija` VALUES (2, '2023-05-24', '08:00:00', '10:30:00', 58, 100);
+INSERT INTO `sesija` VALUES (1, '2022-05-13', '08:15:00', '11:15:00', 59, 98);
+INSERT INTO `sesija` VALUES (1, '2023-02-18', '15:30:00', '16:15:00', 60, 56);
+INSERT INTO `sesija` VALUES (2, '2023-02-25', '15:00:00', '16:30:00', 60, 56);
+INSERT INTO `sesija` VALUES (3, '2023-03-04', '08:30:00', '11:15:00', 60, 56);
+INSERT INTO `sesija` VALUES (4, '2023-03-11', '11:00:00', '13:15:00', 60, 56);
+INSERT INTO `sesija` VALUES (5, '2023-03-18', '11:30:00', '12:00:00', 60, 56);
+INSERT INTO `sesija` VALUES (1, '2022-02-08', '15:30:00', '17:00:00', 61, 62);
+INSERT INTO `sesija` VALUES (2, '2022-02-15', '15:30:00', '18:30:00', 61, 62);
+INSERT INTO `sesija` VALUES (3, '2022-02-22', '08:15:00', '10:00:00', 61, 62);
+INSERT INTO `sesija` VALUES (4, '2022-03-01', '14:00:00', '16:30:00', 61, 62);
+INSERT INTO `sesija` VALUES (5, '2022-03-08', '15:30:00', '18:00:00', 61, 62);
+INSERT INTO `sesija` VALUES (1, '2022-01-15', '09:15:00', '12:15:00', 62, 26);
+INSERT INTO `sesija` VALUES (2, '2022-01-22', '08:15:00', '10:15:00', 62, 26);
+INSERT INTO `sesija` VALUES (3, '2022-01-29', '11:30:00', '12:30:00', 62, 26);
+INSERT INTO `sesija` VALUES (4, '2022-02-05', '13:30:00', '14:30:00', 62, 26);
+INSERT INTO `sesija` VALUES (1, '2022-01-19', '13:00:00', '14:15:00', 63, 42);
+INSERT INTO `sesija` VALUES (2, '2022-01-26', '13:15:00', '16:00:00', 63, 42);
+INSERT INTO `sesija` VALUES (3, '2022-02-02', '13:15:00', '14:30:00', 63, 42);
+INSERT INTO `sesija` VALUES (1, '2022-08-20', '09:30:00', '12:00:00', 64, 1);
+INSERT INTO `sesija` VALUES (2, '2022-08-27', '10:15:00', '11:30:00', 64, 1);
+INSERT INTO `sesija` VALUES (1, '2022-04-16', '09:30:00', '11:30:00', 65, 45);
+INSERT INTO `sesija` VALUES (2, '2022-04-23', '11:30:00', '12:15:00', 65, 45);
+INSERT INTO `sesija` VALUES (3, '2022-04-30', '13:15:00', '16:30:00', 65, 45);
+INSERT INTO `sesija` VALUES (1, '2022-06-21', '14:15:00', '15:00:00', 66, 65);
+INSERT INTO `sesija` VALUES (2, '2022-06-28', '13:15:00', '15:15:00', 66, 65);
+INSERT INTO `sesija` VALUES (1, '2023-04-12', '09:15:00', '12:30:00', 67, 6);
+INSERT INTO `sesija` VALUES (2, '2023-04-19', '12:15:00', '15:15:00', 67, 6);
+INSERT INTO `sesija` VALUES (3, '2023-04-26', '09:00:00', '11:00:00', 67, 6);
+INSERT INTO `sesija` VALUES (4, '2023-05-03', '09:15:00', '10:15:00', 67, 6);
+INSERT INTO `sesija` VALUES (5, '2023-05-10', '09:00:00', '10:15:00', 67, 6);
+INSERT INTO `sesija` VALUES (1, '2023-03-21', '09:30:00', '10:15:00', 68, 67);
+INSERT INTO `sesija` VALUES (2, '2023-03-28', '10:00:00', '13:30:00', 68, 67);
+INSERT INTO `sesija` VALUES (3, '2023-04-04', '08:15:00', '10:30:00', 68, 67);
+INSERT INTO `sesija` VALUES (4, '2023-04-11', '10:15:00', '12:15:00', 68, 67);
+INSERT INTO `sesija` VALUES (5, '2023-04-18', '15:30:00', '18:00:00', 68, 67);
+INSERT INTO `sesija` VALUES (1, '2023-05-17', '12:00:00', '13:00:00', 69, 88);
+INSERT INTO `sesija` VALUES (2, '2023-05-24', '11:30:00', '14:15:00', 69, 88);
+INSERT INTO `sesija` VALUES (3, '2023-05-31', '14:30:00', '16:30:00', 69, 88);
+INSERT INTO `sesija` VALUES (1, '2024-04-11', '13:15:00', '16:30:00', 70, 97);
+INSERT INTO `sesija` VALUES (1, '2024-01-15', '15:15:00', '17:30:00', 71, 3);
+INSERT INTO `sesija` VALUES (1, '2023-08-27', '10:15:00', '11:15:00', 72, 28);
+INSERT INTO `sesija` VALUES (1, '2023-12-30', '11:15:00', '13:15:00', 73, 22);
+INSERT INTO `sesija` VALUES (2, '2024-01-06', '08:00:00', '10:15:00', 73, 22);
+INSERT INTO `sesija` VALUES (3, '2024-01-13', '15:00:00', '18:00:00', 73, 22);
+INSERT INTO `sesija` VALUES (4, '2024-01-20', '12:00:00', '13:30:00', 73, 22);
+INSERT INTO `sesija` VALUES (5, '2024-01-27', '10:00:00', '11:00:00', 73, 22);
+INSERT INTO `sesija` VALUES (1, '2024-02-29', '08:15:00', '11:00:00', 74, 5);
+INSERT INTO `sesija` VALUES (2, '2024-03-07', '15:15:00', '17:00:00', 74, 5);
+INSERT INTO `sesija` VALUES (3, '2024-03-14', '11:30:00', '14:00:00', 74, 5);
+INSERT INTO `sesija` VALUES (4, '2024-03-21', '13:15:00', '14:15:00', 74, 5);
+INSERT INTO `sesija` VALUES (5, '2024-03-28', '15:30:00', '16:30:00', 74, 5);
+INSERT INTO `sesija` VALUES (1, '2023-11-09', '12:00:00', '13:15:00', 75, 80);
+INSERT INTO `sesija` VALUES (2, '2023-11-16', '15:00:00', '17:15:00', 75, 80);
+INSERT INTO `sesija` VALUES (3, '2023-11-23', '10:00:00', '13:30:00', 75, 80);
+INSERT INTO `sesija` VALUES (1, '2023-12-08', '13:30:00', '16:15:00', 76, 84);
+INSERT INTO `sesija` VALUES (2, '2023-12-15', '15:15:00', '18:30:00', 76, 84);
+INSERT INTO `sesija` VALUES (3, '2023-12-22', '10:30:00', '13:15:00', 76, 84);
+INSERT INTO `sesija` VALUES (1, '2022-05-07', '13:30:00', '14:30:00', 77, 54);
+INSERT INTO `sesija` VALUES (1, '2022-07-30', '15:00:00', '16:30:00', 78, 33);
+INSERT INTO `sesija` VALUES (2, '2022-08-06', '09:15:00', '10:15:00', 78, 33);
+INSERT INTO `sesija` VALUES (3, '2022-08-13', '11:15:00', '13:00:00', 78, 33);
+INSERT INTO `sesija` VALUES (4, '2022-08-20', '13:00:00', '16:30:00', 78, 33);
+INSERT INTO `sesija` VALUES (1, '2022-11-05', '11:30:00', '14:00:00', 79, 88);
+INSERT INTO `sesija` VALUES (2, '2022-11-12', '12:00:00', '13:00:00', 79, 88);
+INSERT INTO `sesija` VALUES (3, '2022-11-19', '15:30:00', '18:00:00', 79, 88);
+INSERT INTO `sesija` VALUES (1, '2023-09-30', '14:00:00', '16:15:00', 80, 85);
+INSERT INTO `sesija` VALUES (2, '2023-10-07', '08:30:00', '10:15:00', 80, 85);
+INSERT INTO `sesija` VALUES (3, '2023-10-14', '10:30:00', '12:15:00', 80, 85);
+INSERT INTO `sesija` VALUES (4, '2023-10-21', '14:15:00', '15:15:00', 80, 85);
+INSERT INTO `sesija` VALUES (5, '2023-10-28', '13:15:00', '15:15:00', 80, 85);
+INSERT INTO `sesija` VALUES (1, '2024-04-30', '09:00:00', '12:15:00', 81, 90);
+INSERT INTO `sesija` VALUES (2, '2024-05-07', '14:15:00', '16:00:00', 81, 90);
+INSERT INTO `sesija` VALUES (3, '2024-05-14', '14:30:00', '16:00:00', 81, 90);
+INSERT INTO `sesija` VALUES (1, '2022-10-17', '09:00:00', '10:15:00', 82, 14);
+INSERT INTO `sesija` VALUES (2, '2022-10-24', '15:30:00', '17:00:00', 82, 14);
+INSERT INTO `sesija` VALUES (3, '2022-10-31', '14:00:00', '15:15:00', 82, 14);
+INSERT INTO `sesija` VALUES (4, '2022-11-07', '12:15:00', '13:30:00', 82, 14);
+INSERT INTO `sesija` VALUES (5, '2022-11-14', '15:30:00', '18:00:00', 82, 14);
+INSERT INTO `sesija` VALUES (1, '2023-09-16', '11:00:00', '13:15:00', 83, 14);
+INSERT INTO `sesija` VALUES (2, '2023-09-23', '15:00:00', '17:30:00', 83, 14);
+INSERT INTO `sesija` VALUES (3, '2023-09-30', '12:15:00', '15:30:00', 83, 14);
+INSERT INTO `sesija` VALUES (4, '2023-10-07', '15:00:00', '16:00:00', 83, 14);
+INSERT INTO `sesija` VALUES (5, '2023-10-14', '10:15:00', '12:30:00', 83, 14);
+INSERT INTO `sesija` VALUES (1, '2023-01-02', '15:00:00', '18:30:00', 84, 100);
+INSERT INTO `sesija` VALUES (2, '2023-01-09', '12:15:00', '13:15:00', 84, 100);
+INSERT INTO `sesija` VALUES (1, '2022-02-10', '11:00:00', '12:15:00', 85, 53);
+INSERT INTO `sesija` VALUES (2, '2022-02-17', '15:00:00', '18:30:00', 85, 53);
+INSERT INTO `sesija` VALUES (3, '2022-02-24', '13:30:00', '15:30:00', 85, 53);
+INSERT INTO `sesija` VALUES (4, '2022-03-03', '14:15:00', '17:30:00', 85, 53);
+INSERT INTO `sesija` VALUES (1, '2022-12-05', '15:30:00', '16:15:00', 86, 64);
+INSERT INTO `sesija` VALUES (1, '2022-04-24', '08:15:00', '09:30:00', 87, 1);
+INSERT INTO `sesija` VALUES (2, '2022-05-01', '08:00:00', '10:15:00', 87, 1);
+INSERT INTO `sesija` VALUES (1, '2022-06-02', '10:15:00', '11:00:00', 88, 74);
+INSERT INTO `sesija` VALUES (2, '2022-06-09', '12:15:00', '14:30:00', 88, 74);
+INSERT INTO `sesija` VALUES (3, '2022-06-16', '13:00:00', '15:15:00', 88, 74);
+INSERT INTO `sesija` VALUES (4, '2022-06-23', '09:30:00', '10:30:00', 88, 74);
+INSERT INTO `sesija` VALUES (5, '2022-06-30', '10:00:00', '13:00:00', 88, 74);
+INSERT INTO `sesija` VALUES (1, '2024-01-11', '13:15:00', '16:15:00', 89, 100);
+INSERT INTO `sesija` VALUES (2, '2024-01-18', '12:30:00', '15:30:00', 89, 100);
+INSERT INTO `sesija` VALUES (1, '2023-04-13', '13:00:00', '16:30:00', 90, 13);
+INSERT INTO `sesija` VALUES (1, '2022-04-13', '13:00:00', '14:00:00', 91, 34);
+INSERT INTO `sesija` VALUES (1, '2023-01-04', '12:15:00', '14:15:00', 92, 23);
+INSERT INTO `sesija` VALUES (2, '2023-01-11', '13:00:00', '14:00:00', 92, 23);
+INSERT INTO `sesija` VALUES (3, '2023-01-18', '10:30:00', '11:00:00', 92, 23);
+INSERT INTO `sesija` VALUES (1, '2024-01-27', '09:15:00', '11:00:00', 93, 87);
+INSERT INTO `sesija` VALUES (2, '2024-02-03', '09:00:00', '10:15:00', 93, 87);
+INSERT INTO `sesija` VALUES (3, '2024-02-10', '13:15:00', '16:15:00', 93, 87);
+INSERT INTO `sesija` VALUES (1, '2022-01-10', '10:15:00', '13:30:00', 94, 13);
+INSERT INTO `sesija` VALUES (1, '2022-12-03', '13:00:00', '16:15:00', 95, 18);
+INSERT INTO `sesija` VALUES (2, '2022-12-10', '08:30:00', '09:00:00', 95, 18);
+INSERT INTO `sesija` VALUES (1, '2024-06-18', '10:30:00', '11:30:00', 96, 57);
+INSERT INTO `sesija` VALUES (1, '2022-07-07', '11:15:00', '12:00:00', 97, 12);
+INSERT INTO `sesija` VALUES (2, '2022-07-14', '10:00:00', '12:30:00', 97, 12);
+INSERT INTO `sesija` VALUES (1, '2022-10-06', '09:00:00', '10:15:00', 98, 52);
+INSERT INTO `sesija` VALUES (2, '2022-10-13', '14:00:00', '15:00:00', 98, 52);
+INSERT INTO `sesija` VALUES (3, '2022-10-20', '08:30:00', '11:30:00', 98, 52);
+INSERT INTO `sesija` VALUES (4, '2022-10-27', '08:15:00', '09:15:00', 98, 52);
+INSERT INTO `sesija` VALUES (1, '2024-03-30', '08:00:00', '10:30:00', 99, 50);
+INSERT INTO `sesija` VALUES (2, '2024-04-06', '08:00:00', '09:30:00', 99, 50);
+INSERT INTO `sesija` VALUES (1, '2022-05-16', '11:30:00', '12:00:00', 100, 84);
+INSERT INTO `sesija` VALUES (2, '2022-05-23', '13:00:00', '14:00:00', 100, 84);
+INSERT INTO `sesija` VALUES (3, '2022-05-30', '12:30:00', '14:15:00', 100, 84);
+INSERT INTO `sesija` VALUES (1, '2022-04-17', '10:30:00', '13:30:00', 101, 93);
+INSERT INTO `sesija` VALUES (2, '2022-04-24', '11:30:00', '14:00:00', 101, 93);
+INSERT INTO `sesija` VALUES (3, '2022-05-01', '09:30:00', '10:30:00', 101, 93);
+INSERT INTO `sesija` VALUES (4, '2022-05-08', '11:30:00', '12:15:00', 101, 93);
+INSERT INTO `sesija` VALUES (5, '2022-05-15', '10:30:00', '11:30:00', 101, 93);
+INSERT INTO `sesija` VALUES (1, '2022-07-05', '09:00:00', '12:30:00', 102, 76);
+INSERT INTO `sesija` VALUES (2, '2022-07-12', '15:15:00', '18:30:00', 102, 76);
+INSERT INTO `sesija` VALUES (1, '2023-09-19', '10:15:00', '13:00:00', 103, 49);
+INSERT INTO `sesija` VALUES (2, '2023-09-26', '10:15:00', '12:15:00', 103, 49);
+INSERT INTO `sesija` VALUES (3, '2023-10-03', '11:30:00', '12:15:00', 103, 49);
+INSERT INTO `sesija` VALUES (4, '2023-10-10', '09:15:00', '10:15:00', 103, 49);
+INSERT INTO `sesija` VALUES (1, '2023-05-10', '09:30:00', '10:15:00', 104, 88);
+INSERT INTO `sesija` VALUES (2, '2023-05-17', '13:30:00', '15:30:00', 104, 88);
+INSERT INTO `sesija` VALUES (3, '2023-05-24', '08:00:00', '10:15:00', 104, 88);
+INSERT INTO `sesija` VALUES (1, '2023-03-28', '09:15:00', '11:15:00', 105, 63);
+INSERT INTO `sesija` VALUES (2, '2023-04-04', '12:30:00', '14:00:00', 105, 63);
+INSERT INTO `sesija` VALUES (3, '2023-04-11', '14:15:00', '16:00:00', 105, 63);
+INSERT INTO `sesija` VALUES (4, '2023-04-18', '09:15:00', '12:15:00', 105, 63);
+INSERT INTO `sesija` VALUES (5, '2023-04-25', '10:00:00', '13:15:00', 105, 63);
+INSERT INTO `sesija` VALUES (1, '2022-01-13', '09:15:00', '11:30:00', 106, 9);
+INSERT INTO `sesija` VALUES (1, '2023-11-17', '09:00:00', '10:15:00', 107, 87);
+INSERT INTO `sesija` VALUES (2, '2023-11-24', '14:30:00', '17:00:00', 107, 87);
+INSERT INTO `sesija` VALUES (3, '2023-12-01', '10:00:00', '12:00:00', 107, 87);
+INSERT INTO `sesija` VALUES (1, '2023-03-20', '13:00:00', '16:15:00', 108, 44);
+INSERT INTO `sesija` VALUES (2, '2023-03-27', '09:00:00', '11:30:00', 108, 44);
+INSERT INTO `sesija` VALUES (1, '2022-12-21', '15:15:00', '18:30:00', 109, 94);
+INSERT INTO `sesija` VALUES (2, '2022-12-28', '12:30:00', '14:15:00', 109, 94);
+INSERT INTO `sesija` VALUES (3, '2023-01-04', '15:30:00', '18:15:00', 109, 94);
+INSERT INTO `sesija` VALUES (4, '2023-01-11', '15:30:00', '17:00:00', 109, 94);
+INSERT INTO `sesija` VALUES (5, '2023-01-18', '15:00:00', '16:15:00', 109, 94);
+INSERT INTO `sesija` VALUES (1, '2022-06-02', '15:15:00', '16:30:00', 110, 87);
+INSERT INTO `sesija` VALUES (2, '2022-06-09', '10:00:00', '11:30:00', 110, 87);
+INSERT INTO `sesija` VALUES (3, '2022-06-16', '08:00:00', '10:30:00', 110, 87);
+INSERT INTO `sesija` VALUES (1, '2022-01-12', '08:00:00', '10:30:00', 111, 72);
+INSERT INTO `sesija` VALUES (2, '2022-01-19', '13:00:00', '15:30:00', 111, 72);
+INSERT INTO `sesija` VALUES (3, '2022-01-26', '09:00:00', '12:30:00', 111, 72);
+INSERT INTO `sesija` VALUES (1, '2024-05-22', '15:15:00', '16:15:00', 112, 21);
+INSERT INTO `sesija` VALUES (1, '2022-11-25', '15:15:00', '18:15:00', 113, 22);
+INSERT INTO `sesija` VALUES (2, '2022-12-02', '13:30:00', '16:00:00', 113, 22);
+INSERT INTO `sesija` VALUES (3, '2022-12-09', '08:15:00', '09:15:00', 113, 22);
+INSERT INTO `sesija` VALUES (4, '2022-12-16', '15:15:00', '17:15:00', 113, 22);
+INSERT INTO `sesija` VALUES (5, '2022-12-23', '15:00:00', '16:00:00', 113, 22);
+INSERT INTO `sesija` VALUES (1, '2023-06-04', '12:30:00', '13:15:00', 114, 43);
+INSERT INTO `sesija` VALUES (1, '2023-02-17', '14:00:00', '16:30:00', 115, 71);
+INSERT INTO `sesija` VALUES (2, '2023-02-24', '14:15:00', '15:30:00', 115, 71);
+INSERT INTO `sesija` VALUES (3, '2023-03-03', '15:30:00', '18:30:00', 115, 71);
+INSERT INTO `sesija` VALUES (1, '2023-03-31', '15:15:00', '18:00:00', 116, 31);
+INSERT INTO `sesija` VALUES (2, '2023-04-07', '08:15:00', '10:15:00', 116, 31);
+INSERT INTO `sesija` VALUES (1, '2024-05-27', '14:30:00', '17:15:00', 117, 74);
+INSERT INTO `sesija` VALUES (2, '2024-06-03', '12:15:00', '13:00:00', 117, 74);
+INSERT INTO `sesija` VALUES (3, '2024-06-10', '08:00:00', '10:15:00', 117, 74);
+INSERT INTO `sesija` VALUES (4, '2024-06-17', '08:30:00', '10:15:00', 117, 74);
+INSERT INTO `sesija` VALUES (5, '2024-06-24', '09:15:00', '11:15:00', 117, 74);
+INSERT INTO `sesija` VALUES (1, '2023-05-25', '14:15:00', '15:30:00', 118, 58);
+INSERT INTO `sesija` VALUES (2, '2023-06-01', '11:00:00', '12:30:00', 118, 58);
+INSERT INTO `sesija` VALUES (1, '2023-02-18', '12:30:00', '13:30:00', 119, 84);
+INSERT INTO `sesija` VALUES (2, '2023-02-25', '09:15:00', '10:15:00', 119, 84);
+INSERT INTO `sesija` VALUES (3, '2023-03-04', '10:00:00', '13:15:00', 119, 84);
+INSERT INTO `sesija` VALUES (1, '2024-04-25', '08:15:00', '11:15:00', 120, 5);
+INSERT INTO `sesija` VALUES (2, '2024-05-02', '14:15:00', '15:30:00', 120, 5);
+INSERT INTO `sesija` VALUES (3, '2024-05-09', '15:30:00', '16:15:00', 120, 5);
+INSERT INTO `sesija` VALUES (4, '2024-05-16', '14:30:00', '16:15:00', 120, 5);
+INSERT INTO `sesija` VALUES (5, '2024-05-23', '09:15:00', '10:30:00', 120, 5);
+INSERT INTO `sesija` VALUES (1, '2024-06-30', '11:15:00', '13:30:00', 121, 78);
+INSERT INTO `sesija` VALUES (2, '2024-07-07', '13:00:00', '16:15:00', 121, 78);
+INSERT INTO `sesija` VALUES (3, '2024-07-14', '13:15:00', '14:15:00', 121, 78);
+INSERT INTO `sesija` VALUES (4, '2024-07-21', '09:30:00', '10:15:00', 121, 78);
+INSERT INTO `sesija` VALUES (5, '2024-07-28', '12:00:00', '14:30:00', 121, 78);
+INSERT INTO `sesija` VALUES (1, '2022-12-16', '14:00:00', '17:30:00', 122, 72);
+INSERT INTO `sesija` VALUES (2, '2022-12-23', '09:30:00', '12:00:00', 122, 72);
+INSERT INTO `sesija` VALUES (3, '2022-12-30', '13:15:00', '14:30:00', 122, 72);
+INSERT INTO `sesija` VALUES (1, '2022-12-06', '15:15:00', '16:15:00', 123, 7);
+INSERT INTO `sesija` VALUES (2, '2022-12-13', '09:30:00', '11:30:00', 123, 7);
+INSERT INTO `sesija` VALUES (1, '2024-01-04', '12:15:00', '15:30:00', 124, 99);
+INSERT INTO `sesija` VALUES (1, '2022-04-27', '13:00:00', '15:15:00', 125, 47);
+INSERT INTO `sesija` VALUES (2, '2022-05-04', '12:30:00', '15:15:00', 125, 47);
+INSERT INTO `sesija` VALUES (3, '2022-05-11', '10:00:00', '13:30:00', 125, 47);
+INSERT INTO `sesija` VALUES (1, '2022-01-03', '10:30:00', '12:00:00', 126, 98);
+INSERT INTO `sesija` VALUES (1, '2023-07-15', '15:15:00', '18:30:00', 127, 46);
+INSERT INTO `sesija` VALUES (2, '2023-07-22', '14:30:00', '17:30:00', 127, 46);
+INSERT INTO `sesija` VALUES (3, '2023-07-29', '08:30:00', '09:15:00', 127, 46);
+INSERT INTO `sesija` VALUES (4, '2023-08-05', '15:00:00', '16:00:00', 127, 46);
+INSERT INTO `sesija` VALUES (1, '2022-02-16', '12:15:00', '14:15:00', 128, 48);
+INSERT INTO `sesija` VALUES (2, '2022-02-23', '09:30:00', '10:15:00', 128, 48);
+INSERT INTO `sesija` VALUES (3, '2022-03-02', '12:15:00', '15:00:00', 128, 48);
+INSERT INTO `sesija` VALUES (4, '2022-03-09', '12:30:00', '15:00:00', 128, 48);
+INSERT INTO `sesija` VALUES (5, '2022-03-16', '14:00:00', '15:00:00', 128, 48);
+INSERT INTO `sesija` VALUES (1, '2024-04-21', '11:00:00', '12:15:00', 129, 22);
+INSERT INTO `sesija` VALUES (2, '2024-04-28', '15:15:00', '18:15:00', 129, 22);
+INSERT INTO `sesija` VALUES (3, '2024-05-05', '14:30:00', '15:00:00', 129, 22);
+INSERT INTO `sesija` VALUES (4, '2024-05-12', '10:15:00', '11:00:00', 129, 22);
+INSERT INTO `sesija` VALUES (5, '2024-05-19', '12:15:00', '15:30:00', 129, 22);
+INSERT INTO `sesija` VALUES (1, '2022-04-20', '10:30:00', '11:30:00', 130, 96);
+INSERT INTO `sesija` VALUES (2, '2022-04-27', '15:00:00', '16:00:00', 130, 96);
+INSERT INTO `sesija` VALUES (3, '2022-05-04', '13:30:00', '15:00:00', 130, 96);
+INSERT INTO `sesija` VALUES (4, '2022-05-11', '14:15:00', '17:30:00', 130, 96);
+INSERT INTO `sesija` VALUES (1, '2022-05-04', '09:15:00', '12:00:00', 131, 79);
+INSERT INTO `sesija` VALUES (2, '2022-05-11', '11:00:00', '14:30:00', 131, 79);
+INSERT INTO `sesija` VALUES (1, '2024-04-24', '09:30:00', '12:30:00', 132, 51);
+INSERT INTO `sesija` VALUES (2, '2024-05-01', '12:15:00', '13:00:00', 132, 51);
+INSERT INTO `sesija` VALUES (3, '2024-05-08', '09:15:00', '11:30:00', 132, 51);
+INSERT INTO `sesija` VALUES (4, '2024-05-15', '14:30:00', '17:00:00', 132, 51);
+INSERT INTO `sesija` VALUES (5, '2024-05-22', '14:00:00', '15:00:00', 132, 51);
+INSERT INTO `sesija` VALUES (1, '2022-04-21', '10:00:00', '12:15:00', 133, 25);
+INSERT INTO `sesija` VALUES (2, '2022-04-28', '14:15:00', '17:00:00', 133, 25);
+INSERT INTO `sesija` VALUES (3, '2022-05-05', '15:30:00', '17:30:00', 133, 25);
+INSERT INTO `sesija` VALUES (4, '2022-05-12', '09:15:00', '12:15:00', 133, 25);
+INSERT INTO `sesija` VALUES (1, '2024-03-01', '15:30:00', '16:15:00', 134, 54);
+INSERT INTO `sesija` VALUES (1, '2023-05-26', '10:15:00', '12:30:00', 135, 58);
+INSERT INTO `sesija` VALUES (2, '2023-06-02', '13:15:00', '14:30:00', 135, 58);
+INSERT INTO `sesija` VALUES (1, '2023-07-21', '08:30:00', '11:00:00', 136, 68);
+INSERT INTO `sesija` VALUES (2, '2023-07-28', '11:15:00', '14:15:00', 136, 68);
+INSERT INTO `sesija` VALUES (3, '2023-08-04', '12:30:00', '15:15:00', 136, 68);
+INSERT INTO `sesija` VALUES (1, '2023-06-05', '09:30:00', '10:15:00', 137, 56);
+INSERT INTO `sesija` VALUES (2, '2023-06-12', '14:00:00', '16:15:00', 137, 56);
+INSERT INTO `sesija` VALUES (3, '2023-06-19', '12:00:00', '13:15:00', 137, 56);
+INSERT INTO `sesija` VALUES (4, '2023-06-26', '11:00:00', '13:30:00', 137, 56);
+INSERT INTO `sesija` VALUES (5, '2023-07-03', '13:30:00', '15:00:00', 137, 56);
+INSERT INTO `sesija` VALUES (1, '2024-01-19', '12:00:00', '14:15:00', 138, 23);
+INSERT INTO `sesija` VALUES (2, '2024-01-26', '14:15:00', '17:15:00', 138, 23);
+INSERT INTO `sesija` VALUES (3, '2024-02-02', '09:00:00', '12:15:00', 138, 23);
+INSERT INTO `sesija` VALUES (1, '2023-11-05', '09:15:00', '11:30:00', 139, 17);
+INSERT INTO `sesija` VALUES (2, '2023-11-12', '13:15:00', '16:00:00', 139, 17);
+INSERT INTO `sesija` VALUES (3, '2023-11-19', '08:30:00', '11:00:00', 139, 17);
+INSERT INTO `sesija` VALUES (4, '2023-11-26', '15:30:00', '16:00:00', 139, 17);
+INSERT INTO `sesija` VALUES (5, '2023-12-03', '14:00:00', '17:15:00', 139, 17);
+INSERT INTO `sesija` VALUES (1, '2023-03-05', '13:30:00', '14:00:00', 140, 78);
+INSERT INTO `sesija` VALUES (2, '2023-03-12', '10:00:00', '13:30:00', 140, 78);
+INSERT INTO `sesija` VALUES (3, '2023-03-19', '10:30:00', '13:15:00', 140, 78);
+INSERT INTO `sesija` VALUES (4, '2023-03-26', '13:15:00', '15:30:00', 140, 78);
+INSERT INTO `sesija` VALUES (5, '2023-04-02', '10:15:00', '11:30:00', 140, 78);
+INSERT INTO `sesija` VALUES (1, '2022-10-08', '13:15:00', '14:00:00', 141, 89);
+INSERT INTO `sesija` VALUES (2, '2022-10-15', '14:15:00', '15:15:00', 141, 89);
+INSERT INTO `sesija` VALUES (3, '2022-10-22', '14:30:00', '15:00:00', 141, 89);
+INSERT INTO `sesija` VALUES (4, '2022-10-29', '08:30:00', '11:30:00', 141, 89);
+INSERT INTO `sesija` VALUES (1, '2024-04-04', '11:00:00', '13:00:00', 142, 44);
+INSERT INTO `sesija` VALUES (2, '2024-04-11', '12:30:00', '13:00:00', 142, 44);
+INSERT INTO `sesija` VALUES (1, '2024-05-13', '14:30:00', '16:30:00', 143, 18);
+INSERT INTO `sesija` VALUES (2, '2024-05-20', '12:00:00', '13:15:00', 143, 18);
+INSERT INTO `sesija` VALUES (1, '2022-07-25', '10:30:00', '11:00:00', 144, 71);
+INSERT INTO `sesija` VALUES (2, '2022-08-01', '14:15:00', '17:15:00', 144, 71);
+INSERT INTO `sesija` VALUES (3, '2022-08-08', '09:00:00', '12:00:00', 144, 71);
+INSERT INTO `sesija` VALUES (1, '2023-12-05', '11:15:00', '13:30:00', 145, 80);
+INSERT INTO `sesija` VALUES (2, '2023-12-12', '15:15:00', '16:15:00', 145, 80);
+INSERT INTO `sesija` VALUES (3, '2023-12-19', '11:30:00', '12:15:00', 145, 80);
+INSERT INTO `sesija` VALUES (1, '2023-05-31', '11:15:00', '12:15:00', 146, 87);
+INSERT INTO `sesija` VALUES (2, '2023-06-07', '10:00:00', '12:15:00', 146, 87);
+INSERT INTO `sesija` VALUES (3, '2023-06-14', '11:30:00', '13:00:00', 146, 87);
+INSERT INTO `sesija` VALUES (1, '2023-12-29', '13:30:00', '16:30:00', 147, 89);
+INSERT INTO `sesija` VALUES (2, '2024-01-05', '15:00:00', '16:15:00', 147, 89);
+INSERT INTO `sesija` VALUES (3, '2024-01-12', '10:15:00', '13:15:00', 147, 89);
+INSERT INTO `sesija` VALUES (4, '2024-01-19', '11:30:00', '13:30:00', 147, 89);
+INSERT INTO `sesija` VALUES (1, '2023-08-20', '14:30:00', '17:15:00', 148, 98);
+INSERT INTO `sesija` VALUES (1, '2023-11-22', '09:00:00', '12:00:00', 149, 86);
+INSERT INTO `sesija` VALUES (2, '2023-11-29', '08:15:00', '09:15:00', 149, 86);
+INSERT INTO `sesija` VALUES (3, '2023-12-06', '13:30:00', '16:30:00', 149, 86);
+INSERT INTO `sesija` VALUES (1, '2024-04-07', '08:00:00', '10:30:00', 150, 69);
+INSERT INTO `sesija` VALUES (2, '2024-04-14', '14:15:00', '16:30:00', 150, 69);
+INSERT INTO `sesija` VALUES (1, '2023-01-26', '13:00:00', '16:00:00', 151, 67);
+INSERT INTO `sesija` VALUES (2, '2023-02-02', '10:15:00', '11:30:00', 151, 67);
+INSERT INTO `sesija` VALUES (3, '2023-02-09', '15:15:00', '17:00:00', 151, 67);
+INSERT INTO `sesija` VALUES (4, '2023-02-16', '09:15:00', '12:30:00', 151, 67);
+INSERT INTO `sesija` VALUES (5, '2023-02-23', '14:00:00', '16:00:00', 151, 67);
+INSERT INTO `sesija` VALUES (1, '2022-07-24', '13:00:00', '14:15:00', 152, 7);
+INSERT INTO `sesija` VALUES (2, '2022-07-31', '12:30:00', '14:15:00', 152, 7);
+INSERT INTO `sesija` VALUES (1, '2023-12-01', '12:15:00', '15:15:00', 153, 97);
+INSERT INTO `sesija` VALUES (1, '2022-07-28', '13:15:00', '14:15:00', 154, 19);
+INSERT INTO `sesija` VALUES (2, '2022-08-04', '15:00:00', '18:30:00', 154, 19);
+INSERT INTO `sesija` VALUES (3, '2022-08-11', '15:00:00', '16:00:00', 154, 19);
+INSERT INTO `sesija` VALUES (1, '2024-04-13', '08:00:00', '09:00:00', 155, 70);
+INSERT INTO `sesija` VALUES (2, '2024-04-20', '15:15:00', '16:30:00', 155, 70);
+INSERT INTO `sesija` VALUES (3, '2024-04-27', '15:15:00', '16:15:00', 155, 70);
+INSERT INTO `sesija` VALUES (1, '2024-01-31', '08:15:00', '10:30:00', 156, 14);
+INSERT INTO `sesija` VALUES (2, '2024-02-07', '15:15:00', '17:00:00', 156, 14);
+INSERT INTO `sesija` VALUES (3, '2024-02-14', '10:00:00', '12:00:00', 156, 14);
+INSERT INTO `sesija` VALUES (4, '2024-02-21', '11:15:00', '12:00:00', 156, 14);
+INSERT INTO `sesija` VALUES (5, '2024-02-28', '12:30:00', '15:30:00', 156, 14);
+INSERT INTO `sesija` VALUES (1, '2023-06-08', '11:30:00', '12:30:00', 157, 72);
+INSERT INTO `sesija` VALUES (2, '2023-06-15', '10:15:00', '11:00:00', 157, 72);
+INSERT INTO `sesija` VALUES (3, '2023-06-22', '15:30:00', '16:15:00', 157, 72);
+INSERT INTO `sesija` VALUES (1, '2023-01-26', '08:15:00', '11:30:00', 158, 90);
+INSERT INTO `sesija` VALUES (2, '2023-02-02', '09:15:00', '11:30:00', 158, 90);
+INSERT INTO `sesija` VALUES (3, '2023-02-09', '09:15:00', '10:00:00', 158, 90);
+INSERT INTO `sesija` VALUES (1, '2023-07-20', '09:15:00', '12:30:00', 159, 54);
+INSERT INTO `sesija` VALUES (1, '2022-07-27', '15:15:00', '18:15:00', 160, 2);
+INSERT INTO `sesija` VALUES (2, '2022-08-03', '08:15:00', '09:30:00', 160, 2);
+INSERT INTO `sesija` VALUES (3, '2022-08-10', '15:15:00', '18:30:00', 160, 2);
+INSERT INTO `sesija` VALUES (1, '2023-10-11', '10:00:00', '11:30:00', 161, 100);
+INSERT INTO `sesija` VALUES (2, '2023-10-18', '12:15:00', '13:30:00', 161, 100);
+INSERT INTO `sesija` VALUES (1, '2024-02-13', '09:30:00', '12:15:00', 162, 91);
+INSERT INTO `sesija` VALUES (2, '2024-02-20', '09:15:00', '11:00:00', 162, 91);
+INSERT INTO `sesija` VALUES (3, '2024-02-27', '11:15:00', '12:00:00', 162, 91);
+INSERT INTO `sesija` VALUES (4, '2024-03-05', '11:00:00', '13:15:00', 162, 91);
+INSERT INTO `sesija` VALUES (5, '2024-03-12', '12:30:00', '15:00:00', 162, 91);
+INSERT INTO `sesija` VALUES (1, '2024-03-05', '09:15:00', '11:15:00', 163, 70);
+INSERT INTO `sesija` VALUES (2, '2024-03-12', '12:30:00', '15:00:00', 163, 70);
+INSERT INTO `sesija` VALUES (3, '2024-03-19', '13:30:00', '14:15:00', 163, 70);
+INSERT INTO `sesija` VALUES (1, '2022-07-01', '11:15:00', '13:15:00', 164, 25);
+INSERT INTO `sesija` VALUES (2, '2022-07-08', '15:15:00', '18:30:00', 164, 25);
+INSERT INTO `sesija` VALUES (3, '2022-07-15', '14:00:00', '16:15:00', 164, 25);
+INSERT INTO `sesija` VALUES (4, '2022-07-22', '10:15:00', '13:15:00', 164, 25);
+INSERT INTO `sesija` VALUES (1, '2024-01-23', '09:00:00', '12:15:00', 165, 10);
+INSERT INTO `sesija` VALUES (1, '2023-03-15', '15:30:00', '16:30:00', 166, 16);
+INSERT INTO `sesija` VALUES (2, '2023-03-22', '10:15:00', '13:30:00', 166, 16);
+INSERT INTO `sesija` VALUES (3, '2023-03-29', '09:15:00', '11:15:00', 166, 16);
+INSERT INTO `sesija` VALUES (4, '2023-04-05', '09:15:00', '11:00:00', 166, 16);
+INSERT INTO `sesija` VALUES (1, '2022-06-14', '10:30:00', '12:00:00', 167, 72);
+INSERT INTO `sesija` VALUES (2, '2022-06-21', '14:15:00', '17:00:00', 167, 72);
+INSERT INTO `sesija` VALUES (3, '2022-06-28', '09:00:00', '12:00:00', 167, 72);
+INSERT INTO `sesija` VALUES (1, '2023-04-23', '14:15:00', '15:15:00', 168, 33);
+INSERT INTO `sesija` VALUES (2, '2023-04-30', '12:15:00', '14:30:00', 168, 33);
+INSERT INTO `sesija` VALUES (3, '2023-05-07', '09:30:00', '10:00:00', 168, 33);
+INSERT INTO `sesija` VALUES (4, '2023-05-14', '15:00:00', '16:15:00', 168, 33);
+INSERT INTO `sesija` VALUES (1, '2022-11-27', '08:00:00', '10:30:00', 169, 20);
+INSERT INTO `sesija` VALUES (2, '2022-12-04', '12:15:00', '15:30:00', 169, 20);
+INSERT INTO `sesija` VALUES (3, '2022-12-11', '15:30:00', '17:30:00', 169, 20);
+INSERT INTO `sesija` VALUES (1, '2023-05-18', '12:15:00', '13:00:00', 170, 7);
+INSERT INTO `sesija` VALUES (2, '2023-05-25', '10:00:00', '13:30:00', 170, 7);
+INSERT INTO `sesija` VALUES (1, '2022-03-16', '12:30:00', '13:15:00', 171, 74);
+INSERT INTO `sesija` VALUES (2, '2022-03-23', '08:00:00', '10:00:00', 171, 74);
+INSERT INTO `sesija` VALUES (3, '2022-03-30', '08:00:00', '11:15:00', 171, 74);
+INSERT INTO `sesija` VALUES (4, '2022-04-06', '15:30:00', '17:30:00', 171, 74);
+INSERT INTO `sesija` VALUES (5, '2022-04-13', '15:15:00', '18:30:00', 171, 74);
+INSERT INTO `sesija` VALUES (1, '2022-07-08', '13:30:00', '16:30:00', 172, 91);
+INSERT INTO `sesija` VALUES (2, '2022-07-15', '14:15:00', '15:00:00', 172, 91);
+INSERT INTO `sesija` VALUES (3, '2022-07-22', '10:00:00', '11:00:00', 172, 91);
+INSERT INTO `sesija` VALUES (4, '2022-07-29', '08:30:00', '09:00:00', 172, 91);
+INSERT INTO `sesija` VALUES (5, '2022-08-05', '11:15:00', '14:00:00', 172, 91);
+INSERT INTO `sesija` VALUES (1, '2023-03-02', '11:15:00', '14:30:00', 173, 9);
+INSERT INTO `sesija` VALUES (1, '2022-12-24', '11:00:00', '13:15:00', 174, 69);
+INSERT INTO `sesija` VALUES (2, '2022-12-31', '10:15:00', '12:00:00', 174, 69);
+INSERT INTO `sesija` VALUES (1, '2022-12-06', '09:00:00', '10:30:00', 175, 28);
+INSERT INTO `sesija` VALUES (1, '2023-07-29', '15:15:00', '17:00:00', 176, 38);
+INSERT INTO `sesija` VALUES (2, '2023-08-05', '15:30:00', '16:00:00', 176, 38);
+INSERT INTO `sesija` VALUES (3, '2023-08-12', '12:30:00', '14:00:00', 176, 38);
+INSERT INTO `sesija` VALUES (4, '2023-08-19', '13:00:00', '14:30:00', 176, 38);
+INSERT INTO `sesija` VALUES (5, '2023-08-26', '14:15:00', '16:30:00', 176, 38);
+INSERT INTO `sesija` VALUES (1, '2022-04-28', '12:00:00', '14:15:00', 177, 97);
+INSERT INTO `sesija` VALUES (1, '2023-10-20', '15:30:00', '18:30:00', 178, 45);
+INSERT INTO `sesija` VALUES (2, '2023-10-27', '15:00:00', '18:00:00', 178, 45);
+INSERT INTO `sesija` VALUES (3, '2023-11-03', '08:15:00', '11:15:00', 178, 45);
+INSERT INTO `sesija` VALUES (1, '2023-11-30', '09:15:00', '12:15:00', 179, 80);
+INSERT INTO `sesija` VALUES (2, '2023-12-07', '15:00:00', '17:30:00', 179, 80);
+INSERT INTO `sesija` VALUES (3, '2023-12-14', '13:15:00', '16:15:00', 179, 80);
+INSERT INTO `sesija` VALUES (1, '2023-01-31', '08:00:00', '10:30:00', 180, 42);
+INSERT INTO `sesija` VALUES (2, '2023-02-07', '11:15:00', '13:15:00', 180, 42);
+INSERT INTO `sesija` VALUES (3, '2023-02-14', '11:30:00', '12:30:00', 180, 42);
+INSERT INTO `sesija` VALUES (1, '2022-01-26', '13:30:00', '16:30:00', 181, 70);
+INSERT INTO `sesija` VALUES (2, '2022-02-02', '15:00:00', '17:30:00', 181, 70);
+INSERT INTO `sesija` VALUES (3, '2022-02-09', '14:15:00', '17:30:00', 181, 70);
+INSERT INTO `sesija` VALUES (1, '2023-06-11', '13:15:00', '14:30:00', 182, 67);
+INSERT INTO `sesija` VALUES (2, '2023-06-18', '11:15:00', '14:30:00', 182, 67);
+INSERT INTO `sesija` VALUES (3, '2023-06-25', '09:30:00', '11:00:00', 182, 67);
+INSERT INTO `sesija` VALUES (4, '2023-07-02', '10:00:00', '11:30:00', 182, 67);
+INSERT INTO `sesija` VALUES (5, '2023-07-09', '15:00:00', '17:15:00', 182, 67);
+INSERT INTO `sesija` VALUES (1, '2022-02-14', '12:00:00', '13:30:00', 183, 66);
+INSERT INTO `sesija` VALUES (1, '2023-06-11', '08:00:00', '10:15:00', 184, 84);
+INSERT INTO `sesija` VALUES (2, '2023-06-18', '13:30:00', '14:00:00', 184, 84);
+INSERT INTO `sesija` VALUES (3, '2023-06-25', '08:00:00', '10:15:00', 184, 84);
+INSERT INTO `sesija` VALUES (1, '2023-10-04', '09:30:00', '10:00:00', 185, 13);
+INSERT INTO `sesija` VALUES (1, '2024-06-04', '11:15:00', '13:15:00', 186, 27);
+INSERT INTO `sesija` VALUES (2, '2024-06-11', '13:00:00', '16:15:00', 186, 27);
+INSERT INTO `sesija` VALUES (3, '2024-06-18', '10:30:00', '13:30:00', 186, 27);
+INSERT INTO `sesija` VALUES (4, '2024-06-25', '09:30:00', '10:15:00', 186, 27);
+INSERT INTO `sesija` VALUES (1, '2023-07-05', '15:00:00', '16:30:00', 187, 55);
+INSERT INTO `sesija` VALUES (2, '2023-07-12', '09:30:00', '10:30:00', 187, 55);
+INSERT INTO `sesija` VALUES (3, '2023-07-19', '09:00:00', '12:00:00', 187, 55);
+INSERT INTO `sesija` VALUES (4, '2023-07-26', '11:15:00', '12:30:00', 187, 55);
+INSERT INTO `sesija` VALUES (5, '2023-08-02', '12:30:00', '14:30:00', 187, 55);
+INSERT INTO `sesija` VALUES (1, '2023-10-25', '15:30:00', '16:00:00', 188, 90);
+INSERT INTO `sesija` VALUES (2, '2023-11-01', '13:15:00', '14:00:00', 188, 90);
+INSERT INTO `sesija` VALUES (3, '2023-11-08', '11:15:00', '13:00:00', 188, 90);
+INSERT INTO `sesija` VALUES (1, '2022-06-07', '11:15:00', '13:15:00', 189, 10);
+INSERT INTO `sesija` VALUES (1, '2022-02-08', '10:00:00', '12:15:00', 190, 59);
+INSERT INTO `sesija` VALUES (2, '2022-02-15', '14:15:00', '17:30:00', 190, 59);
+INSERT INTO `sesija` VALUES (3, '2022-02-22', '11:00:00', '14:15:00', 190, 59);
+INSERT INTO `sesija` VALUES (4, '2022-03-01', '11:00:00', '13:15:00', 190, 59);
+INSERT INTO `sesija` VALUES (5, '2022-03-08', '14:15:00', '17:30:00', 190, 59);
+INSERT INTO `sesija` VALUES (1, '2024-03-24', '13:00:00', '15:00:00', 191, 10);
+INSERT INTO `sesija` VALUES (1, '2022-09-22', '08:30:00', '11:00:00', 192, 72);
+INSERT INTO `sesija` VALUES (2, '2022-09-29', '09:15:00', '11:15:00', 192, 72);
+INSERT INTO `sesija` VALUES (3, '2022-10-06', '10:15:00', '11:15:00', 192, 72);
+INSERT INTO `sesija` VALUES (1, '2023-03-20', '08:30:00', '11:00:00', 193, 50);
+INSERT INTO `sesija` VALUES (2, '2023-03-27', '08:30:00', '11:30:00', 193, 50);
+INSERT INTO `sesija` VALUES (1, '2023-07-02', '12:15:00', '14:30:00', 194, 3);
+INSERT INTO `sesija` VALUES (1, '2024-02-14', '12:30:00', '15:15:00', 195, 83);
+INSERT INTO `sesija` VALUES (2, '2024-02-21', '13:00:00', '15:30:00', 195, 83);
+INSERT INTO `sesija` VALUES (3, '2024-02-28', '10:30:00', '12:15:00', 195, 83);
+INSERT INTO `sesija` VALUES (4, '2024-03-06', '11:30:00', '14:30:00', 195, 83);
+INSERT INTO `sesija` VALUES (1, '2023-01-02', '15:30:00', '17:30:00', 196, 75);
+INSERT INTO `sesija` VALUES (1, '2024-03-16', '14:00:00', '16:00:00', 197, 65);
+INSERT INTO `sesija` VALUES (2, '2024-03-23', '08:30:00', '10:15:00', 197, 65);
+INSERT INTO `sesija` VALUES (1, '2022-10-16', '10:30:00', '13:15:00', 198, 39);
+INSERT INTO `sesija` VALUES (2, '2022-10-23', '11:00:00', '14:30:00', 198, 39);
+INSERT INTO `sesija` VALUES (1, '2024-04-21', '12:30:00', '14:30:00', 199, 57);
+INSERT INTO `sesija` VALUES (1, '2023-07-01', '10:00:00', '11:30:00', 200, 4);
+INSERT INTO `sesija` VALUES (2, '2023-07-08', '12:00:00', '14:30:00', 200, 4);
+INSERT INTO `sesija` VALUES (3, '2023-07-15', '14:30:00', '15:30:00', 200, 4);
+INSERT INTO `sesija` VALUES (1, '2024-03-26', '08:15:00', '10:30:00', 201, 18);
+INSERT INTO `sesija` VALUES (2, '2024-04-02', '13:00:00', '14:30:00', 201, 18);
+INSERT INTO `sesija` VALUES (1, '2022-11-02', '09:15:00', '11:30:00', 202, 70);
+INSERT INTO `sesija` VALUES (2, '2022-11-09', '08:15:00', '10:00:00', 202, 70);
+INSERT INTO `sesija` VALUES (3, '2022-11-16', '11:15:00', '13:15:00', 202, 70);
+INSERT INTO `sesija` VALUES (1, '2022-01-12', '10:30:00', '12:30:00', 203, 94);
+INSERT INTO `sesija` VALUES (2, '2022-01-19', '11:00:00', '13:30:00', 203, 94);
+INSERT INTO `sesija` VALUES (3, '2022-01-26', '11:15:00', '13:00:00', 203, 94);
+INSERT INTO `sesija` VALUES (4, '2022-02-02', '10:30:00', '12:15:00', 203, 94);
+INSERT INTO `sesija` VALUES (5, '2022-02-09', '09:00:00', '10:15:00', 203, 94);
+INSERT INTO `sesija` VALUES (1, '2022-02-12', '10:15:00', '11:15:00', 204, 72);
+INSERT INTO `sesija` VALUES (2, '2022-02-19', '09:15:00', '12:30:00', 204, 72);
+INSERT INTO `sesija` VALUES (3, '2022-02-26', '14:30:00', '17:30:00', 204, 72);
+INSERT INTO `sesija` VALUES (1, '2023-07-05', '14:15:00', '17:15:00', 205, 74);
+INSERT INTO `sesija` VALUES (2, '2023-07-12', '14:15:00', '17:15:00', 205, 74);
+INSERT INTO `sesija` VALUES (3, '2023-07-19', '14:00:00', '15:30:00', 205, 74);
+INSERT INTO `sesija` VALUES (4, '2023-07-26', '10:15:00', '13:15:00', 205, 74);
+INSERT INTO `sesija` VALUES (5, '2023-08-02', '10:30:00', '13:30:00', 205, 74);
+INSERT INTO `sesija` VALUES (1, '2024-02-06', '09:30:00', '10:15:00', 206, 11);
+INSERT INTO `sesija` VALUES (2, '2024-02-13', '15:00:00', '18:00:00', 206, 11);
+INSERT INTO `sesija` VALUES (3, '2024-02-20', '13:00:00', '16:15:00', 206, 11);
+INSERT INTO `sesija` VALUES (1, '2023-02-27', '09:00:00', '11:30:00', 207, 93);
+INSERT INTO `sesija` VALUES (2, '2023-03-06', '12:00:00', '15:00:00', 207, 93);
+INSERT INTO `sesija` VALUES (3, '2023-03-13', '09:15:00', '11:15:00', 207, 93);
+INSERT INTO `sesija` VALUES (4, '2023-03-20', '12:15:00', '14:00:00', 207, 93);
+INSERT INTO `sesija` VALUES (5, '2023-03-27', '10:00:00', '13:15:00', 207, 93);
+INSERT INTO `sesija` VALUES (1, '2022-06-14', '08:15:00', '10:00:00', 208, 83);
+INSERT INTO `sesija` VALUES (2, '2022-06-21', '10:30:00', '12:00:00', 208, 83);
+INSERT INTO `sesija` VALUES (3, '2022-06-28', '09:30:00', '11:00:00', 208, 83);
+INSERT INTO `sesija` VALUES (4, '2022-07-05', '08:15:00', '10:30:00', 208, 83);
+INSERT INTO `sesija` VALUES (1, '2022-07-18', '12:30:00', '14:15:00', 209, 29);
+INSERT INTO `sesija` VALUES (2, '2022-07-25', '14:15:00', '17:30:00', 209, 29);
+INSERT INTO `sesija` VALUES (3, '2022-08-01', '10:00:00', '13:30:00', 209, 29);
+INSERT INTO `sesija` VALUES (1, '2024-05-21', '15:15:00', '18:15:00', 210, 24);
+INSERT INTO `sesija` VALUES (2, '2024-05-28', '10:30:00', '12:00:00', 210, 24);
+INSERT INTO `sesija` VALUES (3, '2024-06-04', '14:15:00', '15:15:00', 210, 24);
+INSERT INTO `sesija` VALUES (1, '2023-07-17', '13:30:00', '14:30:00', 211, 71);
+INSERT INTO `sesija` VALUES (2, '2023-07-24', '15:30:00', '17:30:00', 211, 71);
+INSERT INTO `sesija` VALUES (3, '2023-07-31', '09:00:00', '12:00:00', 211, 71);
+INSERT INTO `sesija` VALUES (1, '2022-09-14', '12:30:00', '15:00:00', 212, 38);
+INSERT INTO `sesija` VALUES (2, '2022-09-21', '09:00:00', '12:30:00', 212, 38);
+INSERT INTO `sesija` VALUES (3, '2022-09-28', '08:30:00', '11:00:00', 212, 38);
+INSERT INTO `sesija` VALUES (4, '2022-10-05', '15:30:00', '16:00:00', 212, 38);
+INSERT INTO `sesija` VALUES (5, '2022-10-12', '10:00:00', '12:00:00', 212, 38);
+INSERT INTO `sesija` VALUES (1, '2022-12-05', '11:30:00', '14:15:00', 213, 26);
+INSERT INTO `sesija` VALUES (2, '2022-12-12', '09:30:00', '12:15:00', 213, 26);
+INSERT INTO `sesija` VALUES (3, '2022-12-19', '14:30:00', '15:15:00', 213, 26);
+INSERT INTO `sesija` VALUES (4, '2022-12-26', '08:15:00', '10:00:00', 213, 26);
+INSERT INTO `sesija` VALUES (1, '2022-04-13', '14:00:00', '17:15:00', 214, 17);
+INSERT INTO `sesija` VALUES (2, '2022-04-20', '14:15:00', '15:00:00', 214, 17);
+INSERT INTO `sesija` VALUES (3, '2022-04-27', '09:30:00', '10:15:00', 214, 17);
+INSERT INTO `sesija` VALUES (4, '2022-05-04', '10:00:00', '12:00:00', 214, 17);
+INSERT INTO `sesija` VALUES (5, '2022-05-11', '10:15:00', '12:30:00', 214, 17);
+INSERT INTO `sesija` VALUES (1, '2022-11-22', '10:00:00', '13:15:00', 215, 80);
+INSERT INTO `sesija` VALUES (2, '2022-11-29', '10:00:00', '13:00:00', 215, 80);
+INSERT INTO `sesija` VALUES (3, '2022-12-06', '12:15:00', '13:15:00', 215, 80);
+INSERT INTO `sesija` VALUES (1, '2023-12-12', '10:15:00', '12:15:00', 216, 58);
+INSERT INTO `sesija` VALUES (2, '2023-12-19', '14:00:00', '15:00:00', 216, 58);
+INSERT INTO `sesija` VALUES (1, '2024-04-07', '11:30:00', '14:00:00', 217, 20);
+INSERT INTO `sesija` VALUES (2, '2024-04-14', '15:30:00', '18:15:00', 217, 20);
+INSERT INTO `sesija` VALUES (3, '2024-04-21', '09:15:00', '10:15:00', 217, 20);
+INSERT INTO `sesija` VALUES (1, '2022-11-17', '15:30:00', '17:00:00', 218, 55);
+INSERT INTO `sesija` VALUES (2, '2022-11-24', '15:00:00', '17:30:00', 218, 55);
+INSERT INTO `sesija` VALUES (3, '2022-12-01', '11:00:00', '13:30:00', 218, 55);
+INSERT INTO `sesija` VALUES (4, '2022-12-08', '09:00:00', '12:30:00', 218, 55);
+INSERT INTO `sesija` VALUES (5, '2022-12-15', '10:15:00', '13:15:00', 218, 55);
+INSERT INTO `sesija` VALUES (1, '2022-10-11', '15:00:00', '18:30:00', 219, 29);
+INSERT INTO `sesija` VALUES (2, '2022-10-18', '11:00:00', '13:30:00', 219, 29);
+INSERT INTO `sesija` VALUES (3, '2022-10-25', '10:00:00', '13:15:00', 219, 29);
+INSERT INTO `sesija` VALUES (1, '2024-06-17', '15:00:00', '16:15:00', 220, 47);
+INSERT INTO `sesija` VALUES (2, '2024-06-24', '12:30:00', '13:00:00', 220, 47);
+INSERT INTO `sesija` VALUES (3, '2024-07-01', '08:15:00', '10:30:00', 220, 47);
+INSERT INTO `sesija` VALUES (1, '2024-03-04', '12:30:00', '14:15:00', 221, 60);
+INSERT INTO `sesija` VALUES (2, '2024-03-11', '11:30:00', '14:15:00', 221, 60);
+INSERT INTO `sesija` VALUES (3, '2024-03-18', '08:00:00', '11:30:00', 221, 60);
+INSERT INTO `sesija` VALUES (1, '2022-06-29', '09:15:00', '10:15:00', 222, 63);
+INSERT INTO `sesija` VALUES (2, '2022-07-06', '09:00:00', '12:30:00', 222, 63);
+INSERT INTO `sesija` VALUES (3, '2022-07-13', '12:15:00', '13:30:00', 222, 63);
+INSERT INTO `sesija` VALUES (4, '2022-07-20', '13:30:00', '15:30:00', 222, 63);
+INSERT INTO `sesija` VALUES (5, '2022-07-27', '12:30:00', '14:15:00', 222, 63);
+INSERT INTO `sesija` VALUES (1, '2024-05-29', '11:30:00', '13:15:00', 223, 78);
+INSERT INTO `sesija` VALUES (2, '2024-06-05', '11:15:00', '14:15:00', 223, 78);
+INSERT INTO `sesija` VALUES (3, '2024-06-12', '08:30:00', '09:30:00', 223, 78);
+INSERT INTO `sesija` VALUES (4, '2024-06-19', '08:30:00', '10:00:00', 223, 78);
+INSERT INTO `sesija` VALUES (5, '2024-06-26', '08:30:00', '09:15:00', 223, 78);
+INSERT INTO `sesija` VALUES (1, '2022-09-27', '15:15:00', '18:00:00', 224, 18);
+INSERT INTO `sesija` VALUES (2, '2022-10-04', '09:30:00', '10:30:00', 224, 18);
+INSERT INTO `sesija` VALUES (1, '2022-01-20', '15:30:00', '16:15:00', 225, 81);
+INSERT INTO `sesija` VALUES (2, '2022-01-27', '14:30:00', '16:15:00', 225, 81);
+INSERT INTO `sesija` VALUES (3, '2022-02-03', '10:30:00', '11:00:00', 225, 81);
+INSERT INTO `sesija` VALUES (4, '2022-02-10', '15:15:00', '16:15:00', 225, 81);
+INSERT INTO `sesija` VALUES (1, '2024-04-12', '08:00:00', '11:00:00', 226, 65);
+INSERT INTO `sesija` VALUES (2, '2024-04-19', '12:30:00', '15:15:00', 226, 65);
+INSERT INTO `sesija` VALUES (1, '2022-02-07', '11:00:00', '14:30:00', 227, 75);
+INSERT INTO `sesija` VALUES (1, '2023-11-01', '12:30:00', '13:00:00', 228, 34);
+INSERT INTO `sesija` VALUES (1, '2022-08-17', '15:15:00', '16:15:00', 229, 20);
+INSERT INTO `sesija` VALUES (2, '2022-08-24', '15:30:00', '18:30:00', 229, 20);
+INSERT INTO `sesija` VALUES (3, '2022-08-31', '11:00:00', '12:30:00', 229, 20);
+INSERT INTO `sesija` VALUES (1, '2022-05-18', '14:00:00', '16:30:00', 230, 99);
+INSERT INTO `sesija` VALUES (1, '2023-02-11', '15:00:00', '18:00:00', 231, 65);
+INSERT INTO `sesija` VALUES (2, '2023-02-18', '10:00:00', '13:00:00', 231, 65);
+INSERT INTO `sesija` VALUES (1, '2024-05-18', '09:00:00', '11:30:00', 232, 65);
+INSERT INTO `sesija` VALUES (2, '2024-05-25', '11:30:00', '14:15:00', 232, 65);
+INSERT INTO `sesija` VALUES (1, '2024-02-15', '11:30:00', '12:30:00', 233, 79);
+INSERT INTO `sesija` VALUES (2, '2024-02-22', '12:30:00', '15:15:00', 233, 79);
+INSERT INTO `sesija` VALUES (1, '2022-07-03', '08:15:00', '11:30:00', 234, 18);
+INSERT INTO `sesija` VALUES (2, '2022-07-10', '08:15:00', '10:15:00', 234, 18);
+INSERT INTO `sesija` VALUES (1, '2024-01-24', '12:00:00', '15:30:00', 235, 73);
+INSERT INTO `sesija` VALUES (2, '2024-01-31', '15:15:00', '17:30:00', 235, 73);
+INSERT INTO `sesija` VALUES (3, '2024-02-07', '08:30:00', '09:00:00', 235, 73);
+INSERT INTO `sesija` VALUES (4, '2024-02-14', '12:15:00', '15:15:00', 235, 73);
+INSERT INTO `sesija` VALUES (5, '2024-02-21', '13:00:00', '15:00:00', 235, 73);
+INSERT INTO `sesija` VALUES (1, '2022-08-13', '13:00:00', '16:00:00', 236, 62);
+INSERT INTO `sesija` VALUES (2, '2022-08-20', '11:30:00', '13:00:00', 236, 62);
+INSERT INTO `sesija` VALUES (3, '2022-08-27', '11:00:00', '12:15:00', 236, 62);
+INSERT INTO `sesija` VALUES (4, '2022-09-03', '12:00:00', '15:30:00', 236, 62);
+INSERT INTO `sesija` VALUES (5, '2022-09-10', '09:00:00', '11:15:00', 236, 62);
+INSERT INTO `sesija` VALUES (1, '2022-09-28', '08:30:00', '11:15:00', 237, 63);
+INSERT INTO `sesija` VALUES (2, '2022-10-05', '12:00:00', '13:15:00', 237, 63);
+INSERT INTO `sesija` VALUES (3, '2022-10-12', '11:15:00', '12:15:00', 237, 63);
+INSERT INTO `sesija` VALUES (4, '2022-10-19', '11:00:00', '14:30:00', 237, 63);
+INSERT INTO `sesija` VALUES (5, '2022-10-26', '15:00:00', '18:15:00', 237, 63);
+INSERT INTO `sesija` VALUES (1, '2023-06-15', '09:00:00', '10:00:00', 238, 30);
+INSERT INTO `sesija` VALUES (2, '2023-06-22', '14:15:00', '17:00:00', 238, 30);
+INSERT INTO `sesija` VALUES (1, '2023-04-11', '10:00:00', '12:00:00', 239, 47);
+INSERT INTO `sesija` VALUES (2, '2023-04-18', '12:30:00', '15:15:00', 239, 47);
+INSERT INTO `sesija` VALUES (3, '2023-04-25', '09:00:00', '12:00:00', 239, 47);
+INSERT INTO `sesija` VALUES (1, '2022-04-16', '08:15:00', '10:15:00', 240, 6);
+INSERT INTO `sesija` VALUES (2, '2022-04-23', '09:30:00', '11:00:00', 240, 6);
+INSERT INTO `sesija` VALUES (3, '2022-04-30', '08:15:00', '10:15:00', 240, 6);
+INSERT INTO `sesija` VALUES (4, '2022-05-07', '14:30:00', '17:00:00', 240, 6);
+INSERT INTO `sesija` VALUES (5, '2022-05-14', '13:30:00', '16:00:00', 240, 6);
+INSERT INTO `sesija` VALUES (1, '2024-05-04', '15:30:00', '17:30:00', 241, 67);
+INSERT INTO `sesija` VALUES (2, '2024-05-11', '11:00:00', '12:00:00', 241, 67);
+INSERT INTO `sesija` VALUES (3, '2024-05-18', '09:30:00', '10:30:00', 241, 67);
+INSERT INTO `sesija` VALUES (4, '2024-05-25', '10:30:00', '13:15:00', 241, 67);
+INSERT INTO `sesija` VALUES (5, '2024-06-01', '13:15:00', '15:30:00', 241, 67);
+INSERT INTO `sesija` VALUES (1, '2023-01-21', '15:00:00', '16:00:00', 242, 34);
+INSERT INTO `sesija` VALUES (1, '2023-06-14', '08:00:00', '09:15:00', 243, 49);
+INSERT INTO `sesija` VALUES (2, '2023-06-21', '14:30:00', '17:15:00', 243, 49);
+INSERT INTO `sesija` VALUES (3, '2023-06-28', '12:30:00', '15:00:00', 243, 49);
+INSERT INTO `sesija` VALUES (4, '2023-07-05', '10:15:00', '12:30:00', 243, 49);
+INSERT INTO `sesija` VALUES (1, '2022-12-28', '13:15:00', '15:00:00', 244, 49);
+INSERT INTO `sesija` VALUES (2, '2023-01-04', '10:00:00', '11:30:00', 244, 49);
+INSERT INTO `sesija` VALUES (3, '2023-01-11', '08:15:00', '10:00:00', 244, 49);
+INSERT INTO `sesija` VALUES (4, '2023-01-18', '11:30:00', '12:00:00', 244, 49);
+INSERT INTO `sesija` VALUES (1, '2024-06-27', '13:00:00', '16:15:00', 245, 45);
+INSERT INTO `sesija` VALUES (2, '2024-07-04', '15:30:00', '18:15:00', 245, 45);
+INSERT INTO `sesija` VALUES (3, '2024-07-11', '13:30:00', '15:15:00', 245, 45);
+INSERT INTO `sesija` VALUES (1, '2023-03-27', '13:00:00', '14:15:00', 246, 1);
+INSERT INTO `sesija` VALUES (2, '2023-04-03', '08:15:00', '09:00:00', 246, 1);
+INSERT INTO `sesija` VALUES (1, '2022-08-05', '11:30:00', '12:15:00', 247, 30);
+INSERT INTO `sesija` VALUES (2, '2022-08-12', '11:00:00', '13:30:00', 247, 30);
+INSERT INTO `sesija` VALUES (1, '2023-09-09', '13:30:00', '15:00:00', 248, 24);
+INSERT INTO `sesija` VALUES (2, '2023-09-16', '14:00:00', '15:15:00', 248, 24);
+INSERT INTO `sesija` VALUES (3, '2023-09-23', '08:00:00', '10:00:00', 248, 24);
+INSERT INTO `sesija` VALUES (1, '2023-03-01', '09:00:00', '11:15:00', 249, 16);
+INSERT INTO `sesija` VALUES (2, '2023-03-08', '11:30:00', '14:15:00', 249, 16);
+INSERT INTO `sesija` VALUES (3, '2023-03-15', '08:00:00', '09:00:00', 249, 16);
+INSERT INTO `sesija` VALUES (4, '2023-03-22', '12:00:00', '13:15:00', 249, 16);
+INSERT INTO `sesija` VALUES (1, '2023-05-09', '10:15:00', '13:00:00', 250, 43);
 
-INSERT INTO Izvodjac (id_istrazivac, sertifikat, dozvola_za_sprovodjenje)
-VALUES
-(36, 'Rad sa pacijentima', 'Da'),
-(37, 'Kliničko testiranje', 'Da'),
-(38, 'Sprovođenje anketa', 'Da'),
-(39, 'Rad u laboratoriji', 'Da'),
-(40, 'Psihometrijsko testiranje', 'Da'),
-(41, 'Digitalni testovi', 'Da'),
-(42, 'Klinički intervjui', 'Da'),
-(43, 'Razvojne sesije', 'Da'),
-(44, 'Grupni eksperimenti', 'Da'),
-(45, 'Procena upitnika', 'Da'),
-(46, 'Rad sa EEG opremom', 'Da'),
-(47, 'Procena stresa', 'Da'),
-(48, 'Rad sa adolescentima', 'Da'),
-(49, 'Socijalni eksperimenti', 'Da'),
-(50, 'Analiza skala', 'Da'),
-(51, 'Reakcioni zadaci', 'Da'),
-(52, 'Rad sa anksioznim pacijentima', 'Da'),
-(53, 'Razvojno testiranje', 'Da'),
-(54, 'Sprovođenje grupnih sesija', 'Da'),
-(55, 'Psihološka merenja', 'Da'),
-(56, 'Testovi pažnje', 'Da'),
-(57, 'Klinička procena', 'Da'),
-(58, 'Rad sa decom', 'Da'),
-(59, 'Socijalna procena', 'Da'),
-(60, 'Obrada testova', 'Da'),
-(61, 'Kognitivno testiranje', 'Da'),
-(62, 'Rad sa pacijentima', 'Da'),
-(63, 'Sprovođenje eksperimenata', 'Da'),
-(64, 'Vođenje sesija', 'Da'),
-(65, 'Psihometrijska procena', 'Da'),
-(66, 'Vizuelni testovi', 'Da'),
-(67, 'Emocionalna procena', 'Da'),
-(68, 'Razvojni protokoli', 'Da'),
-(69, 'Snimanje ponašanja', 'Da'),
-(70, 'Merenje odgovora', 'Da'),
-(71, 'Rad sa pacijentima', 'Da'),
-(72, 'Kliničko testiranje', 'Da'),
-(73, 'Sprovođenje anketa', 'Da'),
-(74, 'Rad u laboratoriji', 'Da'),
-(75, 'Psihometrijsko testiranje', 'Da'),
-(76, 'Digitalni testovi', 'Da'),
-(77, 'Klinički intervjui', 'Da'),
-(78, 'Razvojne sesije', 'Da'),
-(79, 'Grupni eksperimenti', 'Da'),
-(80, 'Procena upitnika', 'Da'),
-(81, 'Rad sa EEG opremom', 'Da'),
-(82, 'Procena stresa', 'Da'),
-(83, 'Rad sa adolescentima', 'Da'),
-(84, 'Socijalni eksperimenti', 'Da'),
-(85, 'Analiza skala', 'Da'),
-(86, 'Reakcioni zadaci', 'Da'),
-(87, 'Rad sa anksioznim pacijentima', 'Da'),
-(88, 'Razvojno testiranje', 'Da'),
-(89, 'Sprovođenje grupnih sesija', 'Da'),
-(90, 'Psihološka merenja', 'Da'),
-(91, 'Testovi pažnje', 'Da'),
-(92, 'Klinička procena', 'Da'),
-(93, 'Rad sa decom', 'Da'),
-(94, 'Socijalna procena', 'Da'),
-(95, 'Obrada testova', 'Da'),
-(96, 'Kognitivno testiranje', 'Da'),
-(97, 'Rad sa pacijentima', 'Da'),
-(98, 'Sprovođenje eksperimenata', 'Da'),
-(99, 'Vođenje sesija', 'Da'),
-(100, 'Psihometrijska procena', 'Da'),
-(101, 'Vizuelni testovi', 'Da'),
-(102, 'Emocionalna procena', 'Da'),
-(103, 'Razvojni protokoli', 'Da'),
-(104, 'Snimanje ponašanja', 'Da'),
-(105, 'Merenje odgovora', 'Da');
+-- -----------------------------------------------------
+-- rezultat_sesije
+-- -----------------------------------------------------
+INSERT INTO `rezultat_sesije` VALUES (1, '27.64', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-09-27', 'Analizirano u roku od 4 sata od uzimanja.', 1, 36, 1);
+INSERT INTO `rezultat_sesije` VALUES (2, '11.89', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-02-10', 'Paralelna analiza u duplikatu.', 2, 88, 1);
+INSERT INTO `rezultat_sesije` VALUES (3, '68.93', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-02-17', NULL, 2, 88, 2);
+INSERT INTO `rezultat_sesije` VALUES (4, '94.24', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-02-17', NULL, 2, 88, 2);
+INSERT INTO `rezultat_sesije` VALUES (5, '43.26', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-02-24', 'Paralelna analiza u duplikatu.', 2, 88, 3);
+INSERT INTO `rezultat_sesije` VALUES (6, '89.05', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-02-21', 'Merenje obavljeno na kalibriranom uredjaju.', 3, 43, 1);
+INSERT INTO `rezultat_sesije` VALUES (7, '23.0', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-02-21', 'Uzorci cuvani na -80°C do analize.', 3, 43, 1);
+INSERT INTO `rezultat_sesije` VALUES (8, '57.92', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-01-22', NULL, 4, 61, 1);
+INSERT INTO `rezultat_sesije` VALUES (9, '63.95', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-01-29', 'Uzorci cuvani na -80°C do analize.', 4, 61, 2);
+INSERT INTO `rezultat_sesije` VALUES (10, '92.88', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-01-29', 'Uzorci cuvani na -80°C do analize.', 4, 61, 2);
+INSERT INTO `rezultat_sesije` VALUES (11, '81.06', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-02-05', 'Uzorci cuvani na -80°C do analize.', 4, 61, 3);
+INSERT INTO `rezultat_sesije` VALUES (12, '14.79', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-02-05', 'Paralelna analiza u duplikatu.', 4, 61, 3);
+INSERT INTO `rezultat_sesije` VALUES (13, '28.83', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-05-14', NULL, 5, 39, 1);
+INSERT INTO `rezultat_sesije` VALUES (14, '81.18', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-05-14', 'Merenje obavljeno na kalibriranom uredjaju.', 5, 39, 1);
+INSERT INTO `rezultat_sesije` VALUES (15, '55.77', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-05-21', NULL, 5, 39, 2);
+INSERT INTO `rezultat_sesije` VALUES (16, '56.7', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-06-09', NULL, 6, 90, 1);
+INSERT INTO `rezultat_sesije` VALUES (17, '74.12', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-06-09', NULL, 6, 90, 1);
+INSERT INTO `rezultat_sesije` VALUES (18, '52.63', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-06-16', NULL, 6, 90, 2);
+INSERT INTO `rezultat_sesije` VALUES (19, '67.42', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-06-16', 'Temperatura uzoraka proverena pre analize.', 6, 90, 2);
+INSERT INTO `rezultat_sesije` VALUES (20, '29.76', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-06-23', NULL, 6, 90, 3);
+INSERT INTO `rezultat_sesije` VALUES (21, '45.63', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2024-03-04', NULL, 7, 18, 1);
+INSERT INTO `rezultat_sesije` VALUES (22, '61.42', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-03-11', 'Analizirano u roku od 4 sata od uzimanja.', 7, 18, 2);
+INSERT INTO `rezultat_sesije` VALUES (23, '59.54', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-03-11', 'Merenje obavljeno na kalibriranom uredjaju.', 7, 18, 2);
+INSERT INTO `rezultat_sesije` VALUES (24, '50.0', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-09-13', 'Uzorci cuvani na -80°C do analize.', 8, 42, 1);
+INSERT INTO `rezultat_sesije` VALUES (25, '62.55', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-09-13', NULL, 8, 42, 1);
+INSERT INTO `rezultat_sesije` VALUES (26, '50.6', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-09-20', NULL, 8, 42, 2);
+INSERT INTO `rezultat_sesije` VALUES (27, '43.07', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-09-20', NULL, 8, 42, 2);
+INSERT INTO `rezultat_sesije` VALUES (28, '44.41', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-09-27', NULL, 8, 42, 3);
+INSERT INTO `rezultat_sesije` VALUES (29, '31.04', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-09-27', 'Merenje obavljeno na kalibriranom uredjaju.', 8, 42, 3);
+INSERT INTO `rezultat_sesije` VALUES (30, '91.12', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-08-06', 'Merenje obavljeno na kalibriranom uredjaju.', 9, 12, 1);
+INSERT INTO `rezultat_sesije` VALUES (31, '80.72', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-08-06', 'Merenje obavljeno na kalibriranom uredjaju.', 9, 12, 1);
+INSERT INTO `rezultat_sesije` VALUES (32, '16.42', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-08-13', 'Uzorci cuvani na -80°C do analize.', 9, 12, 2);
+INSERT INTO `rezultat_sesije` VALUES (33, '27.7', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-02-18', 'Analizirano u roku od 4 sata od uzimanja.', 10, 53, 1);
+INSERT INTO `rezultat_sesije` VALUES (34, '37.24', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-02-18', 'Analizirano u roku od 4 sata od uzimanja.', 10, 53, 1);
+INSERT INTO `rezultat_sesije` VALUES (35, '73.5', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-02-25', 'Analizirano u roku od 4 sata od uzimanja.', 10, 53, 2);
+INSERT INTO `rezultat_sesije` VALUES (36, '79.3', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2024-03-03', NULL, 10, 53, 3);
+INSERT INTO `rezultat_sesije` VALUES (37, '95.11', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-03-10', 'Temperatura uzoraka proverena pre analize.', 10, 53, 4);
+INSERT INTO `rezultat_sesije` VALUES (38, '52.48', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-03-10', 'Paralelna analiza u duplikatu.', 10, 53, 4);
+INSERT INTO `rezultat_sesije` VALUES (39, '30.48', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-03-10', 'Uzorci cuvani na -80°C do analize.', 11, 48, 1);
+INSERT INTO `rezultat_sesije` VALUES (40, '52.69', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-03-10', NULL, 11, 48, 1);
+INSERT INTO `rezultat_sesije` VALUES (41, '40.66', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-03-17', NULL, 11, 48, 2);
+INSERT INTO `rezultat_sesije` VALUES (42, '86.11', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-03-17', NULL, 11, 48, 2);
+INSERT INTO `rezultat_sesije` VALUES (43, '49.48', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-03-24', 'Temperatura uzoraka proverena pre analize.', 11, 48, 3);
+INSERT INTO `rezultat_sesije` VALUES (44, '22.5', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-03-31', 'Analizirano u roku od 4 sata od uzimanja.', 11, 48, 4);
+INSERT INTO `rezultat_sesije` VALUES (45, '94.89', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-03-31', NULL, 11, 48, 4);
+INSERT INTO `rezultat_sesije` VALUES (46, '40.58', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-04-07', NULL, 11, 48, 5);
+INSERT INTO `rezultat_sesije` VALUES (47, '71.71', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-04-07', 'Analizirano u roku od 4 sata od uzimanja.', 11, 48, 5);
+INSERT INTO `rezultat_sesije` VALUES (48, '62.82', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-05-20', 'Temperatura uzoraka proverena pre analize.', 12, 91, 1);
+INSERT INTO `rezultat_sesije` VALUES (49, '92.98', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-05-20', NULL, 12, 91, 1);
+INSERT INTO `rezultat_sesije` VALUES (50, '98.21', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-05-27', NULL, 12, 91, 2);
+INSERT INTO `rezultat_sesije` VALUES (51, '15.73', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-05-27', 'Uzorci cuvani na -80°C do analize.', 12, 91, 2);
+INSERT INTO `rezultat_sesije` VALUES (52, '19.78', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-06-03', NULL, 12, 91, 3);
+INSERT INTO `rezultat_sesije` VALUES (53, '67.5', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-06-03', 'Merenje obavljeno na kalibriranom uredjaju.', 12, 91, 3);
+INSERT INTO `rezultat_sesije` VALUES (54, '19.39', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-06-10', 'Paralelna analiza u duplikatu.', 12, 91, 4);
+INSERT INTO `rezultat_sesije` VALUES (55, '84.37', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-06-17', NULL, 12, 91, 5);
+INSERT INTO `rezultat_sesije` VALUES (56, '26.8', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-06-28', NULL, 13, 68, 1);
+INSERT INTO `rezultat_sesije` VALUES (57, '28.53', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-07-05', 'Merenje obavljeno na kalibriranom uredjaju.', 13, 68, 2);
+INSERT INTO `rezultat_sesije` VALUES (58, '50.92', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-07-05', 'Temperatura uzoraka proverena pre analize.', 13, 68, 2);
+INSERT INTO `rezultat_sesije` VALUES (59, '39.41', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-07-12', NULL, 13, 68, 3);
+INSERT INTO `rezultat_sesije` VALUES (60, '99.05', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-02-04', NULL, 14, 26, 1);
+INSERT INTO `rezultat_sesije` VALUES (61, '76.88', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-02-11', 'Uzorci cuvani na -80°C do analize.', 14, 26, 2);
+INSERT INTO `rezultat_sesije` VALUES (62, '21.69', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-02-11', 'Analizirano u roku od 4 sata od uzimanja.', 14, 26, 2);
+INSERT INTO `rezultat_sesije` VALUES (63, '83.6', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-02-18', NULL, 14, 26, 3);
+INSERT INTO `rezultat_sesije` VALUES (64, '24.29', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-02-18', 'Analizirano u roku od 4 sata od uzimanja.', 14, 26, 3);
+INSERT INTO `rezultat_sesije` VALUES (65, '55.22', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-02-25', NULL, 14, 26, 4);
+INSERT INTO `rezultat_sesije` VALUES (66, '28.15', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-10-09', NULL, 15, 7, 1);
+INSERT INTO `rezultat_sesije` VALUES (67, '15.76', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-10-09', 'Uzorci cuvani na -80°C do analize.', 15, 7, 1);
+INSERT INTO `rezultat_sesije` VALUES (68, '91.92', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-10-16', NULL, 15, 7, 2);
+INSERT INTO `rezultat_sesije` VALUES (69, '51.64', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-10-16', 'Merenje obavljeno na kalibriranom uredjaju.', 15, 7, 2);
+INSERT INTO `rezultat_sesije` VALUES (70, '68.16', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-10-14', NULL, 16, 60, 1);
+INSERT INTO `rezultat_sesije` VALUES (71, '73.02', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-10-14', 'Analizirano u roku od 4 sata od uzimanja.', 16, 60, 1);
+INSERT INTO `rezultat_sesije` VALUES (72, '65.17', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-10-21', NULL, 16, 60, 2);
+INSERT INTO `rezultat_sesije` VALUES (73, '32.42', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-10-21', NULL, 16, 60, 2);
+INSERT INTO `rezultat_sesije` VALUES (74, '44.62', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-10-28', 'Paralelna analiza u duplikatu.', 16, 60, 3);
+INSERT INTO `rezultat_sesije` VALUES (75, '72.86', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-10-28', NULL, 16, 60, 3);
+INSERT INTO `rezultat_sesije` VALUES (76, '31.57', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-09-06', 'Analizirano u roku od 4 sata od uzimanja.', 17, 16, 1);
+INSERT INTO `rezultat_sesije` VALUES (77, '69.99', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-09-13', 'Uzorci cuvani na -80°C do analize.', 17, 16, 2);
+INSERT INTO `rezultat_sesije` VALUES (78, '91.78', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-09-13', 'Merenje obavljeno na kalibriranom uredjaju.', 17, 16, 2);
+INSERT INTO `rezultat_sesije` VALUES (79, '16.89', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-09-20', NULL, 17, 16, 3);
+INSERT INTO `rezultat_sesije` VALUES (80, '46.9', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-09-20', 'Analizirano u roku od 4 sata od uzimanja.', 17, 16, 3);
+INSERT INTO `rezultat_sesije` VALUES (81, '55.54', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-09-27', 'Temperatura uzoraka proverena pre analize.', 17, 16, 4);
+INSERT INTO `rezultat_sesije` VALUES (82, '67.49', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-07-02', NULL, 18, 63, 1);
+INSERT INTO `rezultat_sesije` VALUES (83, '40.93', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-07-09', 'Uzorci cuvani na -80°C do analize.', 18, 63, 2);
+INSERT INTO `rezultat_sesije` VALUES (84, '45.7', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-07-09', 'Analizirano u roku od 4 sata od uzimanja.', 18, 63, 2);
+INSERT INTO `rezultat_sesije` VALUES (85, '73.81', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-07-16', NULL, 18, 63, 3);
+INSERT INTO `rezultat_sesije` VALUES (86, '53.62', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-07-23', 'Merenje obavljeno na kalibriranom uredjaju.', 18, 63, 4);
+INSERT INTO `rezultat_sesije` VALUES (87, '59.35', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-07-23', NULL, 18, 63, 4);
+INSERT INTO `rezultat_sesije` VALUES (88, '52.37', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-07-30', 'Paralelna analiza u duplikatu.', 18, 63, 5);
+INSERT INTO `rezultat_sesije` VALUES (89, '85.46', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-12-20', 'Merenje obavljeno na kalibriranom uredjaju.', 19, 61, 1);
+INSERT INTO `rezultat_sesije` VALUES (90, '36.47', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-12-27', NULL, 19, 61, 2);
+INSERT INTO `rezultat_sesije` VALUES (91, '16.98', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-01-03', 'Analizirano u roku od 4 sata od uzimanja.', 19, 61, 3);
+INSERT INTO `rezultat_sesije` VALUES (92, '49.65', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-04-04', 'Uzorci cuvani na -80°C do analize.', 20, 34, 1);
+INSERT INTO `rezultat_sesije` VALUES (93, '90.33', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-06-17', 'Uzorci cuvani na -80°C do analize.', 21, 4, 1);
+INSERT INTO `rezultat_sesije` VALUES (94, '72.7', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-06-24', 'Merenje obavljeno na kalibriranom uredjaju.', 21, 4, 2);
+INSERT INTO `rezultat_sesije` VALUES (95, '45.15', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-06-24', NULL, 21, 4, 2);
+INSERT INTO `rezultat_sesije` VALUES (96, '63.83', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-07-01', NULL, 21, 4, 3);
+INSERT INTO `rezultat_sesije` VALUES (97, '93.58', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-05-28', 'Uzorci cuvani na -80°C do analize.', 22, 74, 1);
+INSERT INTO `rezultat_sesije` VALUES (98, '18.22', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-06-04', 'Temperatura uzoraka proverena pre analize.', 22, 74, 2);
+INSERT INTO `rezultat_sesije` VALUES (99, '40.34', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-06-11', 'Merenje obavljeno na kalibriranom uredjaju.', 22, 74, 3);
+INSERT INTO `rezultat_sesije` VALUES (100, '96.28', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-06-18', 'Paralelna analiza u duplikatu.', 22, 74, 4);
+INSERT INTO `rezultat_sesije` VALUES (101, '13.96', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-06-25', 'Merenje obavljeno na kalibriranom uredjaju.', 22, 74, 5);
+INSERT INTO `rezultat_sesije` VALUES (102, '39.04', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-10-04', 'Uzorci cuvani na -80°C do analize.', 23, 83, 1);
+INSERT INTO `rezultat_sesije` VALUES (103, '66.21', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-10-04', NULL, 23, 83, 1);
+INSERT INTO `rezultat_sesije` VALUES (104, '20.87', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-10-11', 'Merenje obavljeno na kalibriranom uredjaju.', 23, 83, 2);
+INSERT INTO `rezultat_sesije` VALUES (105, '42.09', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-10-11', 'Temperatura uzoraka proverena pre analize.', 23, 83, 2);
+INSERT INTO `rezultat_sesije` VALUES (106, '68.85', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-10-18', NULL, 23, 83, 3);
+INSERT INTO `rezultat_sesije` VALUES (107, '29.15', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-10-18', 'Merenje obavljeno na kalibriranom uredjaju.', 23, 83, 3);
+INSERT INTO `rezultat_sesije` VALUES (108, '68.49', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-10-25', 'Temperatura uzoraka proverena pre analize.', 23, 83, 4);
+INSERT INTO `rezultat_sesije` VALUES (109, '16.06', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-10-25', NULL, 23, 83, 4);
+INSERT INTO `rezultat_sesije` VALUES (110, '79.07', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-06-05', 'Merenje obavljeno na kalibriranom uredjaju.', 24, 53, 1);
+INSERT INTO `rezultat_sesije` VALUES (111, '74.12', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-06-05', 'Paralelna analiza u duplikatu.', 24, 53, 1);
+INSERT INTO `rezultat_sesije` VALUES (112, '96.3', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-06-12', NULL, 24, 53, 2);
+INSERT INTO `rezultat_sesije` VALUES (113, '98.32', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-06-12', NULL, 24, 53, 2);
+INSERT INTO `rezultat_sesije` VALUES (114, '39.88', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-06-19', NULL, 24, 53, 3);
+INSERT INTO `rezultat_sesije` VALUES (115, '16.08', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-06-26', NULL, 24, 53, 4);
+INSERT INTO `rezultat_sesije` VALUES (116, '44.41', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-06-26', 'Uzorci cuvani na -80°C do analize.', 24, 53, 4);
+INSERT INTO `rezultat_sesije` VALUES (117, '30.93', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-05-02', 'Merenje obavljeno na kalibriranom uredjaju.', 25, 99, 1);
+INSERT INTO `rezultat_sesije` VALUES (118, '31.27', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-09-09', 'Uzorci cuvani na -80°C do analize.', 26, 17, 1);
+INSERT INTO `rezultat_sesije` VALUES (119, '65.77', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-09-09', 'Paralelna analiza u duplikatu.', 26, 17, 1);
+INSERT INTO `rezultat_sesije` VALUES (120, '54.88', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-09-16', 'Paralelna analiza u duplikatu.', 26, 17, 2);
+INSERT INTO `rezultat_sesije` VALUES (121, '43.81', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-09-16', 'Temperatura uzoraka proverena pre analize.', 26, 17, 2);
+INSERT INTO `rezultat_sesije` VALUES (122, '93.1', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-09-23', NULL, 26, 17, 3);
+INSERT INTO `rezultat_sesije` VALUES (123, '22.08', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-09-30', 'Temperatura uzoraka proverena pre analize.', 26, 17, 4);
+INSERT INTO `rezultat_sesije` VALUES (124, '56.87', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-09-30', 'Analizirano u roku od 4 sata od uzimanja.', 26, 17, 4);
+INSERT INTO `rezultat_sesije` VALUES (125, '30.61', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-10-07', NULL, 26, 17, 5);
+INSERT INTO `rezultat_sesije` VALUES (126, '31.8', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-09-16', 'Temperatura uzoraka proverena pre analize.', 27, 2, 1);
+INSERT INTO `rezultat_sesije` VALUES (127, '91.59', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-09-16', 'Uzorci cuvani na -80°C do analize.', 27, 2, 1);
+INSERT INTO `rezultat_sesije` VALUES (128, '64.72', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-09-23', NULL, 27, 2, 2);
+INSERT INTO `rezultat_sesije` VALUES (129, '49.81', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-09-30', 'Merenje obavljeno na kalibriranom uredjaju.', 27, 2, 3);
+INSERT INTO `rezultat_sesije` VALUES (130, '16.3', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-03-11', 'Temperatura uzoraka proverena pre analize.', 28, 40, 1);
+INSERT INTO `rezultat_sesije` VALUES (131, '67.09', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-03-11', 'Uzorci cuvani na -80°C do analize.', 28, 40, 1);
+INSERT INTO `rezultat_sesije` VALUES (132, '18.26', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-09-17', 'Uzorci cuvani na -80°C do analize.', 29, 49, 1);
+INSERT INTO `rezultat_sesije` VALUES (133, '55.66', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-09-24', NULL, 29, 49, 2);
+INSERT INTO `rezultat_sesije` VALUES (134, '24.77', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-10-01', 'Uzorci cuvani na -80°C do analize.', 29, 49, 3);
+INSERT INTO `rezultat_sesije` VALUES (135, '48.16', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-10-01', 'Uzorci cuvani na -80°C do analize.', 29, 49, 3);
+INSERT INTO `rezultat_sesije` VALUES (136, '35.68', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-10-08', 'Uzorci cuvani na -80°C do analize.', 29, 49, 4);
+INSERT INTO `rezultat_sesije` VALUES (137, '34.46', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-10-08', 'Merenje obavljeno na kalibriranom uredjaju.', 29, 49, 4);
+INSERT INTO `rezultat_sesije` VALUES (138, '45.84', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-08-23', NULL, 30, 60, 1);
+INSERT INTO `rezultat_sesije` VALUES (139, '49.72', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-08-23', NULL, 30, 60, 1);
+INSERT INTO `rezultat_sesije` VALUES (140, '83.76', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-08-30', 'Temperatura uzoraka proverena pre analize.', 30, 60, 2);
+INSERT INTO `rezultat_sesije` VALUES (141, '48.46', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-09-06', 'Analizirano u roku od 4 sata od uzimanja.', 30, 60, 3);
+INSERT INTO `rezultat_sesije` VALUES (142, '63.56', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-09-06', 'Paralelna analiza u duplikatu.', 30, 60, 3);
+INSERT INTO `rezultat_sesije` VALUES (143, '44.24', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-07-30', NULL, 31, 1, 1);
+INSERT INTO `rezultat_sesije` VALUES (144, '35.49', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-07-30', NULL, 31, 1, 1);
+INSERT INTO `rezultat_sesije` VALUES (145, '39.99', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-08-06', NULL, 31, 1, 2);
+INSERT INTO `rezultat_sesije` VALUES (146, '23.92', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-11-03', 'Temperatura uzoraka proverena pre analize.', 32, 77, 1);
+INSERT INTO `rezultat_sesije` VALUES (147, '87.54', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-11-10', NULL, 32, 77, 2);
+INSERT INTO `rezultat_sesije` VALUES (148, '46.41', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-12-12', NULL, 33, 14, 1);
+INSERT INTO `rezultat_sesije` VALUES (149, '97.33', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-12-12', NULL, 33, 14, 1);
+INSERT INTO `rezultat_sesije` VALUES (150, '37.7', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-12-19', 'Merenje obavljeno na kalibriranom uredjaju.', 33, 14, 2);
+INSERT INTO `rezultat_sesije` VALUES (151, '46.79', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-12-19', 'Merenje obavljeno na kalibriranom uredjaju.', 33, 14, 2);
+INSERT INTO `rezultat_sesije` VALUES (152, '93.88', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-12-26', 'Uzorci cuvani na -80°C do analize.', 33, 14, 3);
+INSERT INTO `rezultat_sesije` VALUES (153, '78.66', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-12-26', NULL, 33, 14, 3);
+INSERT INTO `rezultat_sesije` VALUES (154, '67.14', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-01-02', 'Temperatura uzoraka proverena pre analize.', 33, 14, 4);
+INSERT INTO `rezultat_sesije` VALUES (155, '68.58', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-01-02', 'Uzorci cuvani na -80°C do analize.', 33, 14, 4);
+INSERT INTO `rezultat_sesije` VALUES (156, '52.99', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-01-09', 'Temperatura uzoraka proverena pre analize.', 33, 14, 5);
+INSERT INTO `rezultat_sesije` VALUES (157, '33.52', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-09-26', 'Paralelna analiza u duplikatu.', 34, 82, 1);
+INSERT INTO `rezultat_sesije` VALUES (158, '32.26', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-10-03', 'Paralelna analiza u duplikatu.', 34, 82, 2);
+INSERT INTO `rezultat_sesije` VALUES (159, '11.11', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-10-03', NULL, 34, 82, 2);
+INSERT INTO `rezultat_sesije` VALUES (160, '73.54', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-10-10', 'Uzorci cuvani na -80°C do analize.', 34, 82, 3);
+INSERT INTO `rezultat_sesije` VALUES (161, '88.83', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-10-10', NULL, 34, 82, 3);
+INSERT INTO `rezultat_sesije` VALUES (162, '72.26', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-10-17', NULL, 34, 82, 4);
+INSERT INTO `rezultat_sesije` VALUES (163, '62.74', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-10-17', NULL, 34, 82, 4);
+INSERT INTO `rezultat_sesije` VALUES (164, '19.83', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-07-13', NULL, 35, 92, 1);
+INSERT INTO `rezultat_sesije` VALUES (165, '34.21', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-07-20', NULL, 35, 92, 2);
+INSERT INTO `rezultat_sesije` VALUES (166, '10.58', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-03-01', NULL, 36, 67, 1);
+INSERT INTO `rezultat_sesije` VALUES (167, '10.14', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-03-01', NULL, 36, 67, 1);
+INSERT INTO `rezultat_sesije` VALUES (168, '68.9', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-03-08', NULL, 36, 67, 2);
+INSERT INTO `rezultat_sesije` VALUES (169, '25.36', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-03-08', 'Paralelna analiza u duplikatu.', 36, 67, 2);
+INSERT INTO `rezultat_sesije` VALUES (170, '27.82', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-03-15', 'Merenje obavljeno na kalibriranom uredjaju.', 36, 67, 3);
+INSERT INTO `rezultat_sesije` VALUES (171, '61.03', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-03-22', 'Paralelna analiza u duplikatu.', 36, 67, 4);
+INSERT INTO `rezultat_sesije` VALUES (172, '28.08', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-03-22', 'Paralelna analiza u duplikatu.', 36, 67, 4);
+INSERT INTO `rezultat_sesije` VALUES (173, '33.34', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-03-29', NULL, 36, 67, 5);
+INSERT INTO `rezultat_sesije` VALUES (174, '88.14', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-11-30', 'Merenje obavljeno na kalibriranom uredjaju.', 37, 77, 1);
+INSERT INTO `rezultat_sesije` VALUES (175, '17.71', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-12-07', 'Analizirano u roku od 4 sata od uzimanja.', 37, 77, 2);
+INSERT INTO `rezultat_sesije` VALUES (176, '15.78', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-12-07', 'Uzorci cuvani na -80°C do analize.', 37, 77, 2);
+INSERT INTO `rezultat_sesije` VALUES (177, '53.66', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-05-26', 'Temperatura uzoraka proverena pre analize.', 38, 93, 1);
+INSERT INTO `rezultat_sesije` VALUES (178, '15.49', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-05-26', 'Temperatura uzoraka proverena pre analize.', 38, 93, 1);
+INSERT INTO `rezultat_sesije` VALUES (179, '28.99', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-06-02', NULL, 38, 93, 2);
+INSERT INTO `rezultat_sesije` VALUES (180, '93.88', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-06-09', NULL, 38, 93, 3);
+INSERT INTO `rezultat_sesije` VALUES (181, '64.39', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-06-09', NULL, 38, 93, 3);
+INSERT INTO `rezultat_sesije` VALUES (182, '99.94', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-06-16', NULL, 38, 93, 4);
+INSERT INTO `rezultat_sesije` VALUES (183, '69.85', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-06-16', 'Temperatura uzoraka proverena pre analize.', 38, 93, 4);
+INSERT INTO `rezultat_sesije` VALUES (184, '88.57', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-06-23', 'Temperatura uzoraka proverena pre analize.', 38, 93, 5);
+INSERT INTO `rezultat_sesije` VALUES (185, '51.12', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-06-23', NULL, 38, 93, 5);
+INSERT INTO `rezultat_sesije` VALUES (186, '12.31', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-02-03', 'Analizirano u roku od 4 sata od uzimanja.', 39, 34, 1);
+INSERT INTO `rezultat_sesije` VALUES (187, '43.16', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-12-19', NULL, 40, 5, 1);
+INSERT INTO `rezultat_sesije` VALUES (188, '69.41', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-12-26', NULL, 40, 5, 2);
+INSERT INTO `rezultat_sesije` VALUES (189, '11.5', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-12-26', 'Temperatura uzoraka proverena pre analize.', 40, 5, 2);
+INSERT INTO `rezultat_sesije` VALUES (190, '71.01', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-01-02', NULL, 40, 5, 3);
+INSERT INTO `rezultat_sesije` VALUES (191, '46.01', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-01-02', 'Merenje obavljeno na kalibriranom uredjaju.', 40, 5, 3);
+INSERT INTO `rezultat_sesije` VALUES (192, '48.51', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-01-09', 'Merenje obavljeno na kalibriranom uredjaju.', 40, 5, 4);
+INSERT INTO `rezultat_sesije` VALUES (193, '76.08', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-01-09', 'Uzorci cuvani na -80°C do analize.', 40, 5, 4);
+INSERT INTO `rezultat_sesije` VALUES (194, '88.28', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-01-16', 'Temperatura uzoraka proverena pre analize.', 40, 5, 5);
+INSERT INTO `rezultat_sesije` VALUES (195, '54.81', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-11-20', 'Analizirano u roku od 4 sata od uzimanja.', 41, 92, 1);
+INSERT INTO `rezultat_sesije` VALUES (196, '25.12', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-11-27', 'Merenje obavljeno na kalibriranom uredjaju.', 41, 92, 2);
+INSERT INTO `rezultat_sesije` VALUES (197, '53.39', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-11-27', 'Uzorci cuvani na -80°C do analize.', 41, 92, 2);
+INSERT INTO `rezultat_sesije` VALUES (198, '29.05', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-05-11', 'Merenje obavljeno na kalibriranom uredjaju.', 42, 65, 1);
+INSERT INTO `rezultat_sesije` VALUES (199, '49.14', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-05-18', 'Temperatura uzoraka proverena pre analize.', 42, 65, 2);
+INSERT INTO `rezultat_sesije` VALUES (200, '93.6', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-04-11', NULL, 43, 72, 1);
+INSERT INTO `rezultat_sesije` VALUES (201, '29.83', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-04-18', NULL, 43, 72, 2);
+INSERT INTO `rezultat_sesije` VALUES (202, '95.63', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-04-18', 'Merenje obavljeno na kalibriranom uredjaju.', 43, 72, 2);
+INSERT INTO `rezultat_sesije` VALUES (203, '93.04', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-04-25', NULL, 43, 72, 3);
+INSERT INTO `rezultat_sesije` VALUES (204, '81.59', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-01-14', 'Uzorci cuvani na -80°C do analize.', 44, 17, 1);
+INSERT INTO `rezultat_sesije` VALUES (205, '67.95', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-01-21', NULL, 44, 17, 2);
+INSERT INTO `rezultat_sesije` VALUES (206, '82.75', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-01-28', 'Analizirano u roku od 4 sata od uzimanja.', 44, 17, 3);
+INSERT INTO `rezultat_sesije` VALUES (207, '20.41', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-01-28', 'Merenje obavljeno na kalibriranom uredjaju.', 44, 17, 3);
+INSERT INTO `rezultat_sesije` VALUES (208, '40.62', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-02-04', 'Uzorci cuvani na -80°C do analize.', 44, 17, 4);
+INSERT INTO `rezultat_sesije` VALUES (209, '61.55', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-02-11', NULL, 44, 17, 5);
+INSERT INTO `rezultat_sesije` VALUES (210, '61.92', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-11-29', 'Analizirano u roku od 4 sata od uzimanja.', 45, 72, 1);
+INSERT INTO `rezultat_sesije` VALUES (211, '15.57', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-11-29', 'Uzorci cuvani na -80°C do analize.', 45, 72, 1);
+INSERT INTO `rezultat_sesije` VALUES (212, '98.18', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-12-06', NULL, 45, 72, 2);
+INSERT INTO `rezultat_sesije` VALUES (213, '81.77', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-12-06', 'Uzorci cuvani na -80°C do analize.', 45, 72, 2);
+INSERT INTO `rezultat_sesije` VALUES (214, '45.57', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-12-13', NULL, 45, 72, 3);
+INSERT INTO `rezultat_sesije` VALUES (215, '23.02', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-08-17', 'Uzorci cuvani na -80°C do analize.', 46, 43, 1);
+INSERT INTO `rezultat_sesije` VALUES (216, '54.98', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-08-17', 'Paralelna analiza u duplikatu.', 46, 43, 1);
+INSERT INTO `rezultat_sesije` VALUES (217, '23.13', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-03-08', 'Temperatura uzoraka proverena pre analize.', 47, 29, 1);
+INSERT INTO `rezultat_sesije` VALUES (218, '63.89', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-03-08', 'Merenje obavljeno na kalibriranom uredjaju.', 47, 29, 1);
+INSERT INTO `rezultat_sesije` VALUES (219, '99.71', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-03-15', NULL, 47, 29, 2);
+INSERT INTO `rezultat_sesije` VALUES (220, '66.79', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-03-15', NULL, 47, 29, 2);
+INSERT INTO `rezultat_sesije` VALUES (221, '73.37', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-03-22', 'Temperatura uzoraka proverena pre analize.', 47, 29, 3);
+INSERT INTO `rezultat_sesije` VALUES (222, '98.29', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-03-22', 'Paralelna analiza u duplikatu.', 47, 29, 3);
+INSERT INTO `rezultat_sesije` VALUES (223, '86.32', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-08-24', 'Temperatura uzoraka proverena pre analize.', 48, 43, 1);
+INSERT INTO `rezultat_sesije` VALUES (224, '87.1', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-02-25', NULL, 49, 60, 1);
+INSERT INTO `rezultat_sesije` VALUES (225, '98.59', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-03-04', 'Paralelna analiza u duplikatu.', 49, 60, 2);
+INSERT INTO `rezultat_sesije` VALUES (226, '99.19', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-03-04', NULL, 49, 60, 2);
+INSERT INTO `rezultat_sesije` VALUES (227, '48.02', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-03-11', NULL, 49, 60, 3);
+INSERT INTO `rezultat_sesije` VALUES (228, '78.19', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-03-11', 'Merenje obavljeno na kalibriranom uredjaju.', 49, 60, 3);
+INSERT INTO `rezultat_sesije` VALUES (229, '35.41', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-04-30', NULL, 50, 82, 1);
+INSERT INTO `rezultat_sesije` VALUES (230, '18.76', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-04-30', 'Temperatura uzoraka proverena pre analize.', 50, 82, 1);
+INSERT INTO `rezultat_sesije` VALUES (231, '51.17', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-05-07', 'Paralelna analiza u duplikatu.', 50, 82, 2);
+INSERT INTO `rezultat_sesije` VALUES (232, '49.77', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-05-07', 'Analizirano u roku od 4 sata od uzimanja.', 50, 82, 2);
+INSERT INTO `rezultat_sesije` VALUES (233, '28.88', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-05-14', 'Uzorci cuvani na -80°C do analize.', 50, 82, 3);
+INSERT INTO `rezultat_sesije` VALUES (234, '42.6', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-05-21', 'Merenje obavljeno na kalibriranom uredjaju.', 50, 82, 4);
+INSERT INTO `rezultat_sesije` VALUES (235, '43.89', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-06-08', 'Paralelna analiza u duplikatu.', 51, 25, 1);
+INSERT INTO `rezultat_sesije` VALUES (236, '18.64', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-06-15', 'Paralelna analiza u duplikatu.', 51, 25, 2);
+INSERT INTO `rezultat_sesije` VALUES (237, '20.56', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-06-22', NULL, 51, 25, 3);
+INSERT INTO `rezultat_sesije` VALUES (238, '97.27', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-06-29', NULL, 51, 25, 4);
+INSERT INTO `rezultat_sesije` VALUES (239, '32.05', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-06-29', 'Uzorci cuvani na -80°C do analize.', 51, 25, 4);
+INSERT INTO `rezultat_sesije` VALUES (240, '53.97', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-03-01', 'Paralelna analiza u duplikatu.', 52, 49, 1);
+INSERT INTO `rezultat_sesije` VALUES (241, '68.75', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-03-01', 'Merenje obavljeno na kalibriranom uredjaju.', 52, 49, 1);
+INSERT INTO `rezultat_sesije` VALUES (242, '87.83', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-03-08', NULL, 52, 49, 2);
+INSERT INTO `rezultat_sesije` VALUES (243, '34.77', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-03-08', NULL, 52, 49, 2);
+INSERT INTO `rezultat_sesije` VALUES (244, '11.04', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-03-15', 'Merenje obavljeno na kalibriranom uredjaju.', 52, 49, 3);
+INSERT INTO `rezultat_sesije` VALUES (245, '20.98', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-03-15', 'Uzorci cuvani na -80°C do analize.', 52, 49, 3);
+INSERT INTO `rezultat_sesije` VALUES (246, '62.81', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-03-22', NULL, 52, 49, 4);
+INSERT INTO `rezultat_sesije` VALUES (247, '72.43', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-12-18', 'Paralelna analiza u duplikatu.', 53, 20, 1);
+INSERT INTO `rezultat_sesije` VALUES (248, '44.55', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-12-18', NULL, 53, 20, 1);
+INSERT INTO `rezultat_sesije` VALUES (249, '61.42', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-12-25', NULL, 53, 20, 2);
+INSERT INTO `rezultat_sesije` VALUES (250, '15.71', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-12-25', 'Paralelna analiza u duplikatu.', 53, 20, 2);
+INSERT INTO `rezultat_sesije` VALUES (251, '83.15', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-01-01', NULL, 53, 20, 3);
+INSERT INTO `rezultat_sesije` VALUES (252, '60.04', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-01-01', NULL, 53, 20, 3);
+INSERT INTO `rezultat_sesije` VALUES (253, '56.7', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-11-21', 'Merenje obavljeno na kalibriranom uredjaju.', 54, 73, 1);
+INSERT INTO `rezultat_sesije` VALUES (254, '96.9', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-11-28', 'Paralelna analiza u duplikatu.', 54, 73, 2);
+INSERT INTO `rezultat_sesije` VALUES (255, '10.48', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-12-05', NULL, 54, 73, 3);
+INSERT INTO `rezultat_sesije` VALUES (256, '13.52', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-12-12', 'Uzorci cuvani na -80°C do analize.', 54, 73, 4);
+INSERT INTO `rezultat_sesije` VALUES (257, '17.9', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-12-19', 'Temperatura uzoraka proverena pre analize.', 54, 73, 5);
+INSERT INTO `rezultat_sesije` VALUES (258, '98.18', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-05-16', 'Analizirano u roku od 4 sata od uzimanja.', 55, 92, 1);
+INSERT INTO `rezultat_sesije` VALUES (259, '96.96', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-05-23', NULL, 55, 92, 2);
+INSERT INTO `rezultat_sesije` VALUES (260, '97.93', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-05-23', 'Temperatura uzoraka proverena pre analize.', 55, 92, 2);
+INSERT INTO `rezultat_sesije` VALUES (261, '37.05', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-10-13', 'Analizirano u roku od 4 sata od uzimanja.', 56, 81, 1);
+INSERT INTO `rezultat_sesije` VALUES (262, '22.59', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-10-20', NULL, 56, 81, 2);
+INSERT INTO `rezultat_sesije` VALUES (263, '57.03', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-10-20', 'Uzorci cuvani na -80°C do analize.', 56, 81, 2);
+INSERT INTO `rezultat_sesije` VALUES (264, '69.63', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-10-27', 'Uzorci cuvani na -80°C do analize.', 56, 81, 3);
+INSERT INTO `rezultat_sesije` VALUES (265, '26.92', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-11-03', 'Uzorci cuvani na -80°C do analize.', 56, 81, 4);
+INSERT INTO `rezultat_sesije` VALUES (266, '64.19', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-08-04', NULL, 57, 1, 1);
+INSERT INTO `rezultat_sesije` VALUES (267, '21.56', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-08-11', NULL, 57, 1, 2);
+INSERT INTO `rezultat_sesije` VALUES (268, '16.69', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-08-11', 'Analizirano u roku od 4 sata od uzimanja.', 57, 1, 2);
+INSERT INTO `rezultat_sesije` VALUES (269, '68.47', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-05-18', NULL, 58, 100, 1);
+INSERT INTO `rezultat_sesije` VALUES (270, '51.04', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-05-18', NULL, 58, 100, 1);
+INSERT INTO `rezultat_sesije` VALUES (271, '58.23', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-05-25', 'Analizirano u roku od 4 sata od uzimanja.', 58, 100, 2);
+INSERT INTO `rezultat_sesije` VALUES (272, '74.29', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-05-14', 'Paralelna analiza u duplikatu.', 59, 98, 1);
+INSERT INTO `rezultat_sesije` VALUES (273, '83.93', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-02-19', NULL, 60, 56, 1);
+INSERT INTO `rezultat_sesije` VALUES (274, '44.1', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-02-19', 'Uzorci cuvani na -80°C do analize.', 60, 56, 1);
+INSERT INTO `rezultat_sesije` VALUES (275, '34.31', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-02-26', 'Merenje obavljeno na kalibriranom uredjaju.', 60, 56, 2);
+INSERT INTO `rezultat_sesije` VALUES (276, '15.94', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-03-05', 'Merenje obavljeno na kalibriranom uredjaju.', 60, 56, 3);
+INSERT INTO `rezultat_sesije` VALUES (277, '42.65', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-03-05', 'Analizirano u roku od 4 sata od uzimanja.', 60, 56, 3);
+INSERT INTO `rezultat_sesije` VALUES (278, '88.19', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-03-12', 'Analizirano u roku od 4 sata od uzimanja.', 60, 56, 4);
+INSERT INTO `rezultat_sesije` VALUES (279, '18.81', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-03-19', NULL, 60, 56, 5);
+INSERT INTO `rezultat_sesije` VALUES (280, '80.44', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-02-09', 'Paralelna analiza u duplikatu.', 61, 62, 1);
+INSERT INTO `rezultat_sesije` VALUES (281, '62.99', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-02-16', 'Merenje obavljeno na kalibriranom uredjaju.', 61, 62, 2);
+INSERT INTO `rezultat_sesije` VALUES (282, '57.6', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-02-16', 'Analizirano u roku od 4 sata od uzimanja.', 61, 62, 2);
+INSERT INTO `rezultat_sesije` VALUES (283, '64.67', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-02-23', 'Paralelna analiza u duplikatu.', 61, 62, 3);
+INSERT INTO `rezultat_sesije` VALUES (284, '38.62', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-02-23', 'Paralelna analiza u duplikatu.', 61, 62, 3);
+INSERT INTO `rezultat_sesije` VALUES (285, '82.54', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-03-02', NULL, 61, 62, 4);
+INSERT INTO `rezultat_sesije` VALUES (286, '52.91', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-03-02', 'Analizirano u roku od 4 sata od uzimanja.', 61, 62, 4);
+INSERT INTO `rezultat_sesije` VALUES (287, '71.79', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-03-09', 'Paralelna analiza u duplikatu.', 61, 62, 5);
+INSERT INTO `rezultat_sesije` VALUES (288, '22.84', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-01-16', 'Analizirano u roku od 4 sata od uzimanja.', 62, 26, 1);
+INSERT INTO `rezultat_sesije` VALUES (289, '92.65', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-01-23', NULL, 62, 26, 2);
+INSERT INTO `rezultat_sesije` VALUES (290, '71.03', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-01-30', NULL, 62, 26, 3);
+INSERT INTO `rezultat_sesije` VALUES (291, '49.5', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-02-06', NULL, 62, 26, 4);
+INSERT INTO `rezultat_sesije` VALUES (292, '34.82', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-01-20', 'Uzorci cuvani na -80°C do analize.', 63, 42, 1);
+INSERT INTO `rezultat_sesije` VALUES (293, '37.46', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-01-20', 'Analizirano u roku od 4 sata od uzimanja.', 63, 42, 1);
+INSERT INTO `rezultat_sesije` VALUES (294, '79.34', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-01-27', 'Merenje obavljeno na kalibriranom uredjaju.', 63, 42, 2);
+INSERT INTO `rezultat_sesije` VALUES (295, '16.9', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-01-27', 'Merenje obavljeno na kalibriranom uredjaju.', 63, 42, 2);
+INSERT INTO `rezultat_sesije` VALUES (296, '61.77', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-02-03', 'Analizirano u roku od 4 sata od uzimanja.', 63, 42, 3);
+INSERT INTO `rezultat_sesije` VALUES (297, '82.74', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-08-21', NULL, 64, 1, 1);
+INSERT INTO `rezultat_sesije` VALUES (298, '70.93', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-08-21', 'Paralelna analiza u duplikatu.', 64, 1, 1);
+INSERT INTO `rezultat_sesije` VALUES (299, '54.8', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-08-28', 'Merenje obavljeno na kalibriranom uredjaju.', 64, 1, 2);
+INSERT INTO `rezultat_sesije` VALUES (300, '46.49', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-08-28', 'Uzorci cuvani na -80°C do analize.', 64, 1, 2);
+INSERT INTO `rezultat_sesije` VALUES (301, '74.27', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-04-17', NULL, 65, 45, 1);
+INSERT INTO `rezultat_sesije` VALUES (302, '99.47', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-04-24', 'Temperatura uzoraka proverena pre analize.', 65, 45, 2);
+INSERT INTO `rezultat_sesije` VALUES (303, '96.81', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-05-01', 'Uzorci cuvani na -80°C do analize.', 65, 45, 3);
+INSERT INTO `rezultat_sesije` VALUES (304, '25.73', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-05-01', 'Paralelna analiza u duplikatu.', 65, 45, 3);
+INSERT INTO `rezultat_sesije` VALUES (305, '95.71', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-06-22', NULL, 66, 65, 1);
+INSERT INTO `rezultat_sesije` VALUES (306, '44.11', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-06-22', 'Merenje obavljeno na kalibriranom uredjaju.', 66, 65, 1);
+INSERT INTO `rezultat_sesije` VALUES (307, '92.25', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-06-29', 'Merenje obavljeno na kalibriranom uredjaju.', 66, 65, 2);
+INSERT INTO `rezultat_sesije` VALUES (308, '36.1', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-06-29', 'Analizirano u roku od 4 sata od uzimanja.', 66, 65, 2);
+INSERT INTO `rezultat_sesije` VALUES (309, '29.17', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-04-13', NULL, 67, 6, 1);
+INSERT INTO `rezultat_sesije` VALUES (310, '29.57', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-04-13', 'Temperatura uzoraka proverena pre analize.', 67, 6, 1);
+INSERT INTO `rezultat_sesije` VALUES (311, '90.32', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-04-20', 'Temperatura uzoraka proverena pre analize.', 67, 6, 2);
+INSERT INTO `rezultat_sesije` VALUES (312, '42.01', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-04-20', NULL, 67, 6, 2);
+INSERT INTO `rezultat_sesije` VALUES (313, '36.85', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-04-27', 'Temperatura uzoraka proverena pre analize.', 67, 6, 3);
+INSERT INTO `rezultat_sesije` VALUES (314, '41.47', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-04-27', 'Paralelna analiza u duplikatu.', 67, 6, 3);
+INSERT INTO `rezultat_sesije` VALUES (315, '41.9', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-05-04', NULL, 67, 6, 4);
+INSERT INTO `rezultat_sesije` VALUES (316, '54.28', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-05-04', 'Paralelna analiza u duplikatu.', 67, 6, 4);
+INSERT INTO `rezultat_sesije` VALUES (317, '21.14', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-05-11', 'Temperatura uzoraka proverena pre analize.', 67, 6, 5);
+INSERT INTO `rezultat_sesije` VALUES (318, '24.01', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-05-11', 'Analizirano u roku od 4 sata od uzimanja.', 67, 6, 5);
+INSERT INTO `rezultat_sesije` VALUES (319, '52.36', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-03-22', 'Analizirano u roku od 4 sata od uzimanja.', 68, 67, 1);
+INSERT INTO `rezultat_sesije` VALUES (320, '48.55', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-03-29', 'Analizirano u roku od 4 sata od uzimanja.', 68, 67, 2);
+INSERT INTO `rezultat_sesije` VALUES (321, '19.78', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-03-29', NULL, 68, 67, 2);
+INSERT INTO `rezultat_sesije` VALUES (322, '22.59', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-04-05', NULL, 68, 67, 3);
+INSERT INTO `rezultat_sesije` VALUES (323, '42.33', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-04-12', 'Uzorci cuvani na -80°C do analize.', 68, 67, 4);
+INSERT INTO `rezultat_sesije` VALUES (324, '27.06', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-04-19', 'Paralelna analiza u duplikatu.', 68, 67, 5);
+INSERT INTO `rezultat_sesije` VALUES (325, '47.89', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-05-18', 'Temperatura uzoraka proverena pre analize.', 69, 88, 1);
+INSERT INTO `rezultat_sesije` VALUES (326, '24.43', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-05-18', NULL, 69, 88, 1);
+INSERT INTO `rezultat_sesije` VALUES (327, '20.69', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-05-25', NULL, 69, 88, 2);
+INSERT INTO `rezultat_sesije` VALUES (328, '81.98', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-05-25', 'Paralelna analiza u duplikatu.', 69, 88, 2);
+INSERT INTO `rezultat_sesije` VALUES (329, '77.59', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-06-01', NULL, 69, 88, 3);
+INSERT INTO `rezultat_sesije` VALUES (330, '21.83', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-06-01', 'Temperatura uzoraka proverena pre analize.', 69, 88, 3);
+INSERT INTO `rezultat_sesije` VALUES (331, '24.0', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-04-12', 'Temperatura uzoraka proverena pre analize.', 70, 97, 1);
+INSERT INTO `rezultat_sesije` VALUES (332, '14.68', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-01-16', NULL, 71, 3, 1);
+INSERT INTO `rezultat_sesije` VALUES (333, '49.09', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-08-28', 'Analizirano u roku od 4 sata od uzimanja.', 72, 28, 1);
+INSERT INTO `rezultat_sesije` VALUES (334, '17.43', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-12-31', 'Uzorci cuvani na -80°C do analize.', 73, 22, 1);
+INSERT INTO `rezultat_sesije` VALUES (335, '65.58', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-12-31', 'Paralelna analiza u duplikatu.', 73, 22, 1);
+INSERT INTO `rezultat_sesije` VALUES (336, '35.3', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-01-07', 'Analizirano u roku od 4 sata od uzimanja.', 73, 22, 2);
+INSERT INTO `rezultat_sesije` VALUES (337, '69.96', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-01-14', 'Uzorci cuvani na -80°C do analize.', 73, 22, 3);
+INSERT INTO `rezultat_sesije` VALUES (338, '73.57', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-01-21', 'Paralelna analiza u duplikatu.', 73, 22, 4);
+INSERT INTO `rezultat_sesije` VALUES (339, '26.98', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-01-21', 'Paralelna analiza u duplikatu.', 73, 22, 4);
+INSERT INTO `rezultat_sesije` VALUES (340, '20.84', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-01-28', 'Temperatura uzoraka proverena pre analize.', 73, 22, 5);
+INSERT INTO `rezultat_sesije` VALUES (341, '99.13', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-03-01', NULL, 74, 5, 1);
+INSERT INTO `rezultat_sesije` VALUES (342, '11.59', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-03-01', 'Merenje obavljeno na kalibriranom uredjaju.', 74, 5, 1);
+INSERT INTO `rezultat_sesije` VALUES (343, '44.23', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-03-08', 'Analizirano u roku od 4 sata od uzimanja.', 74, 5, 2);
+INSERT INTO `rezultat_sesije` VALUES (344, '29.96', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-03-15', NULL, 74, 5, 3);
+INSERT INTO `rezultat_sesije` VALUES (345, '55.88', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-03-22', 'Temperatura uzoraka proverena pre analize.', 74, 5, 4);
+INSERT INTO `rezultat_sesije` VALUES (346, '19.9', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-03-29', 'Analizirano u roku od 4 sata od uzimanja.', 74, 5, 5);
+INSERT INTO `rezultat_sesije` VALUES (347, '94.86', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-03-29', NULL, 74, 5, 5);
+INSERT INTO `rezultat_sesije` VALUES (348, '38.78', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-11-10', 'Paralelna analiza u duplikatu.', 75, 80, 1);
+INSERT INTO `rezultat_sesije` VALUES (349, '10.05', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-11-17', NULL, 75, 80, 2);
+INSERT INTO `rezultat_sesije` VALUES (350, '35.68', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-11-24', 'Merenje obavljeno na kalibriranom uredjaju.', 75, 80, 3);
+INSERT INTO `rezultat_sesije` VALUES (351, '26.63', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-12-09', NULL, 76, 84, 1);
+INSERT INTO `rezultat_sesije` VALUES (352, '40.08', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-12-09', 'Merenje obavljeno na kalibriranom uredjaju.', 76, 84, 1);
+INSERT INTO `rezultat_sesije` VALUES (353, '71.46', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-12-16', NULL, 76, 84, 2);
+INSERT INTO `rezultat_sesije` VALUES (354, '76.71', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-12-23', NULL, 76, 84, 3);
+INSERT INTO `rezultat_sesije` VALUES (355, '31.44', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-12-23', 'Uzorci cuvani na -80°C do analize.', 76, 84, 3);
+INSERT INTO `rezultat_sesije` VALUES (356, '17.85', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-05-08', 'Paralelna analiza u duplikatu.', 77, 54, 1);
+INSERT INTO `rezultat_sesije` VALUES (357, '66.65', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-05-08', 'Merenje obavljeno na kalibriranom uredjaju.', 77, 54, 1);
+INSERT INTO `rezultat_sesije` VALUES (358, '62.78', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-07-31', 'Uzorci cuvani na -80°C do analize.', 78, 33, 1);
+INSERT INTO `rezultat_sesije` VALUES (359, '73.41', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-08-07', 'Merenje obavljeno na kalibriranom uredjaju.', 78, 33, 2);
+INSERT INTO `rezultat_sesije` VALUES (360, '37.13', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-08-14', 'Uzorci cuvani na -80°C do analize.', 78, 33, 3);
+INSERT INTO `rezultat_sesije` VALUES (361, '58.01', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-08-14', 'Temperatura uzoraka proverena pre analize.', 78, 33, 3);
+INSERT INTO `rezultat_sesije` VALUES (362, '27.25', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-08-21', 'Analizirano u roku od 4 sata od uzimanja.', 78, 33, 4);
+INSERT INTO `rezultat_sesije` VALUES (363, '90.53', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-11-06', 'Merenje obavljeno na kalibriranom uredjaju.', 79, 88, 1);
+INSERT INTO `rezultat_sesije` VALUES (364, '91.97', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-11-06', NULL, 79, 88, 1);
+INSERT INTO `rezultat_sesije` VALUES (365, '57.13', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-11-13', 'Temperatura uzoraka proverena pre analize.', 79, 88, 2);
+INSERT INTO `rezultat_sesije` VALUES (366, '25.02', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-11-13', 'Paralelna analiza u duplikatu.', 79, 88, 2);
+INSERT INTO `rezultat_sesije` VALUES (367, '14.09', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-11-20', 'Temperatura uzoraka proverena pre analize.', 79, 88, 3);
+INSERT INTO `rezultat_sesije` VALUES (368, '81.49', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-11-20', 'Uzorci cuvani na -80°C do analize.', 79, 88, 3);
+INSERT INTO `rezultat_sesije` VALUES (369, '54.55', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-10-01', 'Merenje obavljeno na kalibriranom uredjaju.', 80, 85, 1);
+INSERT INTO `rezultat_sesije` VALUES (370, '24.89', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-10-01', NULL, 80, 85, 1);
+INSERT INTO `rezultat_sesije` VALUES (371, '46.07', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-10-08', 'Uzorci cuvani na -80°C do analize.', 80, 85, 2);
+INSERT INTO `rezultat_sesije` VALUES (372, '26.56', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-10-08', 'Uzorci cuvani na -80°C do analize.', 80, 85, 2);
+INSERT INTO `rezultat_sesije` VALUES (373, '89.12', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-10-15', NULL, 80, 85, 3);
+INSERT INTO `rezultat_sesije` VALUES (374, '37.3', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-10-22', 'Analizirano u roku od 4 sata od uzimanja.', 80, 85, 4);
+INSERT INTO `rezultat_sesije` VALUES (375, '73.74', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-10-22', 'Merenje obavljeno na kalibriranom uredjaju.', 80, 85, 4);
+INSERT INTO `rezultat_sesije` VALUES (376, '30.15', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-10-29', 'Uzorci cuvani na -80°C do analize.', 80, 85, 5);
+INSERT INTO `rezultat_sesije` VALUES (377, '13.52', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-05-01', 'Analizirano u roku od 4 sata od uzimanja.', 81, 90, 1);
+INSERT INTO `rezultat_sesije` VALUES (378, '93.44', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2024-05-01', 'Temperatura uzoraka proverena pre analize.', 81, 90, 1);
+INSERT INTO `rezultat_sesije` VALUES (379, '99.05', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-05-08', 'Merenje obavljeno na kalibriranom uredjaju.', 81, 90, 2);
+INSERT INTO `rezultat_sesije` VALUES (380, '68.37', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-05-15', NULL, 81, 90, 3);
+INSERT INTO `rezultat_sesije` VALUES (381, '17.49', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-10-18', 'Analizirano u roku od 4 sata od uzimanja.', 82, 14, 1);
+INSERT INTO `rezultat_sesije` VALUES (382, '74.98', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-10-18', 'Analizirano u roku od 4 sata od uzimanja.', 82, 14, 1);
+INSERT INTO `rezultat_sesije` VALUES (383, '98.66', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-10-25', 'Temperatura uzoraka proverena pre analize.', 82, 14, 2);
+INSERT INTO `rezultat_sesije` VALUES (384, '84.15', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-10-25', 'Analizirano u roku od 4 sata od uzimanja.', 82, 14, 2);
+INSERT INTO `rezultat_sesije` VALUES (385, '33.04', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-11-01', 'Merenje obavljeno na kalibriranom uredjaju.', 82, 14, 3);
+INSERT INTO `rezultat_sesije` VALUES (386, '95.1', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-11-08', 'Uzorci cuvani na -80°C do analize.', 82, 14, 4);
+INSERT INTO `rezultat_sesije` VALUES (387, '83.51', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-11-08', NULL, 82, 14, 4);
+INSERT INTO `rezultat_sesije` VALUES (388, '28.35', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-11-15', NULL, 82, 14, 5);
+INSERT INTO `rezultat_sesije` VALUES (389, '24.01', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-11-15', NULL, 82, 14, 5);
+INSERT INTO `rezultat_sesije` VALUES (390, '23.35', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-09-17', 'Merenje obavljeno na kalibriranom uredjaju.', 83, 14, 1);
+INSERT INTO `rezultat_sesije` VALUES (391, '54.63', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-09-17', 'Paralelna analiza u duplikatu.', 83, 14, 1);
+INSERT INTO `rezultat_sesije` VALUES (392, '27.0', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-09-24', 'Paralelna analiza u duplikatu.', 83, 14, 2);
+INSERT INTO `rezultat_sesije` VALUES (393, '11.89', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-10-01', 'Paralelna analiza u duplikatu.', 83, 14, 3);
+INSERT INTO `rezultat_sesije` VALUES (394, '83.57', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-10-01', 'Uzorci cuvani na -80°C do analize.', 83, 14, 3);
+INSERT INTO `rezultat_sesije` VALUES (395, '22.92', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-10-08', 'Uzorci cuvani na -80°C do analize.', 83, 14, 4);
+INSERT INTO `rezultat_sesije` VALUES (396, '91.81', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-10-15', 'Merenje obavljeno na kalibriranom uredjaju.', 83, 14, 5);
+INSERT INTO `rezultat_sesije` VALUES (397, '75.18', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-10-15', 'Temperatura uzoraka proverena pre analize.', 83, 14, 5);
+INSERT INTO `rezultat_sesije` VALUES (398, '44.0', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-01-03', 'Merenje obavljeno na kalibriranom uredjaju.', 84, 100, 1);
+INSERT INTO `rezultat_sesije` VALUES (399, '78.7', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-01-10', 'Temperatura uzoraka proverena pre analize.', 84, 100, 2);
+INSERT INTO `rezultat_sesije` VALUES (400, '32.35', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-02-11', 'Analizirano u roku od 4 sata od uzimanja.', 85, 53, 1);
+INSERT INTO `rezultat_sesije` VALUES (401, '94.46', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-02-18', 'Temperatura uzoraka proverena pre analize.', 85, 53, 2);
+INSERT INTO `rezultat_sesije` VALUES (402, '96.18', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-02-25', NULL, 85, 53, 3);
+INSERT INTO `rezultat_sesije` VALUES (403, '28.21', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-03-04', NULL, 85, 53, 4);
+INSERT INTO `rezultat_sesije` VALUES (404, '37.66', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-12-06', 'Paralelna analiza u duplikatu.', 86, 64, 1);
+INSERT INTO `rezultat_sesije` VALUES (405, '15.03', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-04-25', 'Analizirano u roku od 4 sata od uzimanja.', 87, 1, 1);
+INSERT INTO `rezultat_sesije` VALUES (406, '11.91', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-05-02', 'Merenje obavljeno na kalibriranom uredjaju.', 87, 1, 2);
+INSERT INTO `rezultat_sesije` VALUES (407, '19.23', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-06-03', 'Paralelna analiza u duplikatu.', 88, 74, 1);
+INSERT INTO `rezultat_sesije` VALUES (408, '10.11', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-06-03', 'Temperatura uzoraka proverena pre analize.', 88, 74, 1);
+INSERT INTO `rezultat_sesije` VALUES (409, '48.44', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-06-10', NULL, 88, 74, 2);
+INSERT INTO `rezultat_sesije` VALUES (410, '30.33', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-06-17', NULL, 88, 74, 3);
+INSERT INTO `rezultat_sesije` VALUES (411, '71.8', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-06-17', 'Merenje obavljeno na kalibriranom uredjaju.', 88, 74, 3);
+INSERT INTO `rezultat_sesije` VALUES (412, '25.26', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-06-24', 'Uzorci cuvani na -80°C do analize.', 88, 74, 4);
+INSERT INTO `rezultat_sesije` VALUES (413, '19.16', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-06-24', NULL, 88, 74, 4);
+INSERT INTO `rezultat_sesije` VALUES (414, '65.41', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-07-01', NULL, 88, 74, 5);
+INSERT INTO `rezultat_sesije` VALUES (415, '90.59', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-01-12', 'Paralelna analiza u duplikatu.', 89, 100, 1);
+INSERT INTO `rezultat_sesije` VALUES (416, '48.57', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-01-19', 'Paralelna analiza u duplikatu.', 89, 100, 2);
+INSERT INTO `rezultat_sesije` VALUES (417, '23.52', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-04-14', 'Analizirano u roku od 4 sata od uzimanja.', 90, 13, 1);
+INSERT INTO `rezultat_sesije` VALUES (418, '66.22', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-04-14', NULL, 90, 13, 1);
+INSERT INTO `rezultat_sesije` VALUES (419, '34.4', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-04-14', NULL, 91, 34, 1);
+INSERT INTO `rezultat_sesije` VALUES (420, '82.96', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-01-05', 'Merenje obavljeno na kalibriranom uredjaju.', 92, 23, 1);
+INSERT INTO `rezultat_sesije` VALUES (421, '80.99', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-01-05', 'Paralelna analiza u duplikatu.', 92, 23, 1);
+INSERT INTO `rezultat_sesije` VALUES (422, '23.3', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-01-12', NULL, 92, 23, 2);
+INSERT INTO `rezultat_sesije` VALUES (423, '83.31', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-01-12', NULL, 92, 23, 2);
+INSERT INTO `rezultat_sesije` VALUES (424, '23.02', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-01-19', 'Paralelna analiza u duplikatu.', 92, 23, 3);
+INSERT INTO `rezultat_sesije` VALUES (425, '26.37', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-01-19', NULL, 92, 23, 3);
+INSERT INTO `rezultat_sesije` VALUES (426, '54.47', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-01-28', NULL, 93, 87, 1);
+INSERT INTO `rezultat_sesije` VALUES (427, '64.15', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-01-28', NULL, 93, 87, 1);
+INSERT INTO `rezultat_sesije` VALUES (428, '82.18', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-02-04', 'Uzorci cuvani na -80°C do analize.', 93, 87, 2);
+INSERT INTO `rezultat_sesije` VALUES (429, '47.68', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-02-11', NULL, 93, 87, 3);
+INSERT INTO `rezultat_sesije` VALUES (430, '57.92', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-02-11', NULL, 93, 87, 3);
+INSERT INTO `rezultat_sesije` VALUES (431, '62.28', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-01-11', 'Uzorci cuvani na -80°C do analize.', 94, 13, 1);
+INSERT INTO `rezultat_sesije` VALUES (432, '31.17', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-12-04', 'Uzorci cuvani na -80°C do analize.', 95, 18, 1);
+INSERT INTO `rezultat_sesije` VALUES (433, '42.61', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-12-11', 'Paralelna analiza u duplikatu.', 95, 18, 2);
+INSERT INTO `rezultat_sesije` VALUES (434, '15.36', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-06-19', NULL, 96, 57, 1);
+INSERT INTO `rezultat_sesije` VALUES (435, '36.52', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-07-08', NULL, 97, 12, 1);
+INSERT INTO `rezultat_sesije` VALUES (436, '28.96', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-07-15', 'Temperatura uzoraka proverena pre analize.', 97, 12, 2);
+INSERT INTO `rezultat_sesije` VALUES (437, '20.55', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-10-07', 'Paralelna analiza u duplikatu.', 98, 52, 1);
+INSERT INTO `rezultat_sesije` VALUES (438, '75.97', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-10-14', NULL, 98, 52, 2);
+INSERT INTO `rezultat_sesije` VALUES (439, '43.45', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-10-14', 'Merenje obavljeno na kalibriranom uredjaju.', 98, 52, 2);
+INSERT INTO `rezultat_sesije` VALUES (440, '52.91', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-10-21', 'Paralelna analiza u duplikatu.', 98, 52, 3);
+INSERT INTO `rezultat_sesije` VALUES (441, '23.22', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-10-28', 'Merenje obavljeno na kalibriranom uredjaju.', 98, 52, 4);
+INSERT INTO `rezultat_sesije` VALUES (442, '16.94', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-03-31', NULL, 99, 50, 1);
+INSERT INTO `rezultat_sesije` VALUES (443, '78.88', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-04-07', 'Paralelna analiza u duplikatu.', 99, 50, 2);
+INSERT INTO `rezultat_sesije` VALUES (444, '52.31', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-05-17', NULL, 100, 84, 1);
+INSERT INTO `rezultat_sesije` VALUES (445, '49.95', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-05-17', 'Temperatura uzoraka proverena pre analize.', 100, 84, 1);
+INSERT INTO `rezultat_sesije` VALUES (446, '20.01', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-05-24', 'Temperatura uzoraka proverena pre analize.', 100, 84, 2);
+INSERT INTO `rezultat_sesije` VALUES (447, '64.37', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-05-24', 'Paralelna analiza u duplikatu.', 100, 84, 2);
+INSERT INTO `rezultat_sesije` VALUES (448, '45.67', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-05-31', NULL, 100, 84, 3);
+INSERT INTO `rezultat_sesije` VALUES (449, '92.71', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-04-18', 'Analizirano u roku od 4 sata od uzimanja.', 101, 93, 1);
+INSERT INTO `rezultat_sesije` VALUES (450, '73.83', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-04-18', 'Paralelna analiza u duplikatu.', 101, 93, 1);
+INSERT INTO `rezultat_sesije` VALUES (451, '97.57', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-04-25', NULL, 101, 93, 2);
+INSERT INTO `rezultat_sesije` VALUES (452, '98.0', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-04-25', 'Uzorci cuvani na -80°C do analize.', 101, 93, 2);
+INSERT INTO `rezultat_sesije` VALUES (453, '65.71', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-05-02', NULL, 101, 93, 3);
+INSERT INTO `rezultat_sesije` VALUES (454, '26.53', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-05-02', 'Merenje obavljeno na kalibriranom uredjaju.', 101, 93, 3);
+INSERT INTO `rezultat_sesije` VALUES (455, '52.96', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-05-09', NULL, 101, 93, 4);
+INSERT INTO `rezultat_sesije` VALUES (456, '84.44', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-05-09', 'Temperatura uzoraka proverena pre analize.', 101, 93, 4);
+INSERT INTO `rezultat_sesije` VALUES (457, '68.19', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-05-16', 'Analizirano u roku od 4 sata od uzimanja.', 101, 93, 5);
+INSERT INTO `rezultat_sesije` VALUES (458, '19.75', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-05-16', NULL, 101, 93, 5);
+INSERT INTO `rezultat_sesije` VALUES (459, '12.52', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-07-06', 'Paralelna analiza u duplikatu.', 102, 76, 1);
+INSERT INTO `rezultat_sesije` VALUES (460, '58.74', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-07-06', 'Uzorci cuvani na -80°C do analize.', 102, 76, 1);
+INSERT INTO `rezultat_sesije` VALUES (461, '78.08', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-07-13', 'Uzorci cuvani na -80°C do analize.', 102, 76, 2);
+INSERT INTO `rezultat_sesije` VALUES (462, '67.45', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-09-20', 'Uzorci cuvani na -80°C do analize.', 103, 49, 1);
+INSERT INTO `rezultat_sesije` VALUES (463, '17.65', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-09-27', 'Temperatura uzoraka proverena pre analize.', 103, 49, 2);
+INSERT INTO `rezultat_sesije` VALUES (464, '60.73', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-09-27', 'Temperatura uzoraka proverena pre analize.', 103, 49, 2);
+INSERT INTO `rezultat_sesije` VALUES (465, '38.31', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-10-04', 'Temperatura uzoraka proverena pre analize.', 103, 49, 3);
+INSERT INTO `rezultat_sesije` VALUES (466, '77.64', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-10-11', 'Uzorci cuvani na -80°C do analize.', 103, 49, 4);
+INSERT INTO `rezultat_sesije` VALUES (467, '38.3', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-10-11', NULL, 103, 49, 4);
+INSERT INTO `rezultat_sesije` VALUES (468, '73.23', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-05-11', NULL, 104, 88, 1);
+INSERT INTO `rezultat_sesije` VALUES (469, '90.68', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-05-18', 'Merenje obavljeno na kalibriranom uredjaju.', 104, 88, 2);
+INSERT INTO `rezultat_sesije` VALUES (470, '55.19', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-05-18', 'Temperatura uzoraka proverena pre analize.', 104, 88, 2);
+INSERT INTO `rezultat_sesije` VALUES (471, '52.92', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-05-25', 'Analizirano u roku od 4 sata od uzimanja.', 104, 88, 3);
+INSERT INTO `rezultat_sesije` VALUES (472, '24.51', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-05-25', NULL, 104, 88, 3);
+INSERT INTO `rezultat_sesije` VALUES (473, '89.66', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-03-29', 'Uzorci cuvani na -80°C do analize.', 105, 63, 1);
+INSERT INTO `rezultat_sesije` VALUES (474, '82.66', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-04-05', 'Paralelna analiza u duplikatu.', 105, 63, 2);
+INSERT INTO `rezultat_sesije` VALUES (475, '99.4', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-04-12', NULL, 105, 63, 3);
+INSERT INTO `rezultat_sesije` VALUES (476, '80.67', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-04-19', 'Analizirano u roku od 4 sata od uzimanja.', 105, 63, 4);
+INSERT INTO `rezultat_sesije` VALUES (477, '42.42', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-04-19', 'Temperatura uzoraka proverena pre analize.', 105, 63, 4);
+INSERT INTO `rezultat_sesije` VALUES (478, '31.52', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-04-26', 'Merenje obavljeno na kalibriranom uredjaju.', 105, 63, 5);
+INSERT INTO `rezultat_sesije` VALUES (479, '96.21', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-04-26', NULL, 105, 63, 5);
+INSERT INTO `rezultat_sesije` VALUES (480, '82.42', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-01-14', 'Analizirano u roku od 4 sata od uzimanja.', 106, 9, 1);
+INSERT INTO `rezultat_sesije` VALUES (481, '54.9', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-11-18', NULL, 107, 87, 1);
+INSERT INTO `rezultat_sesije` VALUES (482, '94.06', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-11-25', 'Merenje obavljeno na kalibriranom uredjaju.', 107, 87, 2);
+INSERT INTO `rezultat_sesije` VALUES (483, '61.88', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-12-02', 'Merenje obavljeno na kalibriranom uredjaju.', 107, 87, 3);
+INSERT INTO `rezultat_sesije` VALUES (484, '16.4', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-12-02', NULL, 107, 87, 3);
+INSERT INTO `rezultat_sesije` VALUES (485, '98.74', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-03-21', NULL, 108, 44, 1);
+INSERT INTO `rezultat_sesije` VALUES (486, '68.52', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-03-21', 'Merenje obavljeno na kalibriranom uredjaju.', 108, 44, 1);
+INSERT INTO `rezultat_sesije` VALUES (487, '13.56', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-03-28', NULL, 108, 44, 2);
+INSERT INTO `rezultat_sesije` VALUES (488, '46.81', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-03-28', 'Paralelna analiza u duplikatu.', 108, 44, 2);
+INSERT INTO `rezultat_sesije` VALUES (489, '43.0', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-12-22', NULL, 109, 94, 1);
+INSERT INTO `rezultat_sesije` VALUES (490, '43.63', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-12-22', NULL, 109, 94, 1);
+INSERT INTO `rezultat_sesije` VALUES (491, '33.65', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-12-29', 'Temperatura uzoraka proverena pre analize.', 109, 94, 2);
+INSERT INTO `rezultat_sesije` VALUES (492, '65.85', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-12-29', 'Temperatura uzoraka proverena pre analize.', 109, 94, 2);
+INSERT INTO `rezultat_sesije` VALUES (493, '72.97', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-01-05', 'Temperatura uzoraka proverena pre analize.', 109, 94, 3);
+INSERT INTO `rezultat_sesije` VALUES (494, '86.77', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-01-12', NULL, 109, 94, 4);
+INSERT INTO `rezultat_sesije` VALUES (495, '61.31', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-01-19', 'Uzorci cuvani na -80°C do analize.', 109, 94, 5);
+INSERT INTO `rezultat_sesije` VALUES (496, '88.67', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-06-03', 'Merenje obavljeno na kalibriranom uredjaju.', 110, 87, 1);
+INSERT INTO `rezultat_sesije` VALUES (497, '41.4', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-06-03', NULL, 110, 87, 1);
+INSERT INTO `rezultat_sesije` VALUES (498, '17.72', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-06-10', 'Merenje obavljeno na kalibriranom uredjaju.', 110, 87, 2);
+INSERT INTO `rezultat_sesije` VALUES (499, '79.13', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-06-17', NULL, 110, 87, 3);
+INSERT INTO `rezultat_sesije` VALUES (500, '39.58', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-06-17', NULL, 110, 87, 3);
+INSERT INTO `rezultat_sesije` VALUES (501, '29.14', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-01-13', NULL, 111, 72, 1);
+INSERT INTO `rezultat_sesije` VALUES (502, '20.29', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-01-13', 'Temperatura uzoraka proverena pre analize.', 111, 72, 1);
+INSERT INTO `rezultat_sesije` VALUES (503, '95.36', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-01-20', 'Uzorci cuvani na -80°C do analize.', 111, 72, 2);
+INSERT INTO `rezultat_sesije` VALUES (504, '61.13', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-01-27', NULL, 111, 72, 3);
+INSERT INTO `rezultat_sesije` VALUES (505, '15.62', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-01-27', NULL, 111, 72, 3);
+INSERT INTO `rezultat_sesije` VALUES (506, '29.21', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-05-23', 'Temperatura uzoraka proverena pre analize.', 112, 21, 1);
+INSERT INTO `rezultat_sesije` VALUES (507, '95.73', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-05-23', NULL, 112, 21, 1);
+INSERT INTO `rezultat_sesije` VALUES (508, '32.68', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-11-26', 'Merenje obavljeno na kalibriranom uredjaju.', 113, 22, 1);
+INSERT INTO `rezultat_sesije` VALUES (509, '22.75', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-11-26', NULL, 113, 22, 1);
+INSERT INTO `rezultat_sesije` VALUES (510, '36.85', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-12-03', NULL, 113, 22, 2);
+INSERT INTO `rezultat_sesije` VALUES (511, '57.22', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-12-10', 'Analizirano u roku od 4 sata od uzimanja.', 113, 22, 3);
+INSERT INTO `rezultat_sesije` VALUES (512, '26.57', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-12-10', 'Merenje obavljeno na kalibriranom uredjaju.', 113, 22, 3);
+INSERT INTO `rezultat_sesije` VALUES (513, '40.78', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-12-17', 'Paralelna analiza u duplikatu.', 113, 22, 4);
+INSERT INTO `rezultat_sesije` VALUES (514, '27.87', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-12-17', NULL, 113, 22, 4);
+INSERT INTO `rezultat_sesije` VALUES (515, '58.19', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-12-24', NULL, 113, 22, 5);
+INSERT INTO `rezultat_sesije` VALUES (516, '41.92', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-12-24', NULL, 113, 22, 5);
+INSERT INTO `rezultat_sesije` VALUES (517, '60.48', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-06-05', 'Uzorci cuvani na -80°C do analize.', 114, 43, 1);
+INSERT INTO `rezultat_sesije` VALUES (518, '75.04', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-02-18', 'Paralelna analiza u duplikatu.', 115, 71, 1);
+INSERT INTO `rezultat_sesije` VALUES (519, '69.76', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-02-25', NULL, 115, 71, 2);
+INSERT INTO `rezultat_sesije` VALUES (520, '11.28', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-02-25', 'Paralelna analiza u duplikatu.', 115, 71, 2);
+INSERT INTO `rezultat_sesije` VALUES (521, '87.78', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-03-04', NULL, 115, 71, 3);
+INSERT INTO `rezultat_sesije` VALUES (522, '33.65', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-03-04', 'Temperatura uzoraka proverena pre analize.', 115, 71, 3);
+INSERT INTO `rezultat_sesije` VALUES (523, '94.89', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-04-01', NULL, 116, 31, 1);
+INSERT INTO `rezultat_sesije` VALUES (524, '67.5', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-04-01', 'Merenje obavljeno na kalibriranom uredjaju.', 116, 31, 1);
+INSERT INTO `rezultat_sesije` VALUES (525, '29.67', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-04-08', NULL, 116, 31, 2);
+INSERT INTO `rezultat_sesije` VALUES (526, '64.08', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-05-28', NULL, 117, 74, 1);
+INSERT INTO `rezultat_sesije` VALUES (527, '95.7', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-06-04', 'Temperatura uzoraka proverena pre analize.', 117, 74, 2);
+INSERT INTO `rezultat_sesije` VALUES (528, '83.23', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-06-11', 'Analizirano u roku od 4 sata od uzimanja.', 117, 74, 3);
+INSERT INTO `rezultat_sesije` VALUES (529, '90.69', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-06-11', 'Merenje obavljeno na kalibriranom uredjaju.', 117, 74, 3);
+INSERT INTO `rezultat_sesije` VALUES (530, '68.4', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-06-18', NULL, 117, 74, 4);
+INSERT INTO `rezultat_sesije` VALUES (531, '46.93', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-06-18', NULL, 117, 74, 4);
+INSERT INTO `rezultat_sesije` VALUES (532, '20.2', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-06-25', NULL, 117, 74, 5);
+INSERT INTO `rezultat_sesije` VALUES (533, '48.55', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-06-25', 'Paralelna analiza u duplikatu.', 117, 74, 5);
+INSERT INTO `rezultat_sesije` VALUES (534, '44.34', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-05-26', NULL, 118, 58, 1);
+INSERT INTO `rezultat_sesije` VALUES (535, '67.06', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-05-26', 'Merenje obavljeno na kalibriranom uredjaju.', 118, 58, 1);
+INSERT INTO `rezultat_sesije` VALUES (536, '82.53', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-06-02', 'Merenje obavljeno na kalibriranom uredjaju.', 118, 58, 2);
+INSERT INTO `rezultat_sesije` VALUES (537, '65.46', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-02-19', 'Merenje obavljeno na kalibriranom uredjaju.', 119, 84, 1);
+INSERT INTO `rezultat_sesije` VALUES (538, '77.49', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-02-26', 'Merenje obavljeno na kalibriranom uredjaju.', 119, 84, 2);
+INSERT INTO `rezultat_sesije` VALUES (539, '67.01', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-02-26', 'Temperatura uzoraka proverena pre analize.', 119, 84, 2);
+INSERT INTO `rezultat_sesije` VALUES (540, '86.64', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-03-05', 'Uzorci cuvani na -80°C do analize.', 119, 84, 3);
+INSERT INTO `rezultat_sesije` VALUES (541, '79.91', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-03-05', NULL, 119, 84, 3);
+INSERT INTO `rezultat_sesije` VALUES (542, '27.6', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-04-26', 'Merenje obavljeno na kalibriranom uredjaju.', 120, 5, 1);
+INSERT INTO `rezultat_sesije` VALUES (543, '97.08', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-05-03', NULL, 120, 5, 2);
+INSERT INTO `rezultat_sesije` VALUES (544, '91.71', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-05-03', NULL, 120, 5, 2);
+INSERT INTO `rezultat_sesije` VALUES (545, '94.56', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-05-10', 'Analizirano u roku od 4 sata od uzimanja.', 120, 5, 3);
+INSERT INTO `rezultat_sesije` VALUES (546, '89.16', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2024-05-17', 'Analizirano u roku od 4 sata od uzimanja.', 120, 5, 4);
+INSERT INTO `rezultat_sesije` VALUES (547, '85.46', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-05-17', 'Uzorci cuvani na -80°C do analize.', 120, 5, 4);
+INSERT INTO `rezultat_sesije` VALUES (548, '91.01', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-05-24', 'Temperatura uzoraka proverena pre analize.', 120, 5, 5);
+INSERT INTO `rezultat_sesije` VALUES (549, '12.36', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-07-01', NULL, 121, 78, 1);
+INSERT INTO `rezultat_sesije` VALUES (550, '25.34', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-07-08', NULL, 121, 78, 2);
+INSERT INTO `rezultat_sesije` VALUES (551, '31.76', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-07-08', 'Uzorci cuvani na -80°C do analize.', 121, 78, 2);
+INSERT INTO `rezultat_sesije` VALUES (552, '84.56', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-07-15', NULL, 121, 78, 3);
+INSERT INTO `rezultat_sesije` VALUES (553, '21.6', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-07-15', NULL, 121, 78, 3);
+INSERT INTO `rezultat_sesije` VALUES (554, '46.28', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-07-22', 'Paralelna analiza u duplikatu.', 121, 78, 4);
+INSERT INTO `rezultat_sesije` VALUES (555, '30.78', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-07-29', 'Paralelna analiza u duplikatu.', 121, 78, 5);
+INSERT INTO `rezultat_sesije` VALUES (556, '55.38', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-07-29', NULL, 121, 78, 5);
+INSERT INTO `rezultat_sesije` VALUES (557, '85.35', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-12-17', NULL, 122, 72, 1);
+INSERT INTO `rezultat_sesije` VALUES (558, '28.34', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-12-17', 'Temperatura uzoraka proverena pre analize.', 122, 72, 1);
+INSERT INTO `rezultat_sesije` VALUES (559, '11.04', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-12-24', 'Paralelna analiza u duplikatu.', 122, 72, 2);
+INSERT INTO `rezultat_sesije` VALUES (560, '12.5', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-12-24', 'Merenje obavljeno na kalibriranom uredjaju.', 122, 72, 2);
+INSERT INTO `rezultat_sesije` VALUES (561, '12.28', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-12-31', 'Paralelna analiza u duplikatu.', 122, 72, 3);
+INSERT INTO `rezultat_sesije` VALUES (562, '98.5', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-12-31', NULL, 122, 72, 3);
+INSERT INTO `rezultat_sesije` VALUES (563, '31.57', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-12-07', 'Analizirano u roku od 4 sata od uzimanja.', 123, 7, 1);
+INSERT INTO `rezultat_sesije` VALUES (564, '58.18', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-12-14', NULL, 123, 7, 2);
+INSERT INTO `rezultat_sesije` VALUES (565, '69.33', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2024-01-05', 'Merenje obavljeno na kalibriranom uredjaju.', 124, 99, 1);
+INSERT INTO `rezultat_sesije` VALUES (566, '94.14', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-01-05', 'Temperatura uzoraka proverena pre analize.', 124, 99, 1);
+INSERT INTO `rezultat_sesije` VALUES (567, '19.98', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-04-28', 'Merenje obavljeno na kalibriranom uredjaju.', 125, 47, 1);
+INSERT INTO `rezultat_sesije` VALUES (568, '22.76', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-05-05', 'Paralelna analiza u duplikatu.', 125, 47, 2);
+INSERT INTO `rezultat_sesije` VALUES (569, '16.96', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-05-12', 'Uzorci cuvani na -80°C do analize.', 125, 47, 3);
+INSERT INTO `rezultat_sesije` VALUES (570, '19.06', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-01-04', NULL, 126, 98, 1);
+INSERT INTO `rezultat_sesije` VALUES (571, '16.62', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-01-04', 'Merenje obavljeno na kalibriranom uredjaju.', 126, 98, 1);
+INSERT INTO `rezultat_sesije` VALUES (572, '71.85', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-07-16', NULL, 127, 46, 1);
+INSERT INTO `rezultat_sesije` VALUES (573, '82.76', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-07-23', 'Analizirano u roku od 4 sata od uzimanja.', 127, 46, 2);
+INSERT INTO `rezultat_sesije` VALUES (574, '10.91', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-07-23', 'Temperatura uzoraka proverena pre analize.', 127, 46, 2);
+INSERT INTO `rezultat_sesije` VALUES (575, '97.82', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-07-30', NULL, 127, 46, 3);
+INSERT INTO `rezultat_sesije` VALUES (576, '24.25', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-08-06', 'Analizirano u roku od 4 sata od uzimanja.', 127, 46, 4);
+INSERT INTO `rezultat_sesije` VALUES (577, '27.35', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-02-17', 'Temperatura uzoraka proverena pre analize.', 128, 48, 1);
+INSERT INTO `rezultat_sesije` VALUES (578, '29.47', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-02-24', 'Merenje obavljeno na kalibriranom uredjaju.', 128, 48, 2);
+INSERT INTO `rezultat_sesije` VALUES (579, '12.65', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-03-03', 'Uzorci cuvani na -80°C do analize.', 128, 48, 3);
+INSERT INTO `rezultat_sesije` VALUES (580, '75.49', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-03-10', 'Analizirano u roku od 4 sata od uzimanja.', 128, 48, 4);
+INSERT INTO `rezultat_sesije` VALUES (581, '53.34', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-03-17', NULL, 128, 48, 5);
+INSERT INTO `rezultat_sesije` VALUES (582, '73.72', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-03-17', 'Analizirano u roku od 4 sata od uzimanja.', 128, 48, 5);
+INSERT INTO `rezultat_sesije` VALUES (583, '77.06', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-04-22', NULL, 129, 22, 1);
+INSERT INTO `rezultat_sesije` VALUES (584, '56.13', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-04-22', 'Uzorci cuvani na -80°C do analize.', 129, 22, 1);
+INSERT INTO `rezultat_sesije` VALUES (585, '25.56', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-04-29', 'Analizirano u roku od 4 sata od uzimanja.', 129, 22, 2);
+INSERT INTO `rezultat_sesije` VALUES (586, '96.56', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-04-29', 'Analizirano u roku od 4 sata od uzimanja.', 129, 22, 2);
+INSERT INTO `rezultat_sesije` VALUES (587, '81.46', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-05-06', NULL, 129, 22, 3);
+INSERT INTO `rezultat_sesije` VALUES (588, '89.45', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-05-13', 'Analizirano u roku od 4 sata od uzimanja.', 129, 22, 4);
+INSERT INTO `rezultat_sesije` VALUES (589, '83.42', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-05-13', 'Merenje obavljeno na kalibriranom uredjaju.', 129, 22, 4);
+INSERT INTO `rezultat_sesije` VALUES (590, '48.63', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-05-20', NULL, 129, 22, 5);
+INSERT INTO `rezultat_sesije` VALUES (591, '43.65', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-05-20', 'Merenje obavljeno na kalibriranom uredjaju.', 129, 22, 5);
+INSERT INTO `rezultat_sesije` VALUES (592, '25.05', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-04-21', 'Analizirano u roku od 4 sata od uzimanja.', 130, 96, 1);
+INSERT INTO `rezultat_sesije` VALUES (593, '62.81', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-04-21', NULL, 130, 96, 1);
+INSERT INTO `rezultat_sesije` VALUES (594, '12.69', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-04-28', NULL, 130, 96, 2);
+INSERT INTO `rezultat_sesije` VALUES (595, '48.64', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-04-28', NULL, 130, 96, 2);
+INSERT INTO `rezultat_sesije` VALUES (596, '16.54', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-05-05', NULL, 130, 96, 3);
+INSERT INTO `rezultat_sesije` VALUES (597, '23.05', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-05-12', 'Merenje obavljeno na kalibriranom uredjaju.', 130, 96, 4);
+INSERT INTO `rezultat_sesije` VALUES (598, '10.87', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-05-12', 'Temperatura uzoraka proverena pre analize.', 130, 96, 4);
+INSERT INTO `rezultat_sesije` VALUES (599, '29.24', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-05-05', NULL, 131, 79, 1);
+INSERT INTO `rezultat_sesije` VALUES (600, '90.88', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-05-05', 'Merenje obavljeno na kalibriranom uredjaju.', 131, 79, 1);
+INSERT INTO `rezultat_sesije` VALUES (601, '35.52', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-05-12', 'Uzorci cuvani na -80°C do analize.', 131, 79, 2);
+INSERT INTO `rezultat_sesije` VALUES (602, '19.26', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-05-12', 'Merenje obavljeno na kalibriranom uredjaju.', 131, 79, 2);
+INSERT INTO `rezultat_sesije` VALUES (603, '71.39', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-04-25', NULL, 132, 51, 1);
+INSERT INTO `rezultat_sesije` VALUES (604, '83.2', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-04-25', 'Uzorci cuvani na -80°C do analize.', 132, 51, 1);
+INSERT INTO `rezultat_sesije` VALUES (605, '82.24', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-05-02', 'Temperatura uzoraka proverena pre analize.', 132, 51, 2);
+INSERT INTO `rezultat_sesije` VALUES (606, '47.91', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-05-09', NULL, 132, 51, 3);
+INSERT INTO `rezultat_sesije` VALUES (607, '25.4', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-05-09', NULL, 132, 51, 3);
+INSERT INTO `rezultat_sesije` VALUES (608, '61.87', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2024-05-16', 'Temperatura uzoraka proverena pre analize.', 132, 51, 4);
+INSERT INTO `rezultat_sesije` VALUES (609, '92.04', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2024-05-23', 'Paralelna analiza u duplikatu.', 132, 51, 5);
+INSERT INTO `rezultat_sesije` VALUES (610, '13.33', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-04-22', 'Temperatura uzoraka proverena pre analize.', 133, 25, 1);
+INSERT INTO `rezultat_sesije` VALUES (611, '40.36', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-04-22', 'Merenje obavljeno na kalibriranom uredjaju.', 133, 25, 1);
+INSERT INTO `rezultat_sesije` VALUES (612, '18.56', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-04-29', 'Analizirano u roku od 4 sata od uzimanja.', 133, 25, 2);
+INSERT INTO `rezultat_sesije` VALUES (613, '34.72', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-04-29', NULL, 133, 25, 2);
+INSERT INTO `rezultat_sesije` VALUES (614, '60.07', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-05-06', NULL, 133, 25, 3);
+INSERT INTO `rezultat_sesije` VALUES (615, '45.4', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-05-13', NULL, 133, 25, 4);
+INSERT INTO `rezultat_sesije` VALUES (616, '86.37', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-03-02', NULL, 134, 54, 1);
+INSERT INTO `rezultat_sesije` VALUES (617, '94.38', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-03-02', 'Temperatura uzoraka proverena pre analize.', 134, 54, 1);
+INSERT INTO `rezultat_sesije` VALUES (618, '14.3', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-05-27', 'Paralelna analiza u duplikatu.', 135, 58, 1);
+INSERT INTO `rezultat_sesije` VALUES (619, '99.41', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-06-03', NULL, 135, 58, 2);
+INSERT INTO `rezultat_sesije` VALUES (620, '25.32', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-07-22', NULL, 136, 68, 1);
+INSERT INTO `rezultat_sesije` VALUES (621, '94.06', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-07-29', 'Analizirano u roku od 4 sata od uzimanja.', 136, 68, 2);
+INSERT INTO `rezultat_sesije` VALUES (622, '19.97', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-08-05', 'Merenje obavljeno na kalibriranom uredjaju.', 136, 68, 3);
+INSERT INTO `rezultat_sesije` VALUES (623, '39.64', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-06-06', NULL, 137, 56, 1);
+INSERT INTO `rezultat_sesije` VALUES (624, '34.29', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-06-06', 'Paralelna analiza u duplikatu.', 137, 56, 1);
+INSERT INTO `rezultat_sesije` VALUES (625, '20.79', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-06-13', 'Paralelna analiza u duplikatu.', 137, 56, 2);
+INSERT INTO `rezultat_sesije` VALUES (626, '77.77', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-06-13', NULL, 137, 56, 2);
+INSERT INTO `rezultat_sesije` VALUES (627, '56.95', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-06-20', NULL, 137, 56, 3);
+INSERT INTO `rezultat_sesije` VALUES (628, '97.86', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-06-27', NULL, 137, 56, 4);
+INSERT INTO `rezultat_sesije` VALUES (629, '30.32', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-06-27', 'Analizirano u roku od 4 sata od uzimanja.', 137, 56, 4);
+INSERT INTO `rezultat_sesije` VALUES (630, '41.77', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-07-04', 'Uzorci cuvani na -80°C do analize.', 137, 56, 5);
+INSERT INTO `rezultat_sesije` VALUES (631, '16.76', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-01-20', 'Temperatura uzoraka proverena pre analize.', 138, 23, 1);
+INSERT INTO `rezultat_sesije` VALUES (632, '11.18', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-01-27', NULL, 138, 23, 2);
+INSERT INTO `rezultat_sesije` VALUES (633, '26.91', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-02-03', NULL, 138, 23, 3);
+INSERT INTO `rezultat_sesije` VALUES (634, '28.78', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-02-03', NULL, 138, 23, 3);
+INSERT INTO `rezultat_sesije` VALUES (635, '73.76', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-11-06', 'Paralelna analiza u duplikatu.', 139, 17, 1);
+INSERT INTO `rezultat_sesije` VALUES (636, '86.29', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-11-06', 'Paralelna analiza u duplikatu.', 139, 17, 1);
+INSERT INTO `rezultat_sesije` VALUES (637, '92.49', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-11-13', NULL, 139, 17, 2);
+INSERT INTO `rezultat_sesije` VALUES (638, '80.19', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-11-20', 'Merenje obavljeno na kalibriranom uredjaju.', 139, 17, 3);
+INSERT INTO `rezultat_sesije` VALUES (639, '48.07', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-11-27', 'Analizirano u roku od 4 sata od uzimanja.', 139, 17, 4);
+INSERT INTO `rezultat_sesije` VALUES (640, '95.62', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-11-27', 'Merenje obavljeno na kalibriranom uredjaju.', 139, 17, 4);
+INSERT INTO `rezultat_sesije` VALUES (641, '51.48', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-12-04', 'Merenje obavljeno na kalibriranom uredjaju.', 139, 17, 5);
+INSERT INTO `rezultat_sesije` VALUES (642, '11.49', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-03-06', 'Paralelna analiza u duplikatu.', 140, 78, 1);
+INSERT INTO `rezultat_sesije` VALUES (643, '12.57', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-03-13', NULL, 140, 78, 2);
+INSERT INTO `rezultat_sesije` VALUES (644, '41.67', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-03-13', 'Merenje obavljeno na kalibriranom uredjaju.', 140, 78, 2);
+INSERT INTO `rezultat_sesije` VALUES (645, '48.83', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-03-20', NULL, 140, 78, 3);
+INSERT INTO `rezultat_sesije` VALUES (646, '55.19', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-03-20', NULL, 140, 78, 3);
+INSERT INTO `rezultat_sesije` VALUES (647, '49.72', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-03-27', 'Merenje obavljeno na kalibriranom uredjaju.', 140, 78, 4);
+INSERT INTO `rezultat_sesije` VALUES (648, '68.37', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-04-03', NULL, 140, 78, 5);
+INSERT INTO `rezultat_sesije` VALUES (649, '36.46', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-10-09', 'Paralelna analiza u duplikatu.', 141, 89, 1);
+INSERT INTO `rezultat_sesije` VALUES (650, '57.66', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-10-16', NULL, 141, 89, 2);
+INSERT INTO `rezultat_sesije` VALUES (651, '19.83', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-10-16', 'Uzorci cuvani na -80°C do analize.', 141, 89, 2);
+INSERT INTO `rezultat_sesije` VALUES (652, '29.76', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-10-23', 'Temperatura uzoraka proverena pre analize.', 141, 89, 3);
+INSERT INTO `rezultat_sesije` VALUES (653, '31.49', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-10-30', 'Merenje obavljeno na kalibriranom uredjaju.', 141, 89, 4);
+INSERT INTO `rezultat_sesije` VALUES (654, '34.79', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-10-30', NULL, 141, 89, 4);
+INSERT INTO `rezultat_sesije` VALUES (655, '45.36', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-04-05', 'Analizirano u roku od 4 sata od uzimanja.', 142, 44, 1);
+INSERT INTO `rezultat_sesije` VALUES (656, '54.56', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-04-05', 'Uzorci cuvani na -80°C do analize.', 142, 44, 1);
+INSERT INTO `rezultat_sesije` VALUES (657, '67.31', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-04-12', 'Analizirano u roku od 4 sata od uzimanja.', 142, 44, 2);
+INSERT INTO `rezultat_sesije` VALUES (658, '76.04', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-04-12', 'Paralelna analiza u duplikatu.', 142, 44, 2);
+INSERT INTO `rezultat_sesije` VALUES (659, '76.51', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-05-14', 'Uzorci cuvani na -80°C do analize.', 143, 18, 1);
+INSERT INTO `rezultat_sesije` VALUES (660, '25.32', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-05-14', 'Merenje obavljeno na kalibriranom uredjaju.', 143, 18, 1);
+INSERT INTO `rezultat_sesije` VALUES (661, '26.86', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-05-21', 'Paralelna analiza u duplikatu.', 143, 18, 2);
+INSERT INTO `rezultat_sesije` VALUES (662, '69.94', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-07-26', NULL, 144, 71, 1);
+INSERT INTO `rezultat_sesije` VALUES (663, '25.97', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-08-02', 'Merenje obavljeno na kalibriranom uredjaju.', 144, 71, 2);
+INSERT INTO `rezultat_sesije` VALUES (664, '71.12', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-08-09', NULL, 144, 71, 3);
+INSERT INTO `rezultat_sesije` VALUES (665, '62.48', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-12-06', 'Uzorci cuvani na -80°C do analize.', 145, 80, 1);
+INSERT INTO `rezultat_sesije` VALUES (666, '52.53', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-12-06', 'Temperatura uzoraka proverena pre analize.', 145, 80, 1);
+INSERT INTO `rezultat_sesije` VALUES (667, '85.17', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-12-13', 'Paralelna analiza u duplikatu.', 145, 80, 2);
+INSERT INTO `rezultat_sesije` VALUES (668, '77.94', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-12-13', 'Merenje obavljeno na kalibriranom uredjaju.', 145, 80, 2);
+INSERT INTO `rezultat_sesije` VALUES (669, '82.34', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-12-20', NULL, 145, 80, 3);
+INSERT INTO `rezultat_sesije` VALUES (670, '54.15', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-12-20', 'Analizirano u roku od 4 sata od uzimanja.', 145, 80, 3);
+INSERT INTO `rezultat_sesije` VALUES (671, '32.82', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-06-01', 'Temperatura uzoraka proverena pre analize.', 146, 87, 1);
+INSERT INTO `rezultat_sesije` VALUES (672, '84.49', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-06-01', NULL, 146, 87, 1);
+INSERT INTO `rezultat_sesije` VALUES (673, '20.15', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-06-08', 'Temperatura uzoraka proverena pre analize.', 146, 87, 2);
+INSERT INTO `rezultat_sesije` VALUES (674, '23.31', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-06-08', 'Uzorci cuvani na -80°C do analize.', 146, 87, 2);
+INSERT INTO `rezultat_sesije` VALUES (675, '42.14', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-06-15', 'Uzorci cuvani na -80°C do analize.', 146, 87, 3);
+INSERT INTO `rezultat_sesije` VALUES (676, '42.34', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-12-30', 'Merenje obavljeno na kalibriranom uredjaju.', 147, 89, 1);
+INSERT INTO `rezultat_sesije` VALUES (677, '27.44', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-12-30', 'Merenje obavljeno na kalibriranom uredjaju.', 147, 89, 1);
+INSERT INTO `rezultat_sesije` VALUES (678, '88.93', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-01-06', NULL, 147, 89, 2);
+INSERT INTO `rezultat_sesije` VALUES (679, '98.85', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-01-06', 'Paralelna analiza u duplikatu.', 147, 89, 2);
+INSERT INTO `rezultat_sesije` VALUES (680, '91.92', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-01-13', NULL, 147, 89, 3);
+INSERT INTO `rezultat_sesije` VALUES (681, '45.19', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-01-13', 'Analizirano u roku od 4 sata od uzimanja.', 147, 89, 3);
+INSERT INTO `rezultat_sesije` VALUES (682, '27.15', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-01-20', NULL, 147, 89, 4);
+INSERT INTO `rezultat_sesije` VALUES (683, '85.07', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-01-20', NULL, 147, 89, 4);
+INSERT INTO `rezultat_sesije` VALUES (684, '60.99', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-08-21', 'Analizirano u roku od 4 sata od uzimanja.', 148, 98, 1);
+INSERT INTO `rezultat_sesije` VALUES (685, '19.92', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-08-21', NULL, 148, 98, 1);
+INSERT INTO `rezultat_sesije` VALUES (686, '51.96', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-11-23', 'Analizirano u roku od 4 sata od uzimanja.', 149, 86, 1);
+INSERT INTO `rezultat_sesije` VALUES (687, '37.33', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-11-30', 'Merenje obavljeno na kalibriranom uredjaju.', 149, 86, 2);
+INSERT INTO `rezultat_sesije` VALUES (688, '11.4', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-12-07', 'Uzorci cuvani na -80°C do analize.', 149, 86, 3);
+INSERT INTO `rezultat_sesije` VALUES (689, '35.47', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-12-07', 'Merenje obavljeno na kalibriranom uredjaju.', 149, 86, 3);
+INSERT INTO `rezultat_sesije` VALUES (690, '53.95', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-04-08', NULL, 150, 69, 1);
+INSERT INTO `rezultat_sesije` VALUES (691, '69.42', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-04-15', 'Temperatura uzoraka proverena pre analize.', 150, 69, 2);
+INSERT INTO `rezultat_sesije` VALUES (692, '32.63', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-04-15', 'Analizirano u roku od 4 sata od uzimanja.', 150, 69, 2);
+INSERT INTO `rezultat_sesije` VALUES (693, '95.82', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-01-27', 'Analizirano u roku od 4 sata od uzimanja.', 151, 67, 1);
+INSERT INTO `rezultat_sesije` VALUES (694, '99.62', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-02-03', NULL, 151, 67, 2);
+INSERT INTO `rezultat_sesije` VALUES (695, '36.17', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-02-10', NULL, 151, 67, 3);
+INSERT INTO `rezultat_sesije` VALUES (696, '32.38', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-02-17', NULL, 151, 67, 4);
+INSERT INTO `rezultat_sesije` VALUES (697, '48.03', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-02-17', 'Analizirano u roku od 4 sata od uzimanja.', 151, 67, 4);
+INSERT INTO `rezultat_sesije` VALUES (698, '63.73', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-02-24', NULL, 151, 67, 5);
+INSERT INTO `rezultat_sesije` VALUES (699, '71.1', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-02-24', 'Paralelna analiza u duplikatu.', 151, 67, 5);
+INSERT INTO `rezultat_sesije` VALUES (700, '32.5', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-07-25', 'Uzorci cuvani na -80°C do analize.', 152, 7, 1);
+INSERT INTO `rezultat_sesije` VALUES (701, '37.45', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-08-01', NULL, 152, 7, 2);
+INSERT INTO `rezultat_sesije` VALUES (702, '59.12', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-08-01', NULL, 152, 7, 2);
+INSERT INTO `rezultat_sesije` VALUES (703, '22.47', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-12-02', NULL, 153, 97, 1);
+INSERT INTO `rezultat_sesije` VALUES (704, '52.15', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-07-29', NULL, 154, 19, 1);
+INSERT INTO `rezultat_sesije` VALUES (705, '47.84', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-07-29', NULL, 154, 19, 1);
+INSERT INTO `rezultat_sesije` VALUES (706, '92.12', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-08-05', NULL, 154, 19, 2);
+INSERT INTO `rezultat_sesije` VALUES (707, '78.02', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-08-12', 'Analizirano u roku od 4 sata od uzimanja.', 154, 19, 3);
+INSERT INTO `rezultat_sesije` VALUES (708, '62.22', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-04-14', 'Paralelna analiza u duplikatu.', 155, 70, 1);
+INSERT INTO `rezultat_sesije` VALUES (709, '14.82', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-04-21', 'Paralelna analiza u duplikatu.', 155, 70, 2);
+INSERT INTO `rezultat_sesije` VALUES (710, '46.26', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-04-21', NULL, 155, 70, 2);
+INSERT INTO `rezultat_sesije` VALUES (711, '85.52', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-04-28', 'Temperatura uzoraka proverena pre analize.', 155, 70, 3);
+INSERT INTO `rezultat_sesije` VALUES (712, '34.31', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-04-28', 'Merenje obavljeno na kalibriranom uredjaju.', 155, 70, 3);
+INSERT INTO `rezultat_sesije` VALUES (713, '63.48', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2024-02-01', NULL, 156, 14, 1);
+INSERT INTO `rezultat_sesije` VALUES (714, '72.15', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-02-01', 'Merenje obavljeno na kalibriranom uredjaju.', 156, 14, 1);
+INSERT INTO `rezultat_sesije` VALUES (715, '73.13', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-02-08', 'Paralelna analiza u duplikatu.', 156, 14, 2);
+INSERT INTO `rezultat_sesije` VALUES (716, '22.27', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-02-15', 'Paralelna analiza u duplikatu.', 156, 14, 3);
+INSERT INTO `rezultat_sesije` VALUES (717, '37.08', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2024-02-15', 'Temperatura uzoraka proverena pre analize.', 156, 14, 3);
+INSERT INTO `rezultat_sesije` VALUES (718, '66.12', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-02-22', 'Merenje obavljeno na kalibriranom uredjaju.', 156, 14, 4);
+INSERT INTO `rezultat_sesije` VALUES (719, '16.04', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-02-22', 'Merenje obavljeno na kalibriranom uredjaju.', 156, 14, 4);
+INSERT INTO `rezultat_sesije` VALUES (720, '32.25', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-02-29', NULL, 156, 14, 5);
+INSERT INTO `rezultat_sesije` VALUES (721, '84.94', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-06-09', NULL, 157, 72, 1);
+INSERT INTO `rezultat_sesije` VALUES (722, '93.33', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-06-16', NULL, 157, 72, 2);
+INSERT INTO `rezultat_sesije` VALUES (723, '98.43', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-06-23', 'Analizirano u roku od 4 sata od uzimanja.', 157, 72, 3);
+INSERT INTO `rezultat_sesije` VALUES (724, '83.94', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-06-23', NULL, 157, 72, 3);
+INSERT INTO `rezultat_sesije` VALUES (725, '48.91', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-01-27', 'Temperatura uzoraka proverena pre analize.', 158, 90, 1);
+INSERT INTO `rezultat_sesije` VALUES (726, '22.75', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-02-03', 'Uzorci cuvani na -80°C do analize.', 158, 90, 2);
+INSERT INTO `rezultat_sesije` VALUES (727, '56.03', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-02-10', 'Uzorci cuvani na -80°C do analize.', 158, 90, 3);
+INSERT INTO `rezultat_sesije` VALUES (728, '53.24', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-07-21', 'Merenje obavljeno na kalibriranom uredjaju.', 159, 54, 1);
+INSERT INTO `rezultat_sesije` VALUES (729, '96.31', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-07-21', NULL, 159, 54, 1);
+INSERT INTO `rezultat_sesije` VALUES (730, '45.2', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-07-28', 'Merenje obavljeno na kalibriranom uredjaju.', 160, 2, 1);
+INSERT INTO `rezultat_sesije` VALUES (731, '51.75', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-07-28', 'Paralelna analiza u duplikatu.', 160, 2, 1);
+INSERT INTO `rezultat_sesije` VALUES (732, '35.51', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-08-04', NULL, 160, 2, 2);
+INSERT INTO `rezultat_sesije` VALUES (733, '62.24', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-08-11', NULL, 160, 2, 3);
+INSERT INTO `rezultat_sesije` VALUES (734, '91.72', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-10-12', 'Paralelna analiza u duplikatu.', 161, 100, 1);
+INSERT INTO `rezultat_sesije` VALUES (735, '89.41', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-10-19', 'Analizirano u roku od 4 sata od uzimanja.', 161, 100, 2);
+INSERT INTO `rezultat_sesije` VALUES (736, '10.82', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-10-19', NULL, 161, 100, 2);
+INSERT INTO `rezultat_sesije` VALUES (737, '41.39', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-02-14', NULL, 162, 91, 1);
+INSERT INTO `rezultat_sesije` VALUES (738, '25.7', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-02-21', NULL, 162, 91, 2);
+INSERT INTO `rezultat_sesije` VALUES (739, '51.35', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-02-28', 'Analizirano u roku od 4 sata od uzimanja.', 162, 91, 3);
+INSERT INTO `rezultat_sesije` VALUES (740, '80.64', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-02-28', 'Analizirano u roku od 4 sata od uzimanja.', 162, 91, 3);
+INSERT INTO `rezultat_sesije` VALUES (741, '16.14', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-03-06', NULL, 162, 91, 4);
+INSERT INTO `rezultat_sesije` VALUES (742, '43.88', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-03-06', 'Paralelna analiza u duplikatu.', 162, 91, 4);
+INSERT INTO `rezultat_sesije` VALUES (743, '21.65', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-03-13', NULL, 162, 91, 5);
+INSERT INTO `rezultat_sesije` VALUES (744, '62.6', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-03-13', 'Merenje obavljeno na kalibriranom uredjaju.', 162, 91, 5);
+INSERT INTO `rezultat_sesije` VALUES (745, '12.66', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-03-06', 'Paralelna analiza u duplikatu.', 163, 70, 1);
+INSERT INTO `rezultat_sesije` VALUES (746, '18.69', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-03-13', NULL, 163, 70, 2);
+INSERT INTO `rezultat_sesije` VALUES (747, '39.13', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-03-20', 'Uzorci cuvani na -80°C do analize.', 163, 70, 3);
+INSERT INTO `rezultat_sesije` VALUES (748, '19.49', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-03-20', NULL, 163, 70, 3);
+INSERT INTO `rezultat_sesije` VALUES (749, '93.0', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-07-02', 'Analizirano u roku od 4 sata od uzimanja.', 164, 25, 1);
+INSERT INTO `rezultat_sesije` VALUES (750, '20.3', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-07-02', 'Merenje obavljeno na kalibriranom uredjaju.', 164, 25, 1);
+INSERT INTO `rezultat_sesije` VALUES (751, '78.69', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-07-09', 'Temperatura uzoraka proverena pre analize.', 164, 25, 2);
+INSERT INTO `rezultat_sesije` VALUES (752, '93.11', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-07-09', 'Merenje obavljeno na kalibriranom uredjaju.', 164, 25, 2);
+INSERT INTO `rezultat_sesije` VALUES (753, '43.98', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-07-16', 'Uzorci cuvani na -80°C do analize.', 164, 25, 3);
+INSERT INTO `rezultat_sesije` VALUES (754, '27.61', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-07-16', NULL, 164, 25, 3);
+INSERT INTO `rezultat_sesije` VALUES (755, '30.29', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-07-23', 'Paralelna analiza u duplikatu.', 164, 25, 4);
+INSERT INTO `rezultat_sesije` VALUES (756, '49.06', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-07-23', 'Uzorci cuvani na -80°C do analize.', 164, 25, 4);
+INSERT INTO `rezultat_sesije` VALUES (757, '62.38', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-01-24', 'Merenje obavljeno na kalibriranom uredjaju.', 165, 10, 1);
+INSERT INTO `rezultat_sesije` VALUES (758, '12.99', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-03-16', 'Temperatura uzoraka proverena pre analize.', 166, 16, 1);
+INSERT INTO `rezultat_sesije` VALUES (759, '79.69', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-03-23', 'Merenje obavljeno na kalibriranom uredjaju.', 166, 16, 2);
+INSERT INTO `rezultat_sesije` VALUES (760, '40.66', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-03-23', NULL, 166, 16, 2);
+INSERT INTO `rezultat_sesije` VALUES (761, '84.91', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-03-30', NULL, 166, 16, 3);
+INSERT INTO `rezultat_sesije` VALUES (762, '42.08', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-04-06', 'Paralelna analiza u duplikatu.', 166, 16, 4);
+INSERT INTO `rezultat_sesije` VALUES (763, '82.14', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-04-06', NULL, 166, 16, 4);
+INSERT INTO `rezultat_sesije` VALUES (764, '88.65', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-06-15', 'Merenje obavljeno na kalibriranom uredjaju.', 167, 72, 1);
+INSERT INTO `rezultat_sesije` VALUES (765, '21.45', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-06-15', 'Analizirano u roku od 4 sata od uzimanja.', 167, 72, 1);
+INSERT INTO `rezultat_sesije` VALUES (766, '20.61', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-06-22', 'Temperatura uzoraka proverena pre analize.', 167, 72, 2);
+INSERT INTO `rezultat_sesije` VALUES (767, '12.03', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-06-29', 'Analizirano u roku od 4 sata od uzimanja.', 167, 72, 3);
+INSERT INTO `rezultat_sesije` VALUES (768, '45.13', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-06-29', 'Merenje obavljeno na kalibriranom uredjaju.', 167, 72, 3);
+INSERT INTO `rezultat_sesije` VALUES (769, '97.12', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-04-24', 'Uzorci cuvani na -80°C do analize.', 168, 33, 1);
+INSERT INTO `rezultat_sesije` VALUES (770, '45.93', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-05-01', 'Merenje obavljeno na kalibriranom uredjaju.', 168, 33, 2);
+INSERT INTO `rezultat_sesije` VALUES (771, '62.44', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-05-01', 'Temperatura uzoraka proverena pre analize.', 168, 33, 2);
+INSERT INTO `rezultat_sesije` VALUES (772, '40.42', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-05-08', 'Uzorci cuvani na -80°C do analize.', 168, 33, 3);
+INSERT INTO `rezultat_sesije` VALUES (773, '89.91', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-05-15', 'Paralelna analiza u duplikatu.', 168, 33, 4);
+INSERT INTO `rezultat_sesije` VALUES (774, '28.38', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-05-15', NULL, 168, 33, 4);
+INSERT INTO `rezultat_sesije` VALUES (775, '31.2', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-11-28', 'Temperatura uzoraka proverena pre analize.', 169, 20, 1);
+INSERT INTO `rezultat_sesije` VALUES (776, '98.29', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-12-05', 'Merenje obavljeno na kalibriranom uredjaju.', 169, 20, 2);
+INSERT INTO `rezultat_sesije` VALUES (777, '89.87', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-12-05', 'Paralelna analiza u duplikatu.', 169, 20, 2);
+INSERT INTO `rezultat_sesije` VALUES (778, '75.09', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-12-12', 'Temperatura uzoraka proverena pre analize.', 169, 20, 3);
+INSERT INTO `rezultat_sesije` VALUES (779, '54.69', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-12-12', NULL, 169, 20, 3);
+INSERT INTO `rezultat_sesije` VALUES (780, '52.98', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-05-19', 'Temperatura uzoraka proverena pre analize.', 170, 7, 1);
+INSERT INTO `rezultat_sesije` VALUES (781, '93.8', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-05-19', 'Uzorci cuvani na -80°C do analize.', 170, 7, 1);
+INSERT INTO `rezultat_sesije` VALUES (782, '71.37', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-05-26', 'Temperatura uzoraka proverena pre analize.', 170, 7, 2);
+INSERT INTO `rezultat_sesije` VALUES (783, '59.72', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-05-26', NULL, 170, 7, 2);
+INSERT INTO `rezultat_sesije` VALUES (784, '72.58', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-03-17', NULL, 171, 74, 1);
+INSERT INTO `rezultat_sesije` VALUES (785, '59.45', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-03-17', NULL, 171, 74, 1);
+INSERT INTO `rezultat_sesije` VALUES (786, '90.73', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-03-24', NULL, 171, 74, 2);
+INSERT INTO `rezultat_sesije` VALUES (787, '40.88', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-03-31', 'Uzorci cuvani na -80°C do analize.', 171, 74, 3);
+INSERT INTO `rezultat_sesije` VALUES (788, '18.28', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-04-07', 'Uzorci cuvani na -80°C do analize.', 171, 74, 4);
+INSERT INTO `rezultat_sesije` VALUES (789, '77.27', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-04-14', 'Temperatura uzoraka proverena pre analize.', 171, 74, 5);
+INSERT INTO `rezultat_sesije` VALUES (790, '99.17', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-04-14', 'Uzorci cuvani na -80°C do analize.', 171, 74, 5);
+INSERT INTO `rezultat_sesije` VALUES (791, '16.89', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-07-09', NULL, 172, 91, 1);
+INSERT INTO `rezultat_sesije` VALUES (792, '35.43', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-07-16', NULL, 172, 91, 2);
+INSERT INTO `rezultat_sesije` VALUES (793, '99.82', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-07-23', NULL, 172, 91, 3);
+INSERT INTO `rezultat_sesije` VALUES (794, '69.18', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-07-30', 'Merenje obavljeno na kalibriranom uredjaju.', 172, 91, 4);
+INSERT INTO `rezultat_sesije` VALUES (795, '16.87', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-07-30', 'Uzorci cuvani na -80°C do analize.', 172, 91, 4);
+INSERT INTO `rezultat_sesije` VALUES (796, '73.47', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-08-06', 'Uzorci cuvani na -80°C do analize.', 172, 91, 5);
+INSERT INTO `rezultat_sesije` VALUES (797, '49.91', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-08-06', NULL, 172, 91, 5);
+INSERT INTO `rezultat_sesije` VALUES (798, '88.2', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-03-03', 'Analizirano u roku od 4 sata od uzimanja.', 173, 9, 1);
+INSERT INTO `rezultat_sesije` VALUES (799, '38.69', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-03-03', 'Merenje obavljeno na kalibriranom uredjaju.', 173, 9, 1);
+INSERT INTO `rezultat_sesije` VALUES (800, '41.19', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-12-25', NULL, 174, 69, 1);
+INSERT INTO `rezultat_sesije` VALUES (801, '17.06', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-01-01', 'Uzorci cuvani na -80°C do analize.', 174, 69, 2);
+INSERT INTO `rezultat_sesije` VALUES (802, '37.44', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-01-01', 'Uzorci cuvani na -80°C do analize.', 174, 69, 2);
+INSERT INTO `rezultat_sesije` VALUES (803, '43.51', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-12-07', 'Temperatura uzoraka proverena pre analize.', 175, 28, 1);
+INSERT INTO `rezultat_sesije` VALUES (804, '72.84', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-07-30', NULL, 176, 38, 1);
+INSERT INTO `rezultat_sesije` VALUES (805, '11.92', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-08-06', 'Analizirano u roku od 4 sata od uzimanja.', 176, 38, 2);
+INSERT INTO `rezultat_sesije` VALUES (806, '62.94', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-08-13', 'Merenje obavljeno na kalibriranom uredjaju.', 176, 38, 3);
+INSERT INTO `rezultat_sesije` VALUES (807, '15.37', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-08-13', NULL, 176, 38, 3);
+INSERT INTO `rezultat_sesije` VALUES (808, '11.7', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-08-20', NULL, 176, 38, 4);
+INSERT INTO `rezultat_sesije` VALUES (809, '49.96', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-08-20', 'Uzorci cuvani na -80°C do analize.', 176, 38, 4);
+INSERT INTO `rezultat_sesije` VALUES (810, '26.6', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-08-27', 'Temperatura uzoraka proverena pre analize.', 176, 38, 5);
+INSERT INTO `rezultat_sesije` VALUES (811, '69.43', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-08-27', NULL, 176, 38, 5);
+INSERT INTO `rezultat_sesije` VALUES (812, '91.9', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-04-29', 'Analizirano u roku od 4 sata od uzimanja.', 177, 97, 1);
+INSERT INTO `rezultat_sesije` VALUES (813, '78.15', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-10-21', NULL, 178, 45, 1);
+INSERT INTO `rezultat_sesije` VALUES (814, '80.43', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-10-28', 'Temperatura uzoraka proverena pre analize.', 178, 45, 2);
+INSERT INTO `rezultat_sesije` VALUES (815, '82.66', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-10-28', NULL, 178, 45, 2);
+INSERT INTO `rezultat_sesije` VALUES (816, '87.26', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-11-04', NULL, 178, 45, 3);
+INSERT INTO `rezultat_sesije` VALUES (817, '48.14', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-11-04', 'Analizirano u roku od 4 sata od uzimanja.', 178, 45, 3);
+INSERT INTO `rezultat_sesije` VALUES (818, '96.42', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-12-01', 'Uzorci cuvani na -80°C do analize.', 179, 80, 1);
+INSERT INTO `rezultat_sesije` VALUES (819, '91.69', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-12-08', 'Analizirano u roku od 4 sata od uzimanja.', 179, 80, 2);
+INSERT INTO `rezultat_sesije` VALUES (820, '99.88', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-12-15', 'Analizirano u roku od 4 sata od uzimanja.', 179, 80, 3);
+INSERT INTO `rezultat_sesije` VALUES (821, '61.39', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-02-01', 'Analizirano u roku od 4 sata od uzimanja.', 180, 42, 1);
+INSERT INTO `rezultat_sesije` VALUES (822, '42.55', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-02-01', 'Analizirano u roku od 4 sata od uzimanja.', 180, 42, 1);
+INSERT INTO `rezultat_sesije` VALUES (823, '21.19', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-02-08', NULL, 180, 42, 2);
+INSERT INTO `rezultat_sesije` VALUES (824, '86.27', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-02-15', NULL, 180, 42, 3);
+INSERT INTO `rezultat_sesije` VALUES (825, '11.55', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-02-15', NULL, 180, 42, 3);
+INSERT INTO `rezultat_sesije` VALUES (826, '96.92', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-01-27', 'Uzorci cuvani na -80°C do analize.', 181, 70, 1);
+INSERT INTO `rezultat_sesije` VALUES (827, '15.27', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-02-03', 'Analizirano u roku od 4 sata od uzimanja.', 181, 70, 2);
+INSERT INTO `rezultat_sesije` VALUES (828, '90.73', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-02-03', NULL, 181, 70, 2);
+INSERT INTO `rezultat_sesije` VALUES (829, '49.64', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-02-10', 'Analizirano u roku od 4 sata od uzimanja.', 181, 70, 3);
+INSERT INTO `rezultat_sesije` VALUES (830, '88.21', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-06-12', 'Uzorci cuvani na -80°C do analize.', 182, 67, 1);
+INSERT INTO `rezultat_sesije` VALUES (831, '66.72', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-06-12', 'Temperatura uzoraka proverena pre analize.', 182, 67, 1);
+INSERT INTO `rezultat_sesije` VALUES (832, '20.3', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-06-19', 'Paralelna analiza u duplikatu.', 182, 67, 2);
+INSERT INTO `rezultat_sesije` VALUES (833, '62.18', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-06-26', 'Uzorci cuvani na -80°C do analize.', 182, 67, 3);
+INSERT INTO `rezultat_sesije` VALUES (834, '15.47', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-06-26', 'Analizirano u roku od 4 sata od uzimanja.', 182, 67, 3);
+INSERT INTO `rezultat_sesije` VALUES (835, '11.45', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-07-03', 'Temperatura uzoraka proverena pre analize.', 182, 67, 4);
+INSERT INTO `rezultat_sesije` VALUES (836, '64.05', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-07-03', 'Merenje obavljeno na kalibriranom uredjaju.', 182, 67, 4);
+INSERT INTO `rezultat_sesije` VALUES (837, '55.62', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-07-10', 'Merenje obavljeno na kalibriranom uredjaju.', 182, 67, 5);
+INSERT INTO `rezultat_sesije` VALUES (838, '28.36', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-02-15', NULL, 183, 66, 1);
+INSERT INTO `rezultat_sesije` VALUES (839, '16.42', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-06-12', 'Analizirano u roku od 4 sata od uzimanja.', 184, 84, 1);
+INSERT INTO `rezultat_sesije` VALUES (840, '22.88', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-06-12', NULL, 184, 84, 1);
+INSERT INTO `rezultat_sesije` VALUES (841, '97.75', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-06-19', NULL, 184, 84, 2);
+INSERT INTO `rezultat_sesije` VALUES (842, '52.36', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-06-19', 'Temperatura uzoraka proverena pre analize.', 184, 84, 2);
+INSERT INTO `rezultat_sesije` VALUES (843, '43.14', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-06-26', 'Paralelna analiza u duplikatu.', 184, 84, 3);
+INSERT INTO `rezultat_sesije` VALUES (844, '19.56', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-10-05', NULL, 185, 13, 1);
+INSERT INTO `rezultat_sesije` VALUES (845, '94.59', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-06-05', 'Temperatura uzoraka proverena pre analize.', 186, 27, 1);
+INSERT INTO `rezultat_sesije` VALUES (846, '69.13', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-06-05', NULL, 186, 27, 1);
+INSERT INTO `rezultat_sesije` VALUES (847, '95.96', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-06-12', NULL, 186, 27, 2);
+INSERT INTO `rezultat_sesije` VALUES (848, '86.28', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-06-19', 'Temperatura uzoraka proverena pre analize.', 186, 27, 3);
+INSERT INTO `rezultat_sesije` VALUES (849, '69.32', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-06-26', NULL, 186, 27, 4);
+INSERT INTO `rezultat_sesije` VALUES (850, '38.52', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-06-26', 'Analizirano u roku od 4 sata od uzimanja.', 186, 27, 4);
+INSERT INTO `rezultat_sesije` VALUES (851, '39.58', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-07-06', 'Uzorci cuvani na -80°C do analize.', 187, 55, 1);
+INSERT INTO `rezultat_sesije` VALUES (852, '38.33', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-07-13', 'Uzorci cuvani na -80°C do analize.', 187, 55, 2);
+INSERT INTO `rezultat_sesije` VALUES (853, '50.05', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-07-13', NULL, 187, 55, 2);
+INSERT INTO `rezultat_sesije` VALUES (854, '41.68', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-07-20', 'Merenje obavljeno na kalibriranom uredjaju.', 187, 55, 3);
+INSERT INTO `rezultat_sesije` VALUES (855, '68.79', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-07-27', 'Uzorci cuvani na -80°C do analize.', 187, 55, 4);
+INSERT INTO `rezultat_sesije` VALUES (856, '50.4', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-07-27', 'Uzorci cuvani na -80°C do analize.', 187, 55, 4);
+INSERT INTO `rezultat_sesije` VALUES (857, '93.31', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-08-03', NULL, 187, 55, 5);
+INSERT INTO `rezultat_sesije` VALUES (858, '64.49', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-10-26', NULL, 188, 90, 1);
+INSERT INTO `rezultat_sesije` VALUES (859, '20.62', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-11-02', NULL, 188, 90, 2);
+INSERT INTO `rezultat_sesije` VALUES (860, '55.45', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-11-02', NULL, 188, 90, 2);
+INSERT INTO `rezultat_sesije` VALUES (861, '90.98', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-11-09', 'Temperatura uzoraka proverena pre analize.', 188, 90, 3);
+INSERT INTO `rezultat_sesije` VALUES (862, '20.87', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-06-08', NULL, 189, 10, 1);
+INSERT INTO `rezultat_sesije` VALUES (863, '21.37', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-02-09', NULL, 190, 59, 1);
+INSERT INTO `rezultat_sesije` VALUES (864, '72.1', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-02-16', 'Paralelna analiza u duplikatu.', 190, 59, 2);
+INSERT INTO `rezultat_sesije` VALUES (865, '91.37', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-02-23', 'Paralelna analiza u duplikatu.', 190, 59, 3);
+INSERT INTO `rezultat_sesije` VALUES (866, '46.2', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-02-23', 'Uzorci cuvani na -80°C do analize.', 190, 59, 3);
+INSERT INTO `rezultat_sesije` VALUES (867, '20.71', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-03-02', 'Merenje obavljeno na kalibriranom uredjaju.', 190, 59, 4);
+INSERT INTO `rezultat_sesije` VALUES (868, '99.46', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-03-02', 'Merenje obavljeno na kalibriranom uredjaju.', 190, 59, 4);
+INSERT INTO `rezultat_sesije` VALUES (869, '95.48', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-03-09', NULL, 190, 59, 5);
+INSERT INTO `rezultat_sesije` VALUES (870, '76.66', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-03-09', 'Analizirano u roku od 4 sata od uzimanja.', 190, 59, 5);
+INSERT INTO `rezultat_sesije` VALUES (871, '73.0', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-03-25', 'Paralelna analiza u duplikatu.', 191, 10, 1);
+INSERT INTO `rezultat_sesije` VALUES (872, '75.13', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-03-25', 'Merenje obavljeno na kalibriranom uredjaju.', 191, 10, 1);
+INSERT INTO `rezultat_sesije` VALUES (873, '90.59', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-09-23', NULL, 192, 72, 1);
+INSERT INTO `rezultat_sesije` VALUES (874, '44.14', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-09-30', 'Paralelna analiza u duplikatu.', 192, 72, 2);
+INSERT INTO `rezultat_sesije` VALUES (875, '55.77', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-09-30', 'Analizirano u roku od 4 sata od uzimanja.', 192, 72, 2);
+INSERT INTO `rezultat_sesije` VALUES (876, '30.9', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-10-07', NULL, 192, 72, 3);
+INSERT INTO `rezultat_sesije` VALUES (877, '60.77', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-03-21', NULL, 193, 50, 1);
+INSERT INTO `rezultat_sesije` VALUES (878, '39.05', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-03-28', 'Paralelna analiza u duplikatu.', 193, 50, 2);
+INSERT INTO `rezultat_sesije` VALUES (879, '95.81', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-03-28', 'Uzorci cuvani na -80°C do analize.', 193, 50, 2);
+INSERT INTO `rezultat_sesije` VALUES (880, '56.72', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-07-03', NULL, 194, 3, 1);
+INSERT INTO `rezultat_sesije` VALUES (881, '18.95', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-07-03', 'Paralelna analiza u duplikatu.', 194, 3, 1);
+INSERT INTO `rezultat_sesije` VALUES (882, '35.9', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-02-15', NULL, 195, 83, 1);
+INSERT INTO `rezultat_sesije` VALUES (883, '89.67', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2024-02-22', 'Analizirano u roku od 4 sata od uzimanja.', 195, 83, 2);
+INSERT INTO `rezultat_sesije` VALUES (884, '93.2', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-02-29', 'Analizirano u roku od 4 sata od uzimanja.', 195, 83, 3);
+INSERT INTO `rezultat_sesije` VALUES (885, '18.64', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-03-07', 'Paralelna analiza u duplikatu.', 195, 83, 4);
+INSERT INTO `rezultat_sesije` VALUES (886, '63.85', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-01-03', 'Uzorci cuvani na -80°C do analize.', 196, 75, 1);
+INSERT INTO `rezultat_sesije` VALUES (887, '53.95', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-03-17', NULL, 197, 65, 1);
+INSERT INTO `rezultat_sesije` VALUES (888, '35.36', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-03-24', NULL, 197, 65, 2);
+INSERT INTO `rezultat_sesije` VALUES (889, '56.88', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-10-17', 'Analizirano u roku od 4 sata od uzimanja.', 198, 39, 1);
+INSERT INTO `rezultat_sesije` VALUES (890, '92.61', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-10-17', 'Merenje obavljeno na kalibriranom uredjaju.', 198, 39, 1);
+INSERT INTO `rezultat_sesije` VALUES (891, '89.99', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-10-24', 'Analizirano u roku od 4 sata od uzimanja.', 198, 39, 2);
+INSERT INTO `rezultat_sesije` VALUES (892, '17.82', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-10-24', 'Analizirano u roku od 4 sata od uzimanja.', 198, 39, 2);
+INSERT INTO `rezultat_sesije` VALUES (893, '97.15', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-04-22', 'Uzorci cuvani na -80°C do analize.', 199, 57, 1);
+INSERT INTO `rezultat_sesije` VALUES (894, '39.44', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-07-02', NULL, 200, 4, 1);
+INSERT INTO `rezultat_sesije` VALUES (895, '50.81', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-07-09', 'Merenje obavljeno na kalibriranom uredjaju.', 200, 4, 2);
+INSERT INTO `rezultat_sesije` VALUES (896, '73.61', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-07-09', 'Temperatura uzoraka proverena pre analize.', 200, 4, 2);
+INSERT INTO `rezultat_sesije` VALUES (897, '19.04', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-07-16', NULL, 200, 4, 3);
+INSERT INTO `rezultat_sesije` VALUES (898, '27.13', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-07-16', 'Temperatura uzoraka proverena pre analize.', 200, 4, 3);
+INSERT INTO `rezultat_sesije` VALUES (899, '32.13', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-03-27', NULL, 201, 18, 1);
+INSERT INTO `rezultat_sesije` VALUES (900, '70.59', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2024-04-03', NULL, 201, 18, 2);
+INSERT INTO `rezultat_sesije` VALUES (901, '53.6', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-11-03', NULL, 202, 70, 1);
+INSERT INTO `rezultat_sesije` VALUES (902, '21.86', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-11-10', 'Merenje obavljeno na kalibriranom uredjaju.', 202, 70, 2);
+INSERT INTO `rezultat_sesije` VALUES (903, '95.57', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-11-10', 'Uzorci cuvani na -80°C do analize.', 202, 70, 2);
+INSERT INTO `rezultat_sesije` VALUES (904, '49.08', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-11-17', 'Uzorci cuvani na -80°C do analize.', 202, 70, 3);
+INSERT INTO `rezultat_sesije` VALUES (905, '13.49', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-01-13', 'Analizirano u roku od 4 sata od uzimanja.', 203, 94, 1);
+INSERT INTO `rezultat_sesije` VALUES (906, '66.79', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-01-20', NULL, 203, 94, 2);
+INSERT INTO `rezultat_sesije` VALUES (907, '53.58', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-01-20', 'Paralelna analiza u duplikatu.', 203, 94, 2);
+INSERT INTO `rezultat_sesije` VALUES (908, '85.65', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-01-27', NULL, 203, 94, 3);
+INSERT INTO `rezultat_sesije` VALUES (909, '54.12', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-01-27', NULL, 203, 94, 3);
+INSERT INTO `rezultat_sesije` VALUES (910, '58.9', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-02-03', 'Merenje obavljeno na kalibriranom uredjaju.', 203, 94, 4);
+INSERT INTO `rezultat_sesije` VALUES (911, '29.7', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-02-03', NULL, 203, 94, 4);
+INSERT INTO `rezultat_sesije` VALUES (912, '39.28', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-02-10', NULL, 203, 94, 5);
+INSERT INTO `rezultat_sesije` VALUES (913, '20.42', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-02-10', NULL, 203, 94, 5);
+INSERT INTO `rezultat_sesije` VALUES (914, '41.28', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-02-13', 'Paralelna analiza u duplikatu.', 204, 72, 1);
+INSERT INTO `rezultat_sesije` VALUES (915, '85.6', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-02-20', NULL, 204, 72, 2);
+INSERT INTO `rezultat_sesije` VALUES (916, '71.84', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-02-20', 'Analizirano u roku od 4 sata od uzimanja.', 204, 72, 2);
+INSERT INTO `rezultat_sesije` VALUES (917, '55.67', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-02-27', 'Temperatura uzoraka proverena pre analize.', 204, 72, 3);
+INSERT INTO `rezultat_sesije` VALUES (918, '60.6', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-02-27', 'Analizirano u roku od 4 sata od uzimanja.', 204, 72, 3);
+INSERT INTO `rezultat_sesije` VALUES (919, '47.01', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-07-06', NULL, 205, 74, 1);
+INSERT INTO `rezultat_sesije` VALUES (920, '45.88', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-07-06', 'Analizirano u roku od 4 sata od uzimanja.', 205, 74, 1);
+INSERT INTO `rezultat_sesije` VALUES (921, '75.53', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-07-13', 'Temperatura uzoraka proverena pre analize.', 205, 74, 2);
+INSERT INTO `rezultat_sesije` VALUES (922, '37.76', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-07-13', 'Uzorci cuvani na -80°C do analize.', 205, 74, 2);
+INSERT INTO `rezultat_sesije` VALUES (923, '58.24', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-07-20', 'Merenje obavljeno na kalibriranom uredjaju.', 205, 74, 3);
+INSERT INTO `rezultat_sesije` VALUES (924, '21.63', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-07-27', 'Temperatura uzoraka proverena pre analize.', 205, 74, 4);
+INSERT INTO `rezultat_sesije` VALUES (925, '95.52', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-07-27', NULL, 205, 74, 4);
+INSERT INTO `rezultat_sesije` VALUES (926, '80.23', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-08-03', NULL, 205, 74, 5);
+INSERT INTO `rezultat_sesije` VALUES (927, '68.94', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-02-07', 'Uzorci cuvani na -80°C do analize.', 206, 11, 1);
+INSERT INTO `rezultat_sesije` VALUES (928, '58.19', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-02-14', NULL, 206, 11, 2);
+INSERT INTO `rezultat_sesije` VALUES (929, '87.37', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-02-14', 'Analizirano u roku od 4 sata od uzimanja.', 206, 11, 2);
+INSERT INTO `rezultat_sesije` VALUES (930, '91.95', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-02-21', NULL, 206, 11, 3);
+INSERT INTO `rezultat_sesije` VALUES (931, '59.76', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-02-28', 'Temperatura uzoraka proverena pre analize.', 207, 93, 1);
+INSERT INTO `rezultat_sesije` VALUES (932, '86.08', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-03-07', 'Merenje obavljeno na kalibriranom uredjaju.', 207, 93, 2);
+INSERT INTO `rezultat_sesije` VALUES (933, '81.21', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-03-14', 'Paralelna analiza u duplikatu.', 207, 93, 3);
+INSERT INTO `rezultat_sesije` VALUES (934, '35.48', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-03-14', 'Uzorci cuvani na -80°C do analize.', 207, 93, 3);
+INSERT INTO `rezultat_sesije` VALUES (935, '13.04', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-03-21', 'Merenje obavljeno na kalibriranom uredjaju.', 207, 93, 4);
+INSERT INTO `rezultat_sesije` VALUES (936, '68.97', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-03-28', 'Analizirano u roku od 4 sata od uzimanja.', 207, 93, 5);
+INSERT INTO `rezultat_sesije` VALUES (937, '87.57', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-03-28', 'Merenje obavljeno na kalibriranom uredjaju.', 207, 93, 5);
+INSERT INTO `rezultat_sesije` VALUES (938, '11.81', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-06-15', 'Paralelna analiza u duplikatu.', 208, 83, 1);
+INSERT INTO `rezultat_sesije` VALUES (939, '18.6', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-06-15', NULL, 208, 83, 1);
+INSERT INTO `rezultat_sesije` VALUES (940, '84.82', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-06-22', NULL, 208, 83, 2);
+INSERT INTO `rezultat_sesije` VALUES (941, '56.11', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-06-29', 'Analizirano u roku od 4 sata od uzimanja.', 208, 83, 3);
+INSERT INTO `rezultat_sesije` VALUES (942, '34.66', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-06-29', 'Merenje obavljeno na kalibriranom uredjaju.', 208, 83, 3);
+INSERT INTO `rezultat_sesije` VALUES (943, '97.22', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-07-06', NULL, 208, 83, 4);
+INSERT INTO `rezultat_sesije` VALUES (944, '43.89', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-07-06', 'Merenje obavljeno na kalibriranom uredjaju.', 208, 83, 4);
+INSERT INTO `rezultat_sesije` VALUES (945, '97.01', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-07-19', 'Analizirano u roku od 4 sata od uzimanja.', 209, 29, 1);
+INSERT INTO `rezultat_sesije` VALUES (946, '35.6', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-07-26', 'Uzorci cuvani na -80°C do analize.', 209, 29, 2);
+INSERT INTO `rezultat_sesije` VALUES (947, '44.41', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-07-26', NULL, 209, 29, 2);
+INSERT INTO `rezultat_sesije` VALUES (948, '78.64', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-08-02', 'Merenje obavljeno na kalibriranom uredjaju.', 209, 29, 3);
+INSERT INTO `rezultat_sesije` VALUES (949, '50.7', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-08-02', 'Temperatura uzoraka proverena pre analize.', 209, 29, 3);
+INSERT INTO `rezultat_sesije` VALUES (950, '79.4', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-05-22', NULL, 210, 24, 1);
+INSERT INTO `rezultat_sesije` VALUES (951, '52.91', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-05-22', 'Analizirano u roku od 4 sata od uzimanja.', 210, 24, 1);
+INSERT INTO `rezultat_sesije` VALUES (952, '22.94', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-05-29', 'Merenje obavljeno na kalibriranom uredjaju.', 210, 24, 2);
+INSERT INTO `rezultat_sesije` VALUES (953, '18.58', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-05-29', 'Uzorci cuvani na -80°C do analize.', 210, 24, 2);
+INSERT INTO `rezultat_sesije` VALUES (954, '63.4', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-06-05', 'Paralelna analiza u duplikatu.', 210, 24, 3);
+INSERT INTO `rezultat_sesije` VALUES (955, '46.28', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-06-05', 'Uzorci cuvani na -80°C do analize.', 210, 24, 3);
+INSERT INTO `rezultat_sesije` VALUES (956, '79.06', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-07-18', NULL, 211, 71, 1);
+INSERT INTO `rezultat_sesije` VALUES (957, '76.64', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-07-25', 'Temperatura uzoraka proverena pre analize.', 211, 71, 2);
+INSERT INTO `rezultat_sesije` VALUES (958, '38.93', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-07-25', NULL, 211, 71, 2);
+INSERT INTO `rezultat_sesije` VALUES (959, '34.13', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-08-01', NULL, 211, 71, 3);
+INSERT INTO `rezultat_sesije` VALUES (960, '38.17', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-09-15', 'Uzorci cuvani na -80°C do analize.', 212, 38, 1);
+INSERT INTO `rezultat_sesije` VALUES (961, '38.96', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-09-15', NULL, 212, 38, 1);
+INSERT INTO `rezultat_sesije` VALUES (962, '92.9', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-09-22', 'Merenje obavljeno na kalibriranom uredjaju.', 212, 38, 2);
+INSERT INTO `rezultat_sesije` VALUES (963, '21.45', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-09-29', 'Paralelna analiza u duplikatu.', 212, 38, 3);
+INSERT INTO `rezultat_sesije` VALUES (964, '56.79', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-09-29', 'Paralelna analiza u duplikatu.', 212, 38, 3);
+INSERT INTO `rezultat_sesije` VALUES (965, '49.38', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-10-06', 'Temperatura uzoraka proverena pre analize.', 212, 38, 4);
+INSERT INTO `rezultat_sesije` VALUES (966, '54.56', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-10-13', NULL, 212, 38, 5);
+INSERT INTO `rezultat_sesije` VALUES (967, '22.59', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-10-13', NULL, 212, 38, 5);
+INSERT INTO `rezultat_sesije` VALUES (968, '10.83', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-12-06', NULL, 213, 26, 1);
+INSERT INTO `rezultat_sesije` VALUES (969, '99.61', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-12-06', 'Analizirano u roku od 4 sata od uzimanja.', 213, 26, 1);
+INSERT INTO `rezultat_sesije` VALUES (970, '65.35', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-12-13', 'Paralelna analiza u duplikatu.', 213, 26, 2);
+INSERT INTO `rezultat_sesije` VALUES (971, '22.74', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-12-13', 'Uzorci cuvani na -80°C do analize.', 213, 26, 2);
+INSERT INTO `rezultat_sesije` VALUES (972, '56.74', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-12-20', NULL, 213, 26, 3);
+INSERT INTO `rezultat_sesije` VALUES (973, '51.65', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-12-20', 'Paralelna analiza u duplikatu.', 213, 26, 3);
+INSERT INTO `rezultat_sesije` VALUES (974, '57.19', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-12-27', 'Temperatura uzoraka proverena pre analize.', 213, 26, 4);
+INSERT INTO `rezultat_sesije` VALUES (975, '47.46', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-04-14', NULL, 214, 17, 1);
+INSERT INTO `rezultat_sesije` VALUES (976, '16.03', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-04-14', 'Analizirano u roku od 4 sata od uzimanja.', 214, 17, 1);
+INSERT INTO `rezultat_sesije` VALUES (977, '27.93', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-04-21', NULL, 214, 17, 2);
+INSERT INTO `rezultat_sesije` VALUES (978, '18.52', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-04-28', NULL, 214, 17, 3);
+INSERT INTO `rezultat_sesije` VALUES (979, '63.49', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-04-28', NULL, 214, 17, 3);
+INSERT INTO `rezultat_sesije` VALUES (980, '41.04', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-05-05', 'Uzorci cuvani na -80°C do analize.', 214, 17, 4);
+INSERT INTO `rezultat_sesije` VALUES (981, '35.57', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-05-12', 'Analizirano u roku od 4 sata od uzimanja.', 214, 17, 5);
+INSERT INTO `rezultat_sesije` VALUES (982, '43.05', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-05-12', 'Analizirano u roku od 4 sata od uzimanja.', 214, 17, 5);
+INSERT INTO `rezultat_sesije` VALUES (983, '16.97', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-11-23', 'Merenje obavljeno na kalibriranom uredjaju.', 215, 80, 1);
+INSERT INTO `rezultat_sesije` VALUES (984, '35.2', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-11-30', 'Merenje obavljeno na kalibriranom uredjaju.', 215, 80, 2);
+INSERT INTO `rezultat_sesije` VALUES (985, '81.71', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-12-07', NULL, 215, 80, 3);
+INSERT INTO `rezultat_sesije` VALUES (986, '61.8', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-12-13', 'Analizirano u roku od 4 sata od uzimanja.', 216, 58, 1);
+INSERT INTO `rezultat_sesije` VALUES (987, '96.99', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-12-13', NULL, 216, 58, 1);
+INSERT INTO `rezultat_sesije` VALUES (988, '25.13', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-12-20', 'Uzorci cuvani na -80°C do analize.', 216, 58, 2);
+INSERT INTO `rezultat_sesije` VALUES (989, '93.65', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-04-08', 'Paralelna analiza u duplikatu.', 217, 20, 1);
+INSERT INTO `rezultat_sesije` VALUES (990, '24.83', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-04-15', NULL, 217, 20, 2);
+INSERT INTO `rezultat_sesije` VALUES (991, '90.63', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-04-22', 'Paralelna analiza u duplikatu.', 217, 20, 3);
+INSERT INTO `rezultat_sesije` VALUES (992, '48.28', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-11-18', NULL, 218, 55, 1);
+INSERT INTO `rezultat_sesije` VALUES (993, '37.23', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-11-18', 'Uzorci cuvani na -80°C do analize.', 218, 55, 1);
+INSERT INTO `rezultat_sesije` VALUES (994, '43.95', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-11-25', NULL, 218, 55, 2);
+INSERT INTO `rezultat_sesije` VALUES (995, '41.95', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-11-25', NULL, 218, 55, 2);
+INSERT INTO `rezultat_sesije` VALUES (996, '89.49', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-12-02', 'Paralelna analiza u duplikatu.', 218, 55, 3);
+INSERT INTO `rezultat_sesije` VALUES (997, '74.01', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-12-09', NULL, 218, 55, 4);
+INSERT INTO `rezultat_sesije` VALUES (998, '54.1', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-12-09', 'Merenje obavljeno na kalibriranom uredjaju.', 218, 55, 4);
+INSERT INTO `rezultat_sesije` VALUES (999, '68.68', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-12-16', 'Temperatura uzoraka proverena pre analize.', 218, 55, 5);
+INSERT INTO `rezultat_sesije` VALUES (1000, '87.94', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-12-16', NULL, 218, 55, 5);
+INSERT INTO `rezultat_sesije` VALUES (1001, '29.24', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-10-12', 'Uzorci cuvani na -80°C do analize.', 219, 29, 1);
+INSERT INTO `rezultat_sesije` VALUES (1002, '44.42', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-10-12', 'Temperatura uzoraka proverena pre analize.', 219, 29, 1);
+INSERT INTO `rezultat_sesije` VALUES (1003, '49.78', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-10-19', 'Uzorci cuvani na -80°C do analize.', 219, 29, 2);
+INSERT INTO `rezultat_sesije` VALUES (1004, '62.75', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-10-26', 'Merenje obavljeno na kalibriranom uredjaju.', 219, 29, 3);
+INSERT INTO `rezultat_sesije` VALUES (1005, '92.41', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-06-18', 'Temperatura uzoraka proverena pre analize.', 220, 47, 1);
+INSERT INTO `rezultat_sesije` VALUES (1006, '64.6', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-06-18', 'Analizirano u roku od 4 sata od uzimanja.', 220, 47, 1);
+INSERT INTO `rezultat_sesije` VALUES (1007, '45.84', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-06-25', 'Analizirano u roku od 4 sata od uzimanja.', 220, 47, 2);
+INSERT INTO `rezultat_sesije` VALUES (1008, '34.67', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-06-25', 'Temperatura uzoraka proverena pre analize.', 220, 47, 2);
+INSERT INTO `rezultat_sesije` VALUES (1009, '99.74', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-07-02', NULL, 220, 47, 3);
+INSERT INTO `rezultat_sesije` VALUES (1010, '54.12', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2024-07-02', 'Merenje obavljeno na kalibriranom uredjaju.', 220, 47, 3);
+INSERT INTO `rezultat_sesije` VALUES (1011, '43.25', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-03-05', 'Paralelna analiza u duplikatu.', 221, 60, 1);
+INSERT INTO `rezultat_sesije` VALUES (1012, '88.37', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-03-12', 'Merenje obavljeno na kalibriranom uredjaju.', 221, 60, 2);
+INSERT INTO `rezultat_sesije` VALUES (1013, '85.06', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-03-19', 'Temperatura uzoraka proverena pre analize.', 221, 60, 3);
+INSERT INTO `rezultat_sesije` VALUES (1014, '49.9', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-03-19', 'Temperatura uzoraka proverena pre analize.', 221, 60, 3);
+INSERT INTO `rezultat_sesije` VALUES (1015, '18.77', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-06-30', 'Analizirano u roku od 4 sata od uzimanja.', 222, 63, 1);
+INSERT INTO `rezultat_sesije` VALUES (1016, '98.5', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-06-30', 'Temperatura uzoraka proverena pre analize.', 222, 63, 1);
+INSERT INTO `rezultat_sesije` VALUES (1017, '85.35', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-07-07', 'Paralelna analiza u duplikatu.', 222, 63, 2);
+INSERT INTO `rezultat_sesije` VALUES (1018, '91.51', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-07-07', NULL, 222, 63, 2);
+INSERT INTO `rezultat_sesije` VALUES (1019, '94.64', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-07-14', NULL, 222, 63, 3);
+INSERT INTO `rezultat_sesije` VALUES (1020, '15.85', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-07-21', 'Paralelna analiza u duplikatu.', 222, 63, 4);
+INSERT INTO `rezultat_sesije` VALUES (1021, '17.56', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-07-28', 'Temperatura uzoraka proverena pre analize.', 222, 63, 5);
+INSERT INTO `rezultat_sesije` VALUES (1022, '34.79', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-07-28', NULL, 222, 63, 5);
+INSERT INTO `rezultat_sesije` VALUES (1023, '67.17', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-05-30', 'Analizirano u roku od 4 sata od uzimanja.', 223, 78, 1);
+INSERT INTO `rezultat_sesije` VALUES (1024, '60.44', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-06-06', NULL, 223, 78, 2);
+INSERT INTO `rezultat_sesije` VALUES (1025, '51.96', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-06-06', 'Merenje obavljeno na kalibriranom uredjaju.', 223, 78, 2);
+INSERT INTO `rezultat_sesije` VALUES (1026, '17.93', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-06-13', 'Paralelna analiza u duplikatu.', 223, 78, 3);
+INSERT INTO `rezultat_sesije` VALUES (1027, '75.65', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-06-13', NULL, 223, 78, 3);
+INSERT INTO `rezultat_sesije` VALUES (1028, '79.0', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-06-20', 'Uzorci cuvani na -80°C do analize.', 223, 78, 4);
+INSERT INTO `rezultat_sesije` VALUES (1029, '51.43', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-06-27', 'Uzorci cuvani na -80°C do analize.', 223, 78, 5);
+INSERT INTO `rezultat_sesije` VALUES (1030, '37.7', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-06-27', 'Uzorci cuvani na -80°C do analize.', 223, 78, 5);
+INSERT INTO `rezultat_sesije` VALUES (1031, '37.94', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-09-28', 'Analizirano u roku od 4 sata od uzimanja.', 224, 18, 1);
+INSERT INTO `rezultat_sesije` VALUES (1032, '35.1', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-10-05', NULL, 224, 18, 2);
+INSERT INTO `rezultat_sesije` VALUES (1033, '30.33', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-01-21', 'Analizirano u roku od 4 sata od uzimanja.', 225, 81, 1);
+INSERT INTO `rezultat_sesije` VALUES (1034, '89.51', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-01-21', 'Analizirano u roku od 4 sata od uzimanja.', 225, 81, 1);
+INSERT INTO `rezultat_sesije` VALUES (1035, '72.77', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-01-28', 'Merenje obavljeno na kalibriranom uredjaju.', 225, 81, 2);
+INSERT INTO `rezultat_sesije` VALUES (1036, '54.08', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-01-28', NULL, 225, 81, 2);
+INSERT INTO `rezultat_sesije` VALUES (1037, '79.51', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-02-04', NULL, 225, 81, 3);
+INSERT INTO `rezultat_sesije` VALUES (1038, '84.65', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-02-04', 'Paralelna analiza u duplikatu.', 225, 81, 3);
+INSERT INTO `rezultat_sesije` VALUES (1039, '95.46', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-02-11', NULL, 225, 81, 4);
+INSERT INTO `rezultat_sesije` VALUES (1040, '58.41', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-04-13', NULL, 226, 65, 1);
+INSERT INTO `rezultat_sesije` VALUES (1041, '68.13', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-04-20', 'Analizirano u roku od 4 sata od uzimanja.', 226, 65, 2);
+INSERT INTO `rezultat_sesije` VALUES (1042, '28.67', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-04-20', 'Analizirano u roku od 4 sata od uzimanja.', 226, 65, 2);
+INSERT INTO `rezultat_sesije` VALUES (1043, '56.19', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-02-08', 'Analizirano u roku od 4 sata od uzimanja.', 227, 75, 1);
+INSERT INTO `rezultat_sesije` VALUES (1044, '52.09', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-11-02', 'Merenje obavljeno na kalibriranom uredjaju.', 228, 34, 1);
+INSERT INTO `rezultat_sesije` VALUES (1045, '52.76', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-08-18', NULL, 229, 20, 1);
+INSERT INTO `rezultat_sesije` VALUES (1046, '60.73', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-08-25', 'Temperatura uzoraka proverena pre analize.', 229, 20, 2);
+INSERT INTO `rezultat_sesije` VALUES (1047, '39.01', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-08-25', NULL, 229, 20, 2);
+INSERT INTO `rezultat_sesije` VALUES (1048, '24.29', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-09-01', NULL, 229, 20, 3);
+INSERT INTO `rezultat_sesije` VALUES (1049, '68.3', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-05-19', 'Paralelna analiza u duplikatu.', 230, 99, 1);
+INSERT INTO `rezultat_sesije` VALUES (1050, '92.17', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-05-19', 'Paralelna analiza u duplikatu.', 230, 99, 1);
+INSERT INTO `rezultat_sesije` VALUES (1051, '59.2', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-02-12', NULL, 231, 65, 1);
+INSERT INTO `rezultat_sesije` VALUES (1052, '82.82', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-02-12', NULL, 231, 65, 1);
+INSERT INTO `rezultat_sesije` VALUES (1053, '52.62', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-02-19', 'Analizirano u roku od 4 sata od uzimanja.', 231, 65, 2);
+INSERT INTO `rezultat_sesije` VALUES (1054, '75.1', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-02-19', NULL, 231, 65, 2);
+INSERT INTO `rezultat_sesije` VALUES (1055, '71.06', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2024-05-19', 'Temperatura uzoraka proverena pre analize.', 232, 65, 1);
+INSERT INTO `rezultat_sesije` VALUES (1056, '97.36', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-05-19', 'Merenje obavljeno na kalibriranom uredjaju.', 232, 65, 1);
+INSERT INTO `rezultat_sesije` VALUES (1057, '48.33', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2024-05-26', NULL, 232, 65, 2);
+INSERT INTO `rezultat_sesije` VALUES (1058, '63.37', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-05-26', 'Paralelna analiza u duplikatu.', 232, 65, 2);
+INSERT INTO `rezultat_sesije` VALUES (1059, '89.78', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-02-16', 'Uzorci cuvani na -80°C do analize.', 233, 79, 1);
+INSERT INTO `rezultat_sesije` VALUES (1060, '95.62', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2024-02-16', 'Paralelna analiza u duplikatu.', 233, 79, 1);
+INSERT INTO `rezultat_sesije` VALUES (1061, '69.7', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2024-02-23', 'Merenje obavljeno na kalibriranom uredjaju.', 233, 79, 2);
+INSERT INTO `rezultat_sesije` VALUES (1062, '81.35', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-07-04', NULL, 234, 18, 1);
+INSERT INTO `rezultat_sesije` VALUES (1063, '51.28', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-07-04', NULL, 234, 18, 1);
+INSERT INTO `rezultat_sesije` VALUES (1064, '69.27', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-07-11', 'Paralelna analiza u duplikatu.', 234, 18, 2);
+INSERT INTO `rezultat_sesije` VALUES (1065, '37.67', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-01-25', 'Uzorci cuvani na -80°C do analize.', 235, 73, 1);
+INSERT INTO `rezultat_sesije` VALUES (1066, '87.19', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-01-25', 'Merenje obavljeno na kalibriranom uredjaju.', 235, 73, 1);
+INSERT INTO `rezultat_sesije` VALUES (1067, '23.87', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-02-01', NULL, 235, 73, 2);
+INSERT INTO `rezultat_sesije` VALUES (1068, '52.96', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-02-08', 'Merenje obavljeno na kalibriranom uredjaju.', 235, 73, 3);
+INSERT INTO `rezultat_sesije` VALUES (1069, '59.48', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2024-02-15', 'Uzorci cuvani na -80°C do analize.', 235, 73, 4);
+INSERT INTO `rezultat_sesije` VALUES (1070, '92.15', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-02-15', NULL, 235, 73, 4);
+INSERT INTO `rezultat_sesije` VALUES (1071, '73.55', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2024-02-22', NULL, 235, 73, 5);
+INSERT INTO `rezultat_sesije` VALUES (1072, '21.56', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-02-22', NULL, 235, 73, 5);
+INSERT INTO `rezultat_sesije` VALUES (1073, '90.81', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-08-14', NULL, 236, 62, 1);
+INSERT INTO `rezultat_sesije` VALUES (1074, '63.72', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-08-14', 'Merenje obavljeno na kalibriranom uredjaju.', 236, 62, 1);
+INSERT INTO `rezultat_sesije` VALUES (1075, '53.94', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2022-08-21', 'Temperatura uzoraka proverena pre analize.', 236, 62, 2);
+INSERT INTO `rezultat_sesije` VALUES (1076, '29.95', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-08-21', 'Paralelna analiza u duplikatu.', 236, 62, 2);
+INSERT INTO `rezultat_sesije` VALUES (1077, '43.22', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-08-28', 'Temperatura uzoraka proverena pre analize.', 236, 62, 3);
+INSERT INTO `rezultat_sesije` VALUES (1078, '92.3', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-09-04', 'Uzorci cuvani na -80°C do analize.', 236, 62, 4);
+INSERT INTO `rezultat_sesije` VALUES (1079, '22.43', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2022-09-04', 'Temperatura uzoraka proverena pre analize.', 236, 62, 4);
+INSERT INTO `rezultat_sesije` VALUES (1080, '37.17', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-09-11', NULL, 236, 62, 5);
+INSERT INTO `rezultat_sesije` VALUES (1081, '68.86', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-09-29', 'Paralelna analiza u duplikatu.', 237, 63, 1);
+INSERT INTO `rezultat_sesije` VALUES (1082, '35.64', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-09-29', NULL, 237, 63, 1);
+INSERT INTO `rezultat_sesije` VALUES (1083, '33.49', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-10-06', 'Paralelna analiza u duplikatu.', 237, 63, 2);
+INSERT INTO `rezultat_sesije` VALUES (1084, '45.84', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-10-13', 'Merenje obavljeno na kalibriranom uredjaju.', 237, 63, 3);
+INSERT INTO `rezultat_sesije` VALUES (1085, '82.55', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-10-20', 'Merenje obavljeno na kalibriranom uredjaju.', 237, 63, 4);
+INSERT INTO `rezultat_sesije` VALUES (1086, '69.02', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2022-10-20', 'Temperatura uzoraka proverena pre analize.', 237, 63, 4);
+INSERT INTO `rezultat_sesije` VALUES (1087, '38.71', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-10-27', NULL, 237, 63, 5);
+INSERT INTO `rezultat_sesije` VALUES (1088, '11.04', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-06-16', NULL, 238, 30, 1);
+INSERT INTO `rezultat_sesije` VALUES (1089, '48.02', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-06-16', 'Analizirano u roku od 4 sata od uzimanja.', 238, 30, 1);
+INSERT INTO `rezultat_sesije` VALUES (1090, '33.28', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-06-23', 'Merenje obavljeno na kalibriranom uredjaju.', 238, 30, 2);
+INSERT INTO `rezultat_sesije` VALUES (1091, '64.32', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-06-23', NULL, 238, 30, 2);
+INSERT INTO `rezultat_sesije` VALUES (1092, '74.07', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-04-12', NULL, 239, 47, 1);
+INSERT INTO `rezultat_sesije` VALUES (1093, '20.05', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-04-12', NULL, 239, 47, 1);
+INSERT INTO `rezultat_sesije` VALUES (1094, '88.32', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-04-19', 'Paralelna analiza u duplikatu.', 239, 47, 2);
+INSERT INTO `rezultat_sesije` VALUES (1095, '10.63', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-04-19', 'Analizirano u roku od 4 sata od uzimanja.', 239, 47, 2);
+INSERT INTO `rezultat_sesije` VALUES (1096, '56.34', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-04-26', NULL, 239, 47, 3);
+INSERT INTO `rezultat_sesije` VALUES (1097, '14.37', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2022-04-17', 'Temperatura uzoraka proverena pre analize.', 240, 6, 1);
+INSERT INTO `rezultat_sesije` VALUES (1098, '20.94', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-04-17', NULL, 240, 6, 1);
+INSERT INTO `rezultat_sesije` VALUES (1099, '14.51', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-04-24', NULL, 240, 6, 2);
+INSERT INTO `rezultat_sesije` VALUES (1100, '32.71', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2022-04-24', 'Analizirano u roku od 4 sata od uzimanja.', 240, 6, 2);
+INSERT INTO `rezultat_sesije` VALUES (1101, '58.84', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2022-05-01', 'Analizirano u roku od 4 sata od uzimanja.', 240, 6, 3);
+INSERT INTO `rezultat_sesije` VALUES (1102, '47.53', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-05-08', NULL, 240, 6, 4);
+INSERT INTO `rezultat_sesije` VALUES (1103, '36.79', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-05-08', 'Merenje obavljeno na kalibriranom uredjaju.', 240, 6, 4);
+INSERT INTO `rezultat_sesije` VALUES (1104, '75.86', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2022-05-15', NULL, 240, 6, 5);
+INSERT INTO `rezultat_sesije` VALUES (1105, '32.37', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2022-05-15', 'Merenje obavljeno na kalibriranom uredjaju.', 240, 6, 5);
+INSERT INTO `rezultat_sesije` VALUES (1106, '75.4', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-05-05', NULL, 241, 67, 1);
+INSERT INTO `rezultat_sesije` VALUES (1107, '90.34', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-05-12', NULL, 241, 67, 2);
+INSERT INTO `rezultat_sesije` VALUES (1108, '72.0', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2024-05-12', NULL, 241, 67, 2);
+INSERT INTO `rezultat_sesije` VALUES (1109, '16.89', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-05-19', 'Temperatura uzoraka proverena pre analize.', 241, 67, 3);
+INSERT INTO `rezultat_sesije` VALUES (1110, '64.84', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-05-26', 'Merenje obavljeno na kalibriranom uredjaju.', 241, 67, 4);
+INSERT INTO `rezultat_sesije` VALUES (1111, '56.13', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-06-02', 'Merenje obavljeno na kalibriranom uredjaju.', 241, 67, 5);
+INSERT INTO `rezultat_sesije` VALUES (1112, '40.4', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-06-02', 'Analizirano u roku od 4 sata od uzimanja.', 241, 67, 5);
+INSERT INTO `rezultat_sesije` VALUES (1113, '46.06', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-01-22', 'Analizirano u roku od 4 sata od uzimanja.', 242, 34, 1);
+INSERT INTO `rezultat_sesije` VALUES (1114, '74.94', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-01-22', 'Merenje obavljeno na kalibriranom uredjaju.', 242, 34, 1);
+INSERT INTO `rezultat_sesije` VALUES (1115, '96.85', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-06-15', 'Analizirano u roku od 4 sata od uzimanja.', 243, 49, 1);
+INSERT INTO `rezultat_sesije` VALUES (1116, '99.53', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-06-15', 'Uzorci cuvani na -80°C do analize.', 243, 49, 1);
+INSERT INTO `rezultat_sesije` VALUES (1117, '43.68', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-06-22', 'Uzorci cuvani na -80°C do analize.', 243, 49, 2);
+INSERT INTO `rezultat_sesije` VALUES (1118, '34.73', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2023-06-29', 'Paralelna analiza u duplikatu.', 243, 49, 3);
+INSERT INTO `rezultat_sesije` VALUES (1119, '34.91', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-06-29', 'Temperatura uzoraka proverena pre analize.', 243, 49, 3);
+INSERT INTO `rezultat_sesije` VALUES (1120, '91.87', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-07-06', 'Analizirano u roku od 4 sata od uzimanja.', 243, 49, 4);
+INSERT INTO `rezultat_sesije` VALUES (1121, '34.54', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-07-06', 'Uzorci cuvani na -80°C do analize.', 243, 49, 4);
+INSERT INTO `rezultat_sesije` VALUES (1122, '80.38', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2022-12-29', 'Paralelna analiza u duplikatu.', 244, 49, 1);
+INSERT INTO `rezultat_sesije` VALUES (1123, '34.03', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-01-05', NULL, 244, 49, 2);
+INSERT INTO `rezultat_sesije` VALUES (1124, '18.74', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-01-05', 'Temperatura uzoraka proverena pre analize.', 244, 49, 2);
+INSERT INTO `rezultat_sesije` VALUES (1125, '29.89', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-01-12', 'Analizirano u roku od 4 sata od uzimanja.', 244, 49, 3);
+INSERT INTO `rezultat_sesije` VALUES (1126, '75.53', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2023-01-12', NULL, 244, 49, 3);
+INSERT INTO `rezultat_sesije` VALUES (1127, '67.12', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-01-19', NULL, 244, 49, 4);
+INSERT INTO `rezultat_sesije` VALUES (1128, '52.8', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-01-19', 'Temperatura uzoraka proverena pre analize.', 244, 49, 4);
+INSERT INTO `rezultat_sesije` VALUES (1129, '40.65', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2024-06-28', NULL, 245, 45, 1);
+INSERT INTO `rezultat_sesije` VALUES (1130, '23.66', 'Uzorak jednog pacijenta iskljucen zbog neadekvatnog uzorkovanja.', '2024-06-28', NULL, 245, 45, 1);
+INSERT INTO `rezultat_sesije` VALUES (1131, '57.9', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2024-07-05', NULL, 245, 45, 2);
+INSERT INTO `rezultat_sesije` VALUES (1132, '46.26', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2024-07-12', 'Merenje obavljeno na kalibriranom uredjaju.', 245, 45, 3);
+INSERT INTO `rezultat_sesije` VALUES (1133, '66.82', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2024-07-12', NULL, 245, 45, 3);
+INSERT INTO `rezultat_sesije` VALUES (1134, '28.68', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-03-28', NULL, 246, 1, 1);
+INSERT INTO `rezultat_sesije` VALUES (1135, '36.26', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-04-04', NULL, 246, 1, 2);
+INSERT INTO `rezultat_sesije` VALUES (1136, '70.7', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2023-04-04', 'Paralelna analiza u duplikatu.', 246, 1, 2);
+INSERT INTO `rezultat_sesije` VALUES (1137, '66.18', 'Vrednosti su u granicama referentnih intervala za zdravu populaciju.', '2022-08-06', NULL, 247, 30, 1);
+INSERT INTO `rezultat_sesije` VALUES (1138, '99.61', 'Izmerene vrednosti su u ocekivanom opsegu za ovaj stadijum istrazivanja.', '2022-08-13', 'Analizirano u roku od 4 sata od uzimanja.', 247, 30, 2);
+INSERT INTO `rezultat_sesije` VALUES (1139, '60.07', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2022-08-13', 'Uzorci cuvani na -80°C do analize.', 247, 30, 2);
+INSERT INTO `rezultat_sesije` VALUES (1140, '92.9', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-09-10', NULL, 248, 24, 1);
+INSERT INTO `rezultat_sesije` VALUES (1141, '64.63', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-09-10', 'Merenje obavljeno na kalibriranom uredjaju.', 248, 24, 1);
+INSERT INTO `rezultat_sesije` VALUES (1142, '29.65', 'Primeceno blago povecanje ispitivanog parametra u odnosu na baseline vrednost.', '2023-09-17', 'Analizirano u roku od 4 sata od uzimanja.', 248, 24, 2);
+INSERT INTO `rezultat_sesije` VALUES (1143, '26.07', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-09-17', NULL, 248, 24, 2);
+INSERT INTO `rezultat_sesije` VALUES (1144, '41.68', 'Zabelezeno statisticki znacajno smanjenje markera inflamacije.', '2023-09-24', NULL, 248, 24, 3);
+INSERT INTO `rezultat_sesije` VALUES (1145, '91.03', 'Rezultati sesije ukazuju na pozitivan trend odgovora na terapiju.', '2023-09-24', NULL, 248, 24, 3);
+INSERT INTO `rezultat_sesije` VALUES (1146, '66.72', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-03-02', NULL, 249, 16, 1);
+INSERT INTO `rezultat_sesije` VALUES (1147, '55.2', 'Primecena korelacija izmedju ispitivanog biomarkera i klinickih simptoma.', '2023-03-02', NULL, 249, 16, 1);
+INSERT INTO `rezultat_sesije` VALUES (1148, '87.31', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-03-09', NULL, 249, 16, 2);
+INSERT INTO `rezultat_sesije` VALUES (1149, '84.34', 'Merenja ponovljena dva puta, srednja vrednost uzeta kao finalni rezultat.', '2023-03-16', 'Paralelna analiza u duplikatu.', 249, 16, 3);
+INSERT INTO `rezultat_sesije` VALUES (1150, '93.14', 'Vrednosti su konzistentne sa prethodnom sesijom, varijabilnost je minimalna.', '2023-03-16', NULL, 249, 16, 3);
+INSERT INTO `rezultat_sesije` VALUES (1151, '10.3', 'Detektovana je veca varijabilnost medjuindividualnog odgovora nego sto je ocekivano.', '2023-03-23', NULL, 249, 16, 4);
+INSERT INTO `rezultat_sesije` VALUES (1152, '69.05', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-03-23', 'Merenje obavljeno na kalibriranom uredjaju.', 249, 16, 4);
+INSERT INTO `rezultat_sesije` VALUES (1153, '62.21', 'Svi uzorci su procesovani unutar 2 sata od uzimanja, kolicina je bila adekvatna.', '2023-05-10', NULL, 250, 43, 1);
+INSERT INTO `rezultat_sesije` VALUES (1154, '46.92', 'Registrovano poboljsanje u svim pracenim parametrima u odnosu na polaznu tacku.', '2023-05-10', 'Temperatura uzoraka proverena pre analize.', 250, 43, 1);
 
+-- -----------------------------------------------------
+-- rezultat_eksprimenta
+-- -----------------------------------------------------
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 27.64, '2023-10-06', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 1, 36);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 54.58, '2022-03-05', NULL, 2, 88);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 56.02, '2022-03-02', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 3, 43);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 62.12, '2022-02-14', NULL, 4, 61);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 55.26, '2024-05-30', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 5, 39);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 56.13, '2024-07-02', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 6, 90);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 55.53, '2024-03-20', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 7, 18);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 46.95, '2023-10-06', NULL, 8, 42);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 62.75, '2022-08-22', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 9, 12);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 60.89, '2024-03-19', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 10, 53);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 54.34, '2022-04-16', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 11, 48);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 57.6, '2022-06-26', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 12, 91);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 36.41, '2022-07-21', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 13, 68);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 60.12, '2022-03-06', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 14, 26);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 46.87, '2022-10-25', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 15, 7);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 59.38, '2023-11-06', 'Izvestaj dostavljen etickoj komisiji na uvid.', 16, 60);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 52.11, '2022-10-06', NULL, 17, 16);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 56.18, '2022-08-08', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 18, 63);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 46.3, '2023-01-12', 'Izvestaj dostavljen etickoj komisiji na uvid.', 19, 61);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 49.65, '2022-04-13', NULL, 20, 34);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 68.0, '2022-07-10', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 21, 4);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 52.48, '2024-07-04', 'Izvestaj dostavljen etickoj komisiji na uvid.', 22, 74);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 43.84, '2022-11-03', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 23, 83);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 64.03, '2024-07-05', 'Izvestaj dostavljen etickoj komisiji na uvid.', 24, 53);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 30.93, '2023-05-11', 'Izvestaj dostavljen etickoj komisiji na uvid.', 25, 99);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 49.8, '2023-10-16', 'Izvestaj dostavljen etickoj komisiji na uvid.', 26, 17);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 59.48, '2023-10-09', NULL, 27, 2);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 41.7, '2023-03-20', NULL, 28, 40);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 36.16, '2022-10-17', 'Izvestaj dostavljen etickoj komisiji na uvid.', 29, 49);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 58.27, '2023-09-15', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 30, 60);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 39.91, '2023-08-15', 'Izvestaj dostavljen etickoj komisiji na uvid.', 31, 1);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 55.73, '2022-11-19', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 32, 77);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 65.5, '2023-01-18', NULL, 33, 14);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 53.47, '2022-10-26', 'Izvestaj dostavljen etickoj komisiji na uvid.', 34, 82);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 27.02, '2022-07-29', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 35, 92);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 33.16, '2022-04-07', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 36, 67);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 40.54, '2023-12-16', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 37, 77);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 62.88, '2023-07-02', 'Izvestaj dostavljen etickoj komisiji na uvid.', 38, 93);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 12.31, '2023-02-12', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 39, 34);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 56.74, '2023-01-25', 'Izvestaj dostavljen etickoj komisiji na uvid.', 40, 5);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 44.44, '2023-12-06', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 41, 92);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 39.09, '2024-05-27', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 42, 65);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 78.03, '2022-05-04', 'Izvestaj dostavljen etickoj komisiji na uvid.', 43, 72);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 59.15, '2024-02-20', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 44, 17);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 60.6, '2023-12-22', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 45, 72);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 39.0, '2022-08-26', 'Izvestaj dostavljen etickoj komisiji na uvid.', 46, 43);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 70.86, '2023-03-31', 'Izvestaj dostavljen etickoj komisiji na uvid.', 47, 29);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 86.32, '2023-09-02', NULL, 48, 43);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 82.22, '2022-03-20', NULL, 49, 60);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 37.77, '2023-05-30', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 50, 82);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 42.48, '2024-07-08', NULL, 51, 25);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 48.59, '2023-03-31', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 52, 49);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 56.22, '2023-01-10', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 53, 20);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 39.1, '2022-12-28', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 54, 73);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 97.69, '2023-06-01', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 55, 92);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 42.64, '2023-11-12', 'Izvestaj dostavljen etickoj komisiji na uvid.', 56, 81);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 34.15, '2022-08-20', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 57, 1);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 59.25, '2023-06-03', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 58, 100);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 74.29, '2022-05-23', NULL, 59, 98);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 46.85, '2023-03-28', 'Izvestaj dostavljen etickoj komisiji na uvid.', 60, 56);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 63.95, '2022-03-18', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 61, 62);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 59.01, '2022-02-15', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 62, 26);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 46.06, '2022-02-12', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 63, 42);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 63.74, '2022-09-06', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 64, 1);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 74.07, '2022-05-10', NULL, 65, 45);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 67.04, '2022-07-08', 'Izvestaj dostavljen etickoj komisiji na uvid.', 66, 65);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 41.07, '2023-05-20', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 67, 6);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 35.45, '2023-04-28', NULL, 68, 67);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 45.74, '2023-06-10', NULL, 69, 88);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 24.0, '2024-04-21', 'Izvestaj dostavljen etickoj komisiji na uvid.', 70, 97);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 14.68, '2024-01-25', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 71, 3);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 49.09, '2023-09-06', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 72, 28);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 44.24, '2024-02-06', 'Izvestaj dostavljen etickoj komisiji na uvid.', 73, 22);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 50.79, '2024-04-07', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 74, 5);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 28.17, '2023-12-03', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 75, 80);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 49.26, '2024-01-01', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 76, 84);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 42.25, '2022-05-17', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 77, 54);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 51.72, '2022-08-30', NULL, 78, 33);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 60.04, '2022-11-29', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 79, 88);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 47.8, '2023-11-07', 'Izvestaj dostavljen etickoj komisiji na uvid.', 80, 85);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 68.59, '2024-05-24', NULL, 81, 90);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 59.92, '2022-11-24', NULL, 82, 14);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 48.79, '2023-10-24', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 83, 14);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 61.35, '2023-01-19', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 84, 100);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 62.8, '2022-03-13', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 85, 53);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 37.66, '2022-12-15', NULL, 86, 64);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 13.47, '2022-05-11', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 87, 1);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 36.22, '2022-07-10', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 88, 74);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 69.58, '2024-01-28', NULL, 89, 100);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 44.87, '2023-04-23', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 90, 13);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 34.4, '2022-04-23', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 91, 34);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 53.32, '2023-01-28', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 92, 23);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 61.28, '2024-02-20', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 93, 87);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 62.28, '2022-01-20', NULL, 94, 13);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 36.89, '2022-12-20', NULL, 95, 18);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 15.36, '2024-06-28', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 96, 57);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 32.74, '2022-07-24', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 97, 12);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 43.22, '2022-11-06', NULL, 98, 52);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 47.91, '2024-04-16', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 99, 50);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 46.46, '2022-06-09', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 100, 84);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 67.97, '2022-05-25', NULL, 101, 93);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 49.78, '2022-07-22', 'Izvestaj dostavljen etickoj komisiji na uvid.', 102, 76);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 50.01, '2023-10-20', NULL, 103, 49);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 59.31, '2023-06-03', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 104, 88);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 74.65, '2023-05-05', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 105, 63);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 82.42, '2022-01-23', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 106, 9);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 56.81, '2023-12-11', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 107, 87);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 56.91, '2023-04-06', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 108, 44);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 58.17, '2023-01-28', NULL, 109, 94);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 53.3, '2022-06-26', NULL, 110, 87);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 44.31, '2022-02-05', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 111, 72);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 62.47, '2024-06-01', NULL, 112, 21);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 38.31, '2023-01-02', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 113, 22);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 60.48, '2023-06-14', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 114, 43);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 55.5, '2023-03-13', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 115, 71);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 64.02, '2023-04-17', 'Izvestaj dostavljen etickoj komisiji na uvid.', 116, 31);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 64.72, '2024-07-04', 'Izvestaj dostavljen etickoj komisiji na uvid.', 117, 74);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 64.64, '2023-06-11', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 118, 58);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 75.3, '2023-03-14', NULL, 119, 84);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 82.37, '2024-06-02', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 120, 5);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 38.51, '2024-08-07', NULL, 121, 78);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 41.34, '2023-01-09', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 122, 72);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 44.88, '2022-12-23', NULL, 123, 7);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 81.73, '2024-01-14', 'Izvestaj dostavljen etickoj komisiji na uvid.', 124, 99);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 19.9, '2022-05-21', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 125, 47);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 17.84, '2022-01-13', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 126, 98);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 57.52, '2023-08-15', NULL, 127, 46);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 45.34, '2022-03-26', 'Izvestaj dostavljen etickoj komisiji na uvid.', 128, 48);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 66.88, '2024-05-29', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 129, 22);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 28.52, '2022-05-21', 'Izvestaj dostavljen etickoj komisiji na uvid.', 130, 96);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 43.73, '2022-05-21', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 131, 79);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 66.29, '2024-06-01', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 132, 51);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 35.41, '2022-05-22', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 133, 25);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 90.38, '2024-03-11', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 134, 54);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 56.85, '2023-06-12', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 135, 58);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 46.45, '2023-08-14', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 136, 68);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 49.92, '2023-07-13', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 137, 56);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 20.91, '2024-02-12', NULL, 138, 23);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 75.41, '2023-12-13', NULL, 139, 17);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 41.12, '2023-04-12', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 140, 78);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 35.0, '2022-11-08', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 141, 89);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 60.82, '2024-04-21', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 142, 44);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 42.9, '2024-05-30', NULL, 143, 18);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 55.68, '2022-08-18', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 144, 71);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 69.1, '2023-12-29', NULL, 145, 80);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 40.58, '2023-06-24', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 146, 87);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 63.36, '2024-01-29', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 147, 89);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 40.45, '2023-08-30', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 148, 98);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 34.04, '2023-12-16', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 149, 86);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 52.0, '2024-04-24', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 150, 69);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 63.84, '2023-03-05', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 151, 67);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 43.02, '2022-08-10', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 152, 7);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 22.47, '2023-12-11', NULL, 153, 97);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 67.53, '2022-08-21', 'Izvestaj dostavljen etickoj komisiji na uvid.', 154, 19);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 48.63, '2024-05-07', 'Izvestaj dostavljen etickoj komisiji na uvid.', 155, 70);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 47.81, '2024-03-09', 'Izvestaj dostavljen etickoj komisiji na uvid.', 156, 14);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 90.16, '2023-07-02', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 157, 72);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 42.56, '2023-02-19', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 158, 90);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 74.78, '2023-07-30', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 159, 54);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 48.67, '2022-08-20', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 160, 2);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 63.98, '2023-10-28', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 161, 100);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 42.92, '2024-03-22', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 162, 91);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 22.49, '2024-03-29', 'Izvestaj dostavljen etickoj komisiji na uvid.', 163, 70);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 54.51, '2022-08-01', NULL, 164, 25);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 62.38, '2024-02-02', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 165, 10);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 57.08, '2023-04-15', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 166, 16);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 37.57, '2022-07-08', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 167, 72);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 60.7, '2023-05-24', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 168, 33);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 69.83, '2022-12-21', 'Izvestaj dostavljen etickoj komisiji na uvid.', 169, 20);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 69.47, '2023-06-04', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 170, 7);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 65.48, '2022-04-23', 'Izvestaj dostavljen etickoj komisiji na uvid.', 171, 74);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 51.65, '2022-08-15', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 172, 91);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 63.45, '2023-03-12', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 173, 9);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 31.9, '2023-01-10', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 174, 69);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 43.51, '2022-12-16', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 175, 28);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 40.09, '2023-09-05', 'Izvestaj dostavljen etickoj komisiji na uvid.', 176, 38);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 91.9, '2022-05-08', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 177, 97);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 75.33, '2023-11-13', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 178, 45);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 96.0, '2023-12-24', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 179, 80);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 44.59, '2023-02-24', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 180, 42);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 63.14, '2022-02-19', NULL, 181, 70);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 48.0, '2023-07-19', NULL, 182, 67);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 28.36, '2022-02-24', NULL, 183, 66);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 46.51, '2023-07-05', 'Izvestaj dostavljen etickoj komisiji na uvid.', 184, 84);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 19.56, '2023-10-14', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 185, 13);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 75.63, '2024-07-05', NULL, 186, 27);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 54.59, '2023-08-12', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 187, 55);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 57.88, '2023-11-18', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 188, 90);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 20.87, '2022-06-17', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 189, 10);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 65.42, '2022-03-18', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 190, 59);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 74.06, '2024-04-03', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 191, 10);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 55.35, '2022-10-16', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 192, 72);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 65.21, '2023-04-06', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 193, 50);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 37.84, '2023-07-12', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 194, 3);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 59.35, '2024-03-16', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 195, 83);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 63.85, '2023-01-12', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 196, 75);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 44.66, '2024-04-02', 'Izvestaj dostavljen etickoj komisiji na uvid.', 197, 65);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 64.33, '2022-11-02', 'Izvestaj dostavljen etickoj komisiji na uvid.', 198, 39);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 97.15, '2024-05-01', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 199, 57);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 42.01, '2023-07-25', NULL, 200, 4);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 51.36, '2024-04-12', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 201, 18);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 55.03, '2022-11-26', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 202, 70);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 46.88, '2022-02-19', NULL, 203, 94);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 63.0, '2022-03-08', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 204, 72);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 57.73, '2023-08-12', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 205, 74);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 76.61, '2024-03-01', NULL, 206, 11);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 61.73, '2023-04-06', NULL, 207, 93);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 49.59, '2022-07-15', NULL, 208, 83);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 61.27, '2022-08-11', NULL, 209, 29);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 47.25, '2024-06-14', NULL, 210, 24);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 57.19, '2023-08-10', NULL, 211, 71);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 46.85, '2022-10-22', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 212, 38);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 52.02, '2023-01-05', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 213, 26);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 36.64, '2022-05-21', 'Izvestaj dostavljen etickoj komisiji na uvid.', 214, 17);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 44.63, '2022-12-16', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 215, 80);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 61.31, '2023-12-29', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 216, 58);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 69.7, '2024-05-01', 'Izvestaj dostavljen etickoj komisiji na uvid.', 217, 20);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 60.63, '2022-12-25', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 218, 55);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 46.55, '2022-11-04', NULL, 219, 29);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 65.23, '2024-07-11', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 220, 47);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 66.64, '2024-03-28', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 221, 60);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 57.12, '2022-08-06', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 222, 63);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 55.16, '2024-07-06', 'Izvestaj dostavljen etickoj komisiji na uvid.', 223, 78);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 36.52, '2022-10-14', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 224, 18);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 72.33, '2022-02-20', NULL, 225, 81);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 51.74, '2024-04-29', NULL, 226, 65);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 56.19, '2022-02-17', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 227, 75);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 52.09, '2023-11-11', NULL, 228, 34);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 44.2, '2022-09-10', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 229, 20);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 80.23, '2022-05-28', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 230, 99);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 67.44, '2023-02-28', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 231, 65);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 70.03, '2024-06-04', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 232, 65);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 85.03, '2024-03-03', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 233, 79);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 67.3, '2022-07-20', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 234, 18);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati ukazuju na potrebu za modifikovanjem protokola u narednom izvodjenju.', 56.05, '2024-03-02', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 235, 73);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 54.19, '2022-09-20', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 236, 62);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 53.44, '2022-11-05', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 237, 63);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 39.16, '2023-07-02', 'Izvestaj dostavljen etickoj komisiji na uvid.', 238, 30);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Primeceni su ocekivani efekti, efikasnost tretmana je dokazana.', 49.88, '2023-05-05', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 239, 47);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 37.1, '2022-05-24', 'Svi podaci su cuvani u skladu sa GDPR regulativom.', 240, 6);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza je potvrdjjena, rezultati su statisticki znacajni (p < 0.05).', 59.43, '2024-06-11', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 241, 67);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 60.5, '2023-01-31', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 242, 34);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 62.3, '2023-07-15', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 243, 49);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 51.21, '2023-01-28', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 244, 49);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 47.06, '2024-07-21', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 245, 45);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Nema konkluzivnih dokaza u prilog hipotezi, istrazivanje se nastavlja.', 45.21, '2023-04-13', 'Izvestaj dostavljen etickoj komisiji na uvid.', 246, 1);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Studija je pokazala odlicnu podnoso ljivost i povoljni bezbednosni profil.', 75.29, '2022-08-22', 'Rezultati ce biti predstavljeni na godisnjoj konferenciji istrazivackog centra.', 247, 30);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Eksperiment je uspesno sproveden, dobijeni podaci ce biti osnova za fazu 2.', 57.66, '2023-10-03', 'Izvestaj dostavljen etickoj komisiji na uvid.', 248, 24);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Hipoteza nije potvrdjena, nije pronadjena statisticki znacajna razlika izmedju grupa.', 66.58, '2023-04-01', 'Analiza je obavljena od strane biostatisticara sa iskustvom u klinickim studijama.', 249, 16);
+INSERT INTO `rezultat_eksprimenta` VALUES ('Rezultati su delimicno u skladu sa hipotezom, potrebno je dalje istrazivanje.', 54.56, '2023-05-19', NULL, 250, 43);
 
+-- -----------------------------------------------------
+-- ucestvovanje
+-- -----------------------------------------------------
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 1, 36, 1, 75);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 2, 88, 1, 97);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 2, 88, 2, 63);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 2, 88, 3, 41);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 3, 43, 1, 27);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 4, 61, 1, 47);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 4, 61, 2, 66);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 4, 61, 3, 3);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 5, 39, 1, 54);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 5, 39, 2, 46);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 6, 90, 1, 9);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 6, 90, 2, 39);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 6, 90, 3, 11);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 7, 18, 1, 3);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 7, 18, 2, 83);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 8, 42, 1, 19);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 8, 42, 2, 73);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 8, 42, 3, 67);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 9, 12, 1, 89);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 9, 12, 2, 8);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 10, 53, 1, 85);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 10, 53, 2, 80);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 10, 53, 3, 54);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 10, 53, 4, 67);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 11, 48, 1, 86);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 11, 48, 2, 15);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 11, 48, 3, 64);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 11, 48, 4, 52);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 11, 48, 5, 80);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 12, 91, 1, 4);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 12, 91, 2, 61);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 12, 91, 3, 19);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 12, 91, 4, 70);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 12, 91, 5, 93);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 13, 68, 1, 13);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 13, 68, 2, 29);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 13, 68, 3, 9);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 14, 26, 1, 60);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 14, 26, 2, 57);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 14, 26, 3, 82);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 14, 26, 4, 61);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 15, 7, 1, 17);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 15, 7, 2, 70);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 16, 60, 1, 86);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 16, 60, 2, 64);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 16, 60, 3, 29);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 17, 16, 1, 29);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 17, 16, 2, 13);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 17, 16, 3, 79);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 17, 16, 4, 29);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 18, 63, 1, 94);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 18, 63, 2, 91);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 18, 63, 3, 76);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 18, 63, 4, 42);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 18, 63, 5, 85);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 19, 61, 1, 95);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 19, 61, 2, 50);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 19, 61, 3, 24);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 20, 34, 1, 82);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 21, 4, 1, 21);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 21, 4, 2, 2);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 21, 4, 3, 45);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 22, 74, 1, 74);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 22, 74, 2, 28);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 22, 74, 3, 34);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 22, 74, 4, 96);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 22, 74, 5, 99);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 23, 83, 1, 24);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 23, 83, 2, 63);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 23, 83, 3, 13);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 23, 83, 4, 34);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 24, 53, 1, 55);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 24, 53, 2, 17);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 24, 53, 3, 59);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 24, 53, 4, 71);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 25, 99, 1, 45);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 26, 17, 1, 56);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 26, 17, 2, 24);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 26, 17, 3, 25);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 26, 17, 4, 29);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 26, 17, 5, 94);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 27, 2, 1, 77);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 27, 2, 2, 68);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 27, 2, 3, 47);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 28, 40, 1, 68);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 29, 49, 1, 21);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 29, 49, 2, 22);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 29, 49, 3, 20);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 29, 49, 4, 36);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 30, 60, 1, 38);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 30, 60, 2, 54);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 30, 60, 3, 42);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 31, 1, 1, 39);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 31, 1, 2, 33);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 32, 77, 1, 94);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 32, 77, 2, 97);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 33, 14, 1, 19);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 33, 14, 2, 98);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 33, 14, 3, 21);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 33, 14, 4, 76);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 33, 14, 5, 45);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 34, 82, 1, 36);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 34, 82, 2, 16);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 34, 82, 3, 57);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 34, 82, 4, 36);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 35, 92, 1, 82);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 35, 92, 2, 40);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 36, 67, 1, 77);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 36, 67, 2, 85);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 36, 67, 3, 16);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 36, 67, 4, 10);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 36, 67, 5, 6);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 37, 77, 1, 15);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 37, 77, 2, 75);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 38, 93, 1, 89);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 38, 93, 2, 29);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 38, 93, 3, 94);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 38, 93, 4, 86);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 38, 93, 5, 56);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 39, 34, 1, 82);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 40, 5, 1, 93);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 40, 5, 2, 82);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 40, 5, 3, 86);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 40, 5, 4, 11);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 40, 5, 5, 92);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 41, 92, 1, 75);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 41, 92, 2, 76);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 42, 65, 1, 35);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 42, 65, 2, 63);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 43, 72, 1, 67);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 43, 72, 2, 78);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 43, 72, 3, 83);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 44, 17, 1, 13);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 44, 17, 2, 47);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 44, 17, 3, 92);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 44, 17, 4, 83);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 44, 17, 5, 74);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 45, 72, 1, 81);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 45, 72, 2, 4);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 45, 72, 3, 24);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 46, 43, 1, 43);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 47, 29, 1, 53);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 47, 29, 2, 59);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 47, 29, 3, 88);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 48, 43, 1, 32);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 49, 60, 1, 7);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 49, 60, 2, 90);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 49, 60, 3, 27);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 50, 82, 1, 52);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 50, 82, 2, 64);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 50, 82, 3, 46);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 50, 82, 4, 40);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 51, 25, 1, 12);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 51, 25, 2, 80);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 51, 25, 3, 24);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 51, 25, 4, 34);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 52, 49, 1, 44);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 52, 49, 2, 97);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 52, 49, 3, 42);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 52, 49, 4, 25);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 53, 20, 1, 90);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 53, 20, 2, 69);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 53, 20, 3, 80);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 54, 73, 1, 12);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 54, 73, 2, 77);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 54, 73, 3, 19);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 54, 73, 4, 46);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 54, 73, 5, 50);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 55, 92, 1, 38);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 55, 92, 2, 29);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 56, 81, 1, 32);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 56, 81, 2, 36);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 56, 81, 3, 29);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 56, 81, 4, 29);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 57, 1, 1, 28);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 57, 1, 2, 38);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 58, 100, 1, 79);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 58, 100, 2, 54);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 59, 98, 1, 24);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 60, 56, 1, 74);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 60, 56, 2, 34);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 60, 56, 3, 56);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 60, 56, 4, 31);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 60, 56, 5, 46);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 61, 62, 1, 18);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 61, 62, 2, 32);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 61, 62, 3, 65);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 61, 62, 4, 41);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 61, 62, 5, 30);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 62, 26, 1, 90);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 62, 26, 2, 35);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 62, 26, 3, 80);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 62, 26, 4, 76);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 63, 42, 1, 22);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 63, 42, 2, 58);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 63, 42, 3, 62);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 64, 1, 1, 88);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 64, 1, 2, 93);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 65, 45, 1, 33);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 65, 45, 2, 77);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 65, 45, 3, 91);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 66, 65, 1, 28);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 66, 65, 2, 69);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 67, 6, 1, 30);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 67, 6, 2, 99);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 67, 6, 3, 79);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 67, 6, 4, 97);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 67, 6, 5, 16);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 68, 67, 1, 9);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 68, 67, 2, 21);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 68, 67, 3, 77);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 68, 67, 4, 4);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 68, 67, 5, 16);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 69, 88, 1, 13);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 69, 88, 2, 90);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 69, 88, 3, 49);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 70, 97, 1, 44);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 71, 3, 1, 40);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 72, 28, 1, 91);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 73, 22, 1, 64);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 73, 22, 2, 34);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 73, 22, 3, 30);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 73, 22, 4, 82);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 73, 22, 5, 58);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 74, 5, 1, 33);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 74, 5, 2, 8);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 74, 5, 3, 48);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 74, 5, 4, 1);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 74, 5, 5, 42);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 75, 80, 1, 4);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 75, 80, 2, 23);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 75, 80, 3, 80);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 76, 84, 1, 69);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 76, 84, 2, 13);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 76, 84, 3, 48);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 77, 54, 1, 91);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 78, 33, 1, 20);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 78, 33, 2, 80);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 78, 33, 3, 16);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 78, 33, 4, 14);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 79, 88, 1, 24);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 79, 88, 2, 64);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 79, 88, 3, 20);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 80, 85, 1, 85);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 80, 85, 2, 15);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 80, 85, 3, 32);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 80, 85, 4, 31);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 80, 85, 5, 52);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 81, 90, 1, 8);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 81, 90, 2, 91);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 81, 90, 3, 12);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 82, 14, 1, 73);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 82, 14, 2, 83);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 82, 14, 3, 42);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 82, 14, 4, 98);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 82, 14, 5, 81);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 83, 14, 1, 56);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 83, 14, 2, 63);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 83, 14, 3, 14);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 83, 14, 4, 62);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 83, 14, 5, 64);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 84, 100, 1, 90);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 84, 100, 2, 6);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 85, 53, 1, 40);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 85, 53, 2, 41);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 85, 53, 3, 4);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 85, 53, 4, 50);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 86, 64, 1, 69);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 87, 1, 1, 56);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 87, 1, 2, 48);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 88, 74, 1, 13);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 88, 74, 2, 29);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 88, 74, 3, 92);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 88, 74, 4, 27);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 88, 74, 5, 49);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 89, 100, 1, 15);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 89, 100, 2, 31);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 90, 13, 1, 50);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 91, 34, 1, 52);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 92, 23, 1, 19);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 92, 23, 2, 86);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 92, 23, 3, 88);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 93, 87, 1, 84);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 93, 87, 2, 89);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 93, 87, 3, 53);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 94, 13, 1, 25);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 95, 18, 1, 77);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 95, 18, 2, 89);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 96, 57, 1, 90);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 97, 12, 1, 85);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 97, 12, 2, 82);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 98, 52, 1, 21);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 98, 52, 2, 24);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 98, 52, 3, 95);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 98, 52, 4, 92);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 99, 50, 1, 69);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 99, 50, 2, 73);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 100, 84, 1, 98);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 100, 84, 2, 26);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 100, 84, 3, 64);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 101, 93, 1, 67);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 101, 93, 2, 62);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 101, 93, 3, 30);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 101, 93, 4, 24);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 101, 93, 5, 9);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 102, 76, 1, 79);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 102, 76, 2, 95);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 103, 49, 1, 77);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 103, 49, 2, 65);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 103, 49, 3, 93);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 103, 49, 4, 73);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 104, 88, 1, 44);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 104, 88, 2, 45);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 104, 88, 3, 83);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 105, 63, 1, 49);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 105, 63, 2, 65);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 105, 63, 3, 24);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 105, 63, 4, 85);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 105, 63, 5, 57);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 106, 9, 1, 78);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 107, 87, 1, 21);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 107, 87, 2, 41);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 107, 87, 3, 88);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 108, 44, 1, 67);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 108, 44, 2, 93);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 109, 94, 1, 42);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 109, 94, 2, 19);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 109, 94, 3, 30);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 109, 94, 4, 1);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 109, 94, 5, 99);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 110, 87, 1, 98);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 110, 87, 2, 70);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 110, 87, 3, 84);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 111, 72, 1, 83);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 111, 72, 2, 88);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 111, 72, 3, 96);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 112, 21, 1, 63);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 113, 22, 1, 82);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 113, 22, 2, 20);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 113, 22, 3, 47);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 113, 22, 4, 37);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 113, 22, 5, 33);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 114, 43, 1, 95);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 115, 71, 1, 39);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 115, 71, 2, 59);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 115, 71, 3, 70);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 116, 31, 1, 17);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 116, 31, 2, 52);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 117, 74, 1, 59);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 117, 74, 2, 50);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 117, 74, 3, 44);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 117, 74, 4, 52);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 117, 74, 5, 68);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 118, 58, 1, 28);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 118, 58, 2, 25);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 119, 84, 1, 71);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 119, 84, 2, 83);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 119, 84, 3, 51);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 120, 5, 1, 14);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 120, 5, 2, 100);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 120, 5, 3, 26);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 120, 5, 4, 71);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 120, 5, 5, 50);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 121, 78, 1, 57);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 121, 78, 2, 27);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 121, 78, 3, 86);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 121, 78, 4, 96);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 121, 78, 5, 52);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 122, 72, 1, 53);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 122, 72, 2, 32);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 122, 72, 3, 41);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 123, 7, 1, 13);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 123, 7, 2, 3);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 124, 99, 1, 43);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 125, 47, 1, 46);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 125, 47, 2, 20);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 125, 47, 3, 9);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 126, 98, 1, 41);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 127, 46, 1, 44);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 127, 46, 2, 39);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 127, 46, 3, 21);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 127, 46, 4, 54);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 128, 48, 1, 80);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 128, 48, 2, 72);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 128, 48, 3, 36);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 128, 48, 4, 85);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 128, 48, 5, 13);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 129, 22, 1, 49);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 129, 22, 2, 62);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 129, 22, 3, 76);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 129, 22, 4, 75);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 129, 22, 5, 3);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 130, 96, 1, 73);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 130, 96, 2, 11);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 130, 96, 3, 23);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 130, 96, 4, 39);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 131, 79, 1, 15);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 131, 79, 2, 42);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 132, 51, 1, 11);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 132, 51, 2, 64);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 132, 51, 3, 76);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 132, 51, 4, 47);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 132, 51, 5, 66);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 133, 25, 1, 4);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 133, 25, 2, 22);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 133, 25, 3, 31);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 133, 25, 4, 58);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 134, 54, 1, 6);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 135, 58, 1, 98);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 135, 58, 2, 11);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 136, 68, 1, 5);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 136, 68, 2, 2);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 136, 68, 3, 49);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 137, 56, 1, 49);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 137, 56, 2, 89);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 137, 56, 3, 49);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 137, 56, 4, 66);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 137, 56, 5, 91);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 138, 23, 1, 45);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 138, 23, 2, 25);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 138, 23, 3, 35);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 139, 17, 1, 86);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 139, 17, 2, 41);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 139, 17, 3, 17);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 139, 17, 4, 10);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 139, 17, 5, 9);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 140, 78, 1, 31);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 140, 78, 2, 2);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 140, 78, 3, 44);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 140, 78, 4, 75);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 140, 78, 5, 43);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 141, 89, 1, 16);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 141, 89, 2, 18);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 141, 89, 3, 11);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 141, 89, 4, 92);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 142, 44, 1, 56);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 142, 44, 2, 7);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 143, 18, 1, 42);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 143, 18, 2, 26);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 144, 71, 1, 91);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 144, 71, 2, 37);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 144, 71, 3, 24);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 145, 80, 1, 23);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 145, 80, 2, 19);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 145, 80, 3, 16);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 146, 87, 1, 24);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 146, 87, 2, 21);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 146, 87, 3, 76);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 147, 89, 1, 53);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 147, 89, 2, 55);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 147, 89, 3, 95);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 147, 89, 4, 1);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 148, 98, 1, 97);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 149, 86, 1, 8);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 149, 86, 2, 45);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 149, 86, 3, 97);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 150, 69, 1, 87);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 150, 69, 2, 96);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 151, 67, 1, 76);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 151, 67, 2, 88);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 151, 67, 3, 34);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 151, 67, 4, 46);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 151, 67, 5, 64);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 152, 7, 1, 41);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 152, 7, 2, 76);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 153, 97, 1, 89);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 154, 19, 1, 60);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 154, 19, 2, 52);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 154, 19, 3, 58);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 155, 70, 1, 95);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 155, 70, 2, 4);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 155, 70, 3, 49);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 156, 14, 1, 47);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 156, 14, 2, 85);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 156, 14, 3, 76);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 156, 14, 4, 13);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 156, 14, 5, 61);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 157, 72, 1, 44);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 157, 72, 2, 64);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 157, 72, 3, 39);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 158, 90, 1, 25);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 158, 90, 2, 93);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 158, 90, 3, 56);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 159, 54, 1, 86);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 160, 2, 1, 14);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 160, 2, 2, 91);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 160, 2, 3, 38);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 161, 100, 1, 67);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 161, 100, 2, 54);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 162, 91, 1, 40);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 162, 91, 2, 81);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 162, 91, 3, 80);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 162, 91, 4, 16);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 162, 91, 5, 37);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 163, 70, 1, 48);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 163, 70, 2, 73);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 163, 70, 3, 3);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 164, 25, 1, 54);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 164, 25, 2, 42);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 164, 25, 3, 82);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 164, 25, 4, 72);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 165, 10, 1, 43);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 166, 16, 1, 42);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 166, 16, 2, 76);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 166, 16, 3, 63);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 166, 16, 4, 41);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 167, 72, 1, 97);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 167, 72, 2, 42);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 167, 72, 3, 63);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 168, 33, 1, 94);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 168, 33, 2, 58);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 168, 33, 3, 99);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 168, 33, 4, 19);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 169, 20, 1, 61);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 169, 20, 2, 82);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 169, 20, 3, 46);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 170, 7, 1, 19);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 170, 7, 2, 63);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 171, 74, 1, 69);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 171, 74, 2, 25);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 171, 74, 3, 94);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 171, 74, 4, 25);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 171, 74, 5, 49);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 172, 91, 1, 2);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 172, 91, 2, 27);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 172, 91, 3, 4);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 172, 91, 4, 83);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 172, 91, 5, 48);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 173, 9, 1, 58);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 174, 69, 1, 21);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 174, 69, 2, 14);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 175, 28, 1, 36);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 176, 38, 1, 78);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 176, 38, 2, 21);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 176, 38, 3, 3);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 176, 38, 4, 42);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 176, 38, 5, 19);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 177, 97, 1, 49);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 178, 45, 1, 56);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 178, 45, 2, 23);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 178, 45, 3, 98);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 179, 80, 1, 37);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 179, 80, 2, 97);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 179, 80, 3, 8);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 180, 42, 1, 9);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 180, 42, 2, 20);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 180, 42, 3, 21);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 181, 70, 1, 97);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 181, 70, 2, 44);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 181, 70, 3, 44);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 182, 67, 1, 52);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 182, 67, 2, 54);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 182, 67, 3, 20);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 182, 67, 4, 58);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 182, 67, 5, 98);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 183, 66, 1, 31);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 184, 84, 1, 88);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 184, 84, 2, 83);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 184, 84, 3, 6);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 185, 13, 1, 98);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 186, 27, 1, 18);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 186, 27, 2, 50);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 186, 27, 3, 66);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 186, 27, 4, 4);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 187, 55, 1, 9);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 187, 55, 2, 76);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 187, 55, 3, 30);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 187, 55, 4, 45);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 187, 55, 5, 48);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 188, 90, 1, 28);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 188, 90, 2, 1);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 188, 90, 3, 72);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 189, 10, 1, 50);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 190, 59, 1, 97);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 190, 59, 2, 26);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 190, 59, 3, 51);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 190, 59, 4, 37);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 190, 59, 5, 58);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 191, 10, 1, 24);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 192, 72, 1, 50);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 192, 72, 2, 27);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 192, 72, 3, 95);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 193, 50, 1, 87);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 193, 50, 2, 39);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 194, 3, 1, 7);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 195, 83, 1, 33);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 195, 83, 2, 4);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 195, 83, 3, 28);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 195, 83, 4, 27);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 196, 75, 1, 50);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 197, 65, 1, 51);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 197, 65, 2, 62);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 198, 39, 1, 32);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 198, 39, 2, 14);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 199, 57, 1, 80);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 200, 4, 1, 36);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 200, 4, 2, 57);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 200, 4, 3, 73);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 201, 18, 1, 7);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 201, 18, 2, 83);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 202, 70, 1, 95);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 202, 70, 2, 36);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 202, 70, 3, 3);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 203, 94, 1, 16);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 203, 94, 2, 34);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 203, 94, 3, 16);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 203, 94, 4, 23);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 203, 94, 5, 12);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 204, 72, 1, 75);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 204, 72, 2, 3);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 204, 72, 3, 94);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 205, 74, 1, 9);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 205, 74, 2, 49);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 205, 74, 3, 64);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 205, 74, 4, 53);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 205, 74, 5, 74);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 206, 11, 1, 9);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 206, 11, 2, 37);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 206, 11, 3, 35);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 207, 93, 1, 35);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 207, 93, 2, 89);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 207, 93, 3, 84);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 207, 93, 4, 56);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 207, 93, 5, 92);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 208, 83, 1, 47);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 208, 83, 2, 48);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 208, 83, 3, 70);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 208, 83, 4, 85);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 209, 29, 1, 71);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 209, 29, 2, 95);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 209, 29, 3, 23);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 210, 24, 1, 60);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 210, 24, 2, 19);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 210, 24, 3, 70);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 211, 71, 1, 56);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 211, 71, 2, 33);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 211, 71, 3, 46);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 212, 38, 1, 97);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 212, 38, 2, 44);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 212, 38, 3, 44);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 212, 38, 4, 18);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 212, 38, 5, 51);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 213, 26, 1, 15);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 213, 26, 2, 14);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 213, 26, 3, 71);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 213, 26, 4, 30);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 214, 17, 1, 15);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 214, 17, 2, 48);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 214, 17, 3, 85);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 214, 17, 4, 74);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 214, 17, 5, 53);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 215, 80, 1, 82);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 215, 80, 2, 89);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 215, 80, 3, 1);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 216, 58, 1, 19);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 216, 58, 2, 40);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 217, 20, 1, 39);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 217, 20, 2, 82);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 217, 20, 3, 4);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 218, 55, 1, 38);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 218, 55, 2, 24);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 218, 55, 3, 33);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 218, 55, 4, 55);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 218, 55, 5, 52);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 219, 29, 1, 77);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 219, 29, 2, 50);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 219, 29, 3, 39);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 220, 47, 1, 76);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 220, 47, 2, 79);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 220, 47, 3, 63);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 221, 60, 1, 41);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 221, 60, 2, 33);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 221, 60, 3, 97);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 222, 63, 1, 89);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 222, 63, 2, 63);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 222, 63, 3, 5);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 222, 63, 4, 61);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 222, 63, 5, 12);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 223, 78, 1, 93);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 223, 78, 2, 49);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 223, 78, 3, 78);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 223, 78, 4, 42);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 223, 78, 5, 100);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 224, 18, 1, 79);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 224, 18, 2, 2);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 225, 81, 1, 87);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 225, 81, 2, 57);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 225, 81, 3, 24);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 225, 81, 4, 90);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 226, 65, 1, 84);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 226, 65, 2, 75);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 227, 75, 1, 67);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 228, 34, 1, 58);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 229, 20, 1, 6);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 229, 20, 2, 43);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 229, 20, 3, 88);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 230, 99, 1, 26);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 231, 65, 1, 32);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 231, 65, 2, 100);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 232, 65, 1, 6);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 232, 65, 2, 29);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 233, 79, 1, 75);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 233, 79, 2, 92);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 234, 18, 1, 15);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 234, 18, 2, 18);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 235, 73, 1, 78);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 235, 73, 2, 64);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 235, 73, 3, 56);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', NULL, NULL, 235, 73, 4, 68);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 235, 73, 5, 70);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 236, 62, 1, 61);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 236, 62, 2, 56);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 236, 62, 3, 9);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 236, 62, 4, 86);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 236, 62, 5, 52);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 237, 63, 1, 16);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 237, 63, 2, 12);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 237, 63, 3, 26);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 237, 63, 4, 70);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 237, 63, 5, 34);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 238, 30, 1, 85);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 238, 30, 2, 53);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 239, 47, 1, 6);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 239, 47, 2, 19);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 239, 47, 3, 96);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 240, 6, 1, 48);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 240, 6, 2, 2);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 240, 6, 3, 86);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 240, 6, 4, 68);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 240, 6, 5, 18);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 241, 67, 1, 62);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 241, 67, 2, 85);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent je unapred obavestio tim o odsustvu.', NULL, 241, 67, 3, 62);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 241, 67, 4, 23);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 241, 67, 5, 82);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 242, 34, 1, 86);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 243, 49, 1, 19);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 243, 49, 2, 66);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 243, 49, 3, 22);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 243, 49, 4, 97);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 244, 49, 1, 47);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 244, 49, 2, 53);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 244, 49, 3, 6);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 244, 49, 4, 4);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 245, 45, 1, 93);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 245, 45, 2, 58);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent zatrazio privremeno odlaganje ucesca.', NULL, 245, 45, 3, 17);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', NULL, NULL, 246, 1, 1, 66);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', 'Zamenska sesija zakazana za sledeci tjedan.', NULL, 246, 1, 2, 97);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 247, 30, 1, 77);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 247, 30, 2, 99);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 248, 24, 1, 77);
+INSERT INTO `ucestvovanje` VALUES ('Aktivan', 'Prisutan', NULL, NULL, 248, 24, 2, 9);
+INSERT INTO `ucestvovanje` VALUES ('Pasivan', 'Prisutan', NULL, NULL, 248, 24, 3, 100);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 249, 16, 1, 6);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 249, 16, 2, 51);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 249, 16, 3, 84);
+INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 249, 16, 4, 69);
+INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 250, 43, 1, 61);
 
-INSERT INTO Pacijent (id_pacijent, ime, prezime, dob, pol)
-VALUES
-(1, 'Luka', 'Petrovic', '1998-03-12', 'Muski'),
-(2, 'Ana', 'Nikolic', '2001-07-25', 'Zenski'),
-(3, 'Marko', 'Jovanovic', '1995-11-04', 'Muski'),
-(4, 'Milica', 'Ilic', '2000-01-19', 'Zenski'),
-(5, 'Stefan', 'Stojanovic', '1997-06-30', 'Muski'),
-(6, 'Jelena', 'Pavlovic', '1999-09-14', 'Zenski'),
-(7, 'Nikola', 'Milosevic', '2002-04-08', 'Muski'),
-(8, 'Sara', 'Simic', '1996-12-21', 'Zenski'),
-(9, 'Petar', 'Markovic', '1994-02-17', 'Muski'),
-(10, 'Ivana', 'Popovic', '2003-05-03', 'Zenski'),
-(11, 'Uros', 'Ristic', '1998-08-11', 'Muski'),
-(12, 'Marija', 'Lazic', '2001-10-28', 'Zenski'),
-(13, 'Vuk', 'Kostic', '1997-01-07', 'Muski'),
-(14, 'Tijana', 'Savic', '2000-06-16', 'Zenski'),
-(15, 'Andrej', 'Djordjevic', '1995-09-22', 'Muski'),
-(16, 'Katarina', 'Vasic', '2002-02-09', 'Zenski'),
-(17, 'Filip', 'Matic', '1996-03-27', 'Muski'),
-(18, 'Dunja', 'Radovic', '1999-07-05', 'Zenski'),
-(19, 'Milos', 'Todorovic', '1994-11-13', 'Muski'),
-(20, 'Teodora', 'Zivkovic', '2001-12-01', 'Zenski'),
-(21, 'Pavle', 'Pantic', '1998-05-18', 'Muski'),
-(22, 'Nina', 'Mihajlovic', '2000-08-24', 'Zenski'),
-(23, 'Vanja', 'Stevanovic', '1997-04-29', 'Muski'),
-(24, 'Tamara', 'Obradovic', '2003-01-10', 'Zenski'),
-(25, 'Aleksa', 'Gajic', '1995-06-06', 'Muski'),
-(26, 'Mina', 'Krstic', '1999-02-15', 'Zenski'),
-(27, 'Ognjen', 'Jankovic', '1996-10-20', 'Muski'),
-(28, 'Isidora', 'Peric', '2002-07-12', 'Zenski'),
-(29, 'Dusan', 'Mirkovic', '1998-09-09', 'Muski'),
-(30, 'Lena', 'Mitrovic', '2001-03-31', 'Zenski'),
-(31, 'Matija', 'Stankovic', '1997-05-26', 'Muski'),
-(32, 'Sofija', 'Vukovic', '2000-11-18', 'Zenski'),
-(33, 'Relja', 'Bojovic', '1994-12-03', 'Muski'),
-(34, 'Anja', 'Marinkovic', '2003-06-22', 'Zenski'),
-(35, 'Bogdan', 'Knezevic', '1996-01-14', 'Muski'),
-(36, 'Iva', 'Mladenovic', '1999-04-04', 'Zenski'),
-(37, 'Viktor', 'Dimitrijevic', '1995-08-27', 'Muski'),
-(38, 'Una', 'Stamenkovic', '2001-02-06', 'Zenski'),
-(39, 'Mihailo', 'Lukic', '1998-10-02', 'Muski'),
-(40, 'Helena', 'Blagojevic', '2002-12-19', 'Zenski'),
-(41, 'Damjan', 'Pavicevic', '1997-07-07', 'Muski'),
-(42, 'Natalija', 'Veselinovic', '2000-09-25', 'Zenski'),
-(43, 'Kosta', 'Radosavljevic', '1996-04-13', 'Muski'),
-(44, 'Emilija', 'Milovanovic', '2003-11-09', 'Zenski'),
-(45, 'Maksim', 'Vujovic', '1995-02-28', 'Muski'),
-(46, 'Lenka', 'Maksimovic', '1999-06-17', 'Zenski'),
-(47, 'Vasilije', 'Tomic', '1994-09-05', 'Muski'),
-(48, 'Petra', 'Nedic', '2001-01-23', 'Zenski'),
-(49, 'Sava', 'Jovic', '1998-03-03', 'Muski'),
-(50, 'Marta', 'Jelic', '2002-05-15', 'Zenski'),
-(51, 'Ilija', 'Bogdanovic', '1997-12-30', 'Muski'),
-(52, 'Klara', 'Djuric', '2000-04-21', 'Zenski'),
-(53, 'Danilo', 'Rankovic', '1996-08-12', 'Muski'),
-(54, 'Lana', 'Jevtic', '2003-10-04', 'Zenski'),
-(55, 'Veljko', 'Sretenovic', '1995-05-08', 'Muski'),
-(56, 'Nadja', 'Vasiljevic', '1999-11-27', 'Zenski'),
-(57, 'Vladimir', 'Cvetkovic', '1994-07-16', 'Muski'),
-(58, 'Elena', 'Pavlov', '2001-06-11', 'Zenski'),
-(59, 'Rastko', 'Spasic', '1998-01-20', 'Muski'),
-(60, 'Mila', 'Veljkovic', '2002-03-14', 'Zenski'),
-(61, 'Andrija', 'Zaric', '1997-09-18', 'Muski'),
-(62, 'Masa', 'Kovacevic', '2000-12-08', 'Zenski'),
-(63, 'Oleg', 'Maksimovic', '1996-06-01', 'Muski'),
-(64, 'Lea', 'Tasic', '2003-02-26', 'Zenski'),
-(65, 'Nemanja', 'Stojkovic', '1995-10-10', 'Muski'),
-(66, 'Jana', 'Milosavljevic', '1999-08-03', 'Zenski'),
-(67, 'Boris', 'Vranic', '1994-04-25', 'Muski'),
-(68, 'Irina', 'Lazarevic', '2001-09-13', 'Zenski'),
-(69, 'Milan', 'Zoric', '1998-12-06', 'Muski'),
-(70, 'Olga', 'Pavicevic', '2002-07-30', 'Zenski'),
-(71, 'Dimitrije', 'Sekulic', '1997-02-12', 'Muski'),
-(72, 'Nevena', 'Radojicic', '2000-05-24', 'Zenski'),
-(73, 'Miodrag', 'Karanovic', '1996-11-17', 'Muski'),
-(74, 'Tea', 'Ivkovic', '2003-04-07', 'Zenski'),
-(75, 'Goran', 'Antonic', '1995-01-29', 'Muski'),
-(76, 'Bojana', 'Radulovic', '1999-10-18', 'Zenski'),
-(77, 'Lazar', 'Filipovic', '1994-06-09', 'Muski'),
-(78, 'Kristina', 'Zivanovic', '2001-08-22', 'Zenski'),
-(79, 'Ivan', 'Joksimovic', '1998-05-05', 'Muski'),
-(80, 'Milena', 'Kuzmanovic', '2002-01-16', 'Zenski'),
-(81, 'Teodor', 'Pavlovic', '1997-03-28', 'Muski'),
-(82, 'Sanja', 'Maric', '2000-10-11', 'Zenski'),
-(83, 'Matea', 'Ristic', '1996-07-19', 'Zenski'),
-(84, 'Stefan', 'Perisic', '2003-12-02', 'Muski'),
-(85, 'Nadja', 'Vasic', '1995-09-26', 'Zenski'),
-(86, 'Luka', 'Savic', '1999-01-12', 'Muski'),
-(87, 'Jovana', 'Ristic', '1994-03-06', 'Zenski'),
-(88, 'Mihajlo', 'Todorovic', '2001-11-20', 'Muski'),
-(89, 'Andjela', 'Kostic', '1998-06-14', 'Zenski'),
-(90, 'Filip', 'Jovanovic', '2002-09-03', 'Muski'),
-(91, 'Vukasin', 'Markovic', '1997-12-24', 'Muski'),
-(92, 'Lidija', 'Nikolic', '2000-02-18', 'Zenski'),
-(93, 'Petar', 'Stojanovic', '1996-05-27', 'Muski'),
-(94, 'Irena', 'Popovic', '2003-07-09', 'Zenski'),
-(95, 'Mladen', 'Vasic', '1995-08-15', 'Muski'),
-(96, 'Viktorija', 'Jelic', '1999-04-28', 'Zenski'),
-(97, 'Aleksandar', 'Milosevic', '1994-10-07', 'Muski'),
-(98, 'Ksenija', 'Simic', '2001-03-11', 'Zenski'),
-(99, 'Miroslav', 'Matic', '1998-07-23', 'Muski'),
-(100, 'Marina', 'Radovic', '2002-11-29', 'Zenski'),
-(101, 'Janko', 'Stevanovic', '1997-06-04', 'Muski'),
-(102, 'Lara', 'Petrovic', '2000-09-17', 'Zenski'),
-(103, 'Vera', 'Pavlovic', '1996-12-13', 'Zenski'),
-(104, 'Igor', 'Lazic', '2003-05-19', 'Muski'),
-(105, 'Tara', 'Kostic', '1999-02-02', 'Zenski');
-
-INSERT INTO Izvodjenje (rb_izvodjenja, datum, trajanje, status, beleske, id_ekspriment, id_laboratorija)
-VALUES
-
-(1, '2026-02-07', 1, 'završeno uspešno', 'Planirano više sesija u okviru istog izvođenja', 1, 57),
-(2, '2026-04-17', 2, 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 1, 76),
-(1, '2026-02-14', 2, 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 2, 94),
-(1, '2026-05-29', 1, 'otkazano', 'Pacijenti raspoređeni u više sesija', 3, 26),
-(1, '2026-01-17', 1, 'planirano', 'Korišćeni digitalni testovi i upitnici', 4, 63),
-(2, '2026-04-28', 1, 'započeto', 'Planirano više sesija u okviru istog izvođenja', 4, 82),
-(1, '2026-06-13', 1, 'započeto', 'Potrebna naknadna obrada rezultata', 5, 100),
-(2, '2026-03-21', 2, 'završeno uspešno', 'Zabeležene manje organizacione napomene', 5, 14),
-(1, '2026-06-25', 2, 'završeno uspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 6, 32),
-(4, '2026-02-13', 2, 'planirano', 'Korišćeni digitalni testovi i upitnici', 6, 89),
-(1, '2026-05-04', 2, 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 7, 69),
-(1, '2026-02-19', 2, 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 8, 1),
-(1, '2026-02-18', 1, 'planirano', 'Zabeležene manje organizacione napomene', 9, 38),
-(3, '2026-04-23', 2, 'završeno uspešno', 'Pacijenti raspoređeni u više sesija', 9, 76),
-(1, '2026-04-17', 1, 'započeto', 'Pacijenti raspoređeni u više sesija', 10, 75),
-(1, '2026-06-13', 2, 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 11, 7),
-(1, '2026-05-27', 1, 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 12, 44),
-(1, '2026-03-26', 2, 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 13, 81),
-(1, '2026-06-06', 1, 'planirano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 14, 13),
-(4, '2026-03-21', 2, 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 14, 70),
-(1, '2026-03-09', 2, 'započeto', 'Planirano više sesija u okviru istog izvođenja', 15, 50),
-(4, '2026-05-08', 1, 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 15, 2),
-(1, '2026-02-04', 2, 'završeno uspešno', 'Zabeležene manje organizacione napomene', 16, 87),
-(1, '2026-04-13', 1, 'završeno neuspešno', 'Pacijenti raspoređeni u više sesija', 17, 19),
-(1, '2026-06-30', 2, 'otkazano', 'Korišćeni digitalni testovi i upitnici', 18, 56),
-(1, '2026-02-22', 2, 'planirano', 'Potrebna naknadna obrada rezultata', 19, 93),
-(1, '2026-04-17', 2, 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 20, 25),
-(1, '2026-04-03', 2, 'završeno uspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 21, 62),
-(1, '2026-03-31', 2, 'završeno neuspešno', 'Planirano više sesija u okviru istog izvođenja', 22, 99),
-(1, '2026-06-04', 2, 'otkazano', 'Zabeležene manje organizacione napomene', 23, 31),
-(3, '2026-06-11', 2, 'započeto', 'Pacijenti raspoređeni u više sesija', 23, 69),
-(1, '2026-05-17', 2, 'planirano', 'Pacijenti raspoređeni u više sesija', 24, 68),
-(1, '2026-02-14', 1, 'započeto', 'Korišćeni digitalni testovi i upitnici', 25, 105),
-(2, '2026-03-31', 2, 'završeno uspešno', 'Planirano više sesija u okviru istog izvođenja', 25, 19),
-(1, '2026-06-08', 2, 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 26, 37),
-(2, '2026-06-25', 1, 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 26, 56),
-(1, '2026-03-07', 1, 'završeno neuspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 27, 74),
-(1, '2026-01-22', 2, 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 28, 6),
-(1, '2026-02-19', 2, 'planirano', 'Planirano više sesija u okviru istog izvođenja', 29, 43),
-(1, '2026-04-18', 2, 'započeto', 'Zabeležene manje organizacione napomene', 30, 80),
-(1, '2026-03-15', 2, 'završeno uspešno', 'Pacijenti raspoređeni u više sesija', 31, 12),
-(1, '2026-02-08', 2, 'završeno neuspešno', 'Korišćeni digitalni testovi i upitnici', 32, 49),
-(1, '2026-06-23', 2, 'otkazano', 'Potrebna naknadna obrada rezultata', 33, 86),
-(3, '2026-06-03', 2, 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 33, 19),
-(1, '2026-02-19', 2, 'planirano', 'Rezultati će biti objedinjeni nakon svih sesija', 34, 18),
-(2, '2026-02-13', 2, 'započeto', 'Pacijenti raspoređeni u više sesija', 34, 37),
-(1, '2026-03-18', 2, 'započeto', 'Izvođenje sprovedeno u kontrolisanim uslovima', 35, 55),
-(1, '2026-06-19', 2, 'završeno uspešno', 'Planirano više sesija u okviru istog izvođenja', 36, 92),
-(3, '2026-04-17', 2, 'otkazano', 'Zabeležene manje organizacione napomene', 36, 26),
-(1, '2026-02-18', 2, 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 37, 24),
-(1, '2026-05-25', 2, 'otkazano', 'Pacijenti raspoređeni u više sesija', 38, 61),
-(1, '2026-05-15', 1, 'planirano', 'Korišćeni digitalni testovi i upitnici', 39, 98),
-(1, '2026-03-29', 1, 'započeto', 'Potrebna naknadna obrada rezultata', 40, 30),
-(1, '2026-01-30', 1, 'završeno uspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 41, 67),
-(3, '2026-05-28', 2, 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 41, 105),
-(1, '2026-05-26', 2, 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 42, 104),
-(1, '2026-05-11', 2, 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 43, 36),
-(3, '2026-03-26', 2, 'započeto', 'Zabeležene manje organizacione napomene', 43, 74),
-(1, '2026-06-14', 2, 'planirano', 'Zabeležene manje organizacione napomene', 44, 73),
-(1, '2026-07-05', 1, 'započeto', 'Pacijenti raspoređeni u više sesija', 45, 5),
-(2, '2026-05-11', 2, 'završeno uspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 45, 24),
-(1, '2026-06-25', 2, 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 46, 42),
-(1, '2026-05-05', 1, 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 47, 79),
-(2, '2026-03-02', 2, 'otkazano', 'Zabeležene manje organizacione napomene', 47, 98),
-(1, '2026-04-06', 1, 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 48, 11),
-(1, '2026-06-09', 1, 'planirano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 49, 48),
-(1, '2026-06-20', 1, 'započeto', 'Planirano više sesija u okviru istog izvođenja', 50, 85),
-(2, '2026-03-07', 2, 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 50, 104),
-(1, '2026-04-04', 1, 'završeno uspešno', 'Zabeležene manje organizacione napomene', 51, 17),
-(1, '2026-06-30', 2, 'završeno neuspešno', 'Pacijenti raspoređeni u više sesija', 52, 54),
-(2, '2026-03-30', 2, 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 52, 73),
-(1, '2026-06-05', 2, 'otkazano', 'Korišćeni digitalni testovi i upitnici', 53, 91),
-(1, '2026-05-11', 2, 'planirano', 'Potrebna naknadna obrada rezultata', 54, 23),
-(1, '2026-02-03', 2, 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 55, 60),
-(1, '2026-04-25', 2, 'završeno uspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 56, 97),
-(3, '2026-02-14', 1, 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 56, 30),
-(1, '2026-06-24', 1, 'završeno neuspešno', 'Planirano više sesija u okviru istog izvođenja', 57, 29),
-(1, '2026-04-06', 2, 'otkazano', 'Zabeležene manje organizacione napomene', 58, 66),
-(1, '2026-02-27', 2, 'planirano', 'Pacijenti raspoređeni u više sesija', 59, 103),
-(4, '2026-04-21', 2, 'završeno neuspešno', 'Planirano više sesija u okviru istog izvođenja', 59, 55),
-(1, '2026-02-25', 2, 'započeto', 'Korišćeni digitalni testovi i upitnici', 60, 35),
-(1, '2026-05-03', 2, 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 61, 72),
-(3, '2026-02-08', 2, 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 61, 5),
-(1, '2026-06-25', 2, 'završeno neuspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 62, 4),
-(1, '2026-03-11', 1, 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 63, 41),
-(1, '2026-03-05', 2, 'planirano', 'Planirano više sesija u okviru istog izvođenja', 64, 78),
-(1, '2026-02-21', 2, 'započeto', 'Zabeležene manje organizacione napomene', 65, 10),
-(1, '2026-05-06', 2, 'završeno uspešno', 'Pacijenti raspoređeni u više sesija', 66, 47),
-(2, '2026-03-11', 2, 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 66, 66),
-(1, '2026-06-01', 2, 'završeno neuspešno', 'Korišćeni digitalni testovi i upitnici', 67, 84),
-(2, '2026-01-14', 2, 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 67, 103),
-(1, '2026-03-26', 1, 'otkazano', 'Potrebna naknadna obrada rezultata', 68, 16),
-(1, '2026-05-28', 1, 'planirano', 'Rezultati će biti objedinjeni nakon svih sesija', 69, 53),
-(4, '2026-02-28', 2, 'završeno neuspešno', 'Korišćeni digitalni testovi i upitnici', 69, 5),
-(1, '2026-06-08', 2, 'započeto', 'Izvođenje sprovedeno u kontrolisanim uslovima', 70, 90),
-(2, '2026-02-11', 2, 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 70, 4),
-(1, '2026-02-19', 1, 'završeno uspešno', 'Planirano više sesija u okviru istog izvođenja', 71, 22),
-(1, '2026-01-27', 2, 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 72, 59),
-(1, '2026-04-23', 1, 'otkazano', 'Pacijenti raspoređeni u više sesija', 73, 96),
-(1, '2026-06-11', 1, 'planirano', 'Korišćeni digitalni testovi i upitnici', 74, 28),
-(2, '2026-04-06', 2, 'započeto', 'Planirano više sesija u okviru istog izvođenja', 74, 47),
-(1, '2026-06-27', 2, 'započeto', 'Potrebna naknadna obrada rezultata', 75, 65),
-(4, '2026-04-29', 2, 'otkazano', 'Pacijenti raspoređeni u više sesija', 75, 17),
-(1, '2026-03-17', 1, 'završeno uspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 76, 102),
-(1, '2026-04-21', 1, 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 77, 34),
-(2, '2026-03-20', 2, 'otkazano', 'Korišćeni digitalni testovi i upitnici', 77, 53),
-(1, '2026-01-28', 1, 'otkazano', 'Planirano više sesija u okviru istog izvođenja', 78, 71),
-(2, '2026-06-06', 2, 'planirano', 'Potrebna naknadna obrada rezultata', 78, 90),
-(1, '2026-02-04', 1, 'planirano', 'Zabeležene manje organizacione napomene', 79, 3),
-(2, '2026-04-17', 2, 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 79, 22),
-(1, '2026-03-18', 1, 'započeto', 'Pacijenti raspoređeni u više sesija', 80, 40),
-(1, '2026-03-13', 2, 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 81, 77),
-(1, '2026-05-29', 2, 'završeno neuspešno', 'Potrebna naknadna obrada rezultata', 82, 9),
-(2, '2026-04-19', 2, 'otkazano', 'Zabeležene manje organizacione napomene', 82, 28),
-(1, '2026-06-26', 2, 'otkazano', 'Rezultati će biti objedinjeni nakon svih sesija', 83, 46),
-(2, '2026-05-21', 2, 'planirano', 'Pacijenti raspoređeni u više sesija', 83, 65),
-(1, '2026-05-31', 2, 'planirano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 84, 83),
-(1, '2026-03-18', 1, 'započeto', 'Planirano više sesija u okviru istog izvođenja', 85, 15),
-(1, '2026-02-18', 2, 'završeno uspešno', 'Zabeležene manje organizacione napomene', 86, 52),
-(1, '2026-04-07', 1, 'završeno neuspešno', 'Pacijenti raspoređeni u više sesija', 87, 89),
-(3, '2026-01-28', 2, 'planirano', 'Korišćeni digitalni testovi i upitnici', 87, 22),
-(1, '2026-03-15', 2, 'otkazano', 'Korišćeni digitalni testovi i upitnici', 88, 21),
-(1, '2026-04-28', 2, 'planirano', 'Potrebna naknadna obrada rezultata', 89, 58),
-(2, '2026-05-11', 2, 'započeto', 'Zabeležene manje organizacione napomene', 89, 77),
-(1, '2026-04-05', 2, 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 90, 95),
-(4, '2026-05-29', 2, 'otkazano', 'Korišćeni digitalni testovi i upitnici', 90, 47),
-(1, '2026-02-20', 2, 'završeno uspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 91, 27),
-(1, '2026-04-29', 2, 'završeno neuspešno', 'Planirano više sesija u okviru istog izvođenja', 92, 64),
-(2, '2026-01-16', 2, 'otkazano', 'Potrebna naknadna obrada rezultata', 92, 83),
-(1, '2026-07-05', 2, 'otkazano', 'Zabeležene manje organizacione napomene', 93, 101),
-(1, '2026-04-14', 2, 'planirano', 'Pacijenti raspoređeni u više sesija', 94, 33),
-(1, '2026-02-11', 1, 'započeto', 'Korišćeni digitalni testovi i upitnici', 95, 70),
-(1, '2026-01-20', 2, 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 96, 2),
-(2, '2026-04-19', 2, 'završeno neuspešno', 'Zabeležene manje organizacione napomene', 96, 21),
-(1, '2026-03-14', 2, 'završeno neuspešno', 'Rezultati će biti objedinjeni nakon svih sesija', 97, 39),
-(1, '2026-06-02', 2, 'otkazano', 'Izvođenje sprovedeno u kontrolisanim uslovima', 98, 76),
-(4, '2026-07-09', 1, 'završeno uspešno', 'Potrebna naknadna obrada rezultata', 98, 28),
-(1, '2026-02-18', 2, 'planirano', 'Planirano više sesija u okviru istog izvođenja', 99, 8),
-(2, '2026-04-30', 2, 'započeto', 'Potrebna naknadna obrada rezultata', 99, 27),
-(1, '2026-02-24', 2, 'započeto', 'Zabeležene manje organizacione napomene', 100, 45),
-(1, '2026-04-05', 1, 'završeno uspešno', 'Pacijenti raspoređeni u više sesija', 101, 82),
-(2, '2026-07-08', 1, 'završeno neuspešno', 'Izvođenje sprovedeno u kontrolisanim uslovima', 101, 101),
-(1, '2026-03-14', 1, 'završeno neuspešno', 'Korišćeni digitalni testovi i upitnici', 102, 14),
-(4, '2026-05-09', 1, 'započeto', 'Zabeležene manje organizacione napomene', 102, 71),
-(1, '2026-02-06', 1, 'otkazano', 'Potrebna naknadna obrada rezultata', 103, 51),
-(3, '2026-02-16', 1, 'započeto', 'Rezultati će biti objedinjeni nakon svih sesija', 103, 89),
-(1, '2026-03-07', 1, 'planirano', 'Rezultati će biti objedinjeni nakon svih sesija', 104, 88),
-(2, '2026-01-16', 1, 'započeto', 'Pacijenti raspoređeni u više sesija', 104, 2),
-(1, '2026-03-09', 1, 'započeto', 'Izvođenje sprovedeno u kontrolisanim uslovima', 105, 20),
-(2, '2026-02-11', 1, 'završeno uspešno', 'Korišćeni digitalni testovi i upitnici', 105, 39);
-
-
-
-INSERT INTO Sesija (rb_sesije, datum, vr_pocetka, vr_kraja, rb_izvodjenja, id_ekspriment)
-VALUES
-(1, '2026-02-07', '08:00:00', '08:45:00', 1, 1),
-(1, '2026-04-17', '08:00:00', '08:45:00', 2, 1),
-(2, '2026-04-17', '09:00:00', '09:45:00', 2, 1),
-(1, '2026-02-14', '08:00:00', '08:45:00', 1, 2),
-(2, '2026-02-14', '09:00:00', '09:45:00', 1, 2),
-(1, '2026-05-29', '08:00:00', '08:45:00', 1, 3),
-(1, '2026-01-17', '08:00:00', '08:45:00', 1, 4),
-(1, '2026-04-28', '08:00:00', '08:45:00', 2, 4),
-(1, '2026-06-13', '08:00:00', '08:45:00', 1, 5),
-(1, '2026-03-21', '08:00:00', '08:45:00', 2, 5),
-(2, '2026-03-21', '09:00:00', '09:45:00', 2, 5),
-(1, '2026-06-25', '08:00:00', '08:45:00', 1, 6),
-(2, '2026-06-25', '09:00:00', '09:45:00', 1, 6),
-(1, '2026-02-13', '08:00:00', '08:45:00', 4, 6),
-(2, '2026-02-13', '09:00:00', '09:45:00', 4, 6),
-(1, '2026-05-04', '08:00:00', '08:45:00', 1, 7),
-(2, '2026-05-04', '09:00:00', '09:45:00', 1, 7),
-(1, '2026-02-19', '08:00:00', '08:45:00', 1, 8),
-(2, '2026-02-19', '09:00:00', '09:45:00', 1, 8),
-(1, '2026-02-18', '08:00:00', '08:45:00', 1, 9),
-(1, '2026-04-23', '08:00:00', '08:45:00', 3, 9),
-(2, '2026-04-23', '09:00:00', '09:45:00', 3, 9),
-(1, '2026-04-17', '08:00:00', '08:45:00', 1, 10),
-(1, '2026-06-13', '08:00:00', '08:45:00', 1, 11),
-(2, '2026-06-13', '09:00:00', '09:45:00', 1, 11),
-(1, '2026-05-27', '08:00:00', '08:45:00', 1, 12),
-(1, '2026-03-26', '08:00:00', '08:45:00', 1, 13),
-(2, '2026-03-26', '09:00:00', '09:45:00', 1, 13),
-(1, '2026-06-06', '08:00:00', '08:45:00', 1, 14),
-(1, '2026-03-21', '08:00:00', '08:45:00', 4, 14),
-(2, '2026-03-21', '09:00:00', '09:45:00', 4, 14),
-(1, '2026-03-09', '08:00:00', '08:45:00', 1, 15),
-(2, '2026-03-09', '09:00:00', '09:45:00', 1, 15),
-(1, '2026-05-08', '08:00:00', '08:45:00', 4, 15),
-(1, '2026-02-04', '08:00:00', '08:45:00', 1, 16),
-(2, '2026-02-04', '09:00:00', '09:45:00', 1, 16),
-(1, '2026-04-13', '08:00:00', '08:45:00', 1, 17),
-(1, '2026-06-30', '08:00:00', '08:45:00', 1, 18),
-(2, '2026-06-30', '09:00:00', '09:45:00', 1, 18),
-(1, '2026-02-22', '08:00:00', '08:45:00', 1, 19),
-(2, '2026-02-22', '09:00:00', '09:45:00', 1, 19),
-(1, '2026-04-17', '08:00:00', '08:45:00', 1, 20),
-(2, '2026-04-17', '09:00:00', '09:45:00', 1, 20),
-(1, '2026-04-03', '08:00:00', '08:45:00', 1, 21),
-(2, '2026-04-03', '09:00:00', '09:45:00', 1, 21),
-(1, '2026-03-31', '08:00:00', '08:45:00', 1, 22),
-(2, '2026-03-31', '09:00:00', '09:45:00', 1, 22),
-(1, '2026-06-04', '08:00:00', '08:45:00', 1, 23),
-(2, '2026-06-04', '09:00:00', '09:45:00', 1, 23),
-(1, '2026-06-11', '08:00:00', '08:45:00', 3, 23),
-(2, '2026-06-11', '09:00:00', '09:45:00', 3, 23),
-(1, '2026-05-17', '08:00:00', '08:45:00', 1, 24),
-(2, '2026-05-17', '09:00:00', '09:45:00', 1, 24),
-(1, '2026-02-14', '08:00:00', '08:45:00', 1, 25),
-(1, '2026-03-31', '08:00:00', '08:45:00', 2, 25),
-(2, '2026-03-31', '09:00:00', '09:45:00', 2, 25),
-(1, '2026-06-08', '08:00:00', '08:45:00', 1, 26),
-(2, '2026-06-08', '09:00:00', '09:45:00', 1, 26),
-(1, '2026-06-25', '08:00:00', '08:45:00', 2, 26),
-(1, '2026-03-07', '08:00:00', '08:45:00', 1, 27),
-(1, '2026-01-22', '08:00:00', '08:45:00', 1, 28),
-(2, '2026-01-22', '09:00:00', '09:45:00', 1, 28),
-(1, '2026-02-19', '08:00:00', '08:45:00', 1, 29),
-(2, '2026-02-19', '09:00:00', '09:45:00', 1, 29),
-(1, '2026-04-18', '08:00:00', '08:45:00', 1, 30),
-(2, '2026-04-18', '09:00:00', '09:45:00', 1, 30),
-(1, '2026-03-15', '08:00:00', '08:45:00', 1, 31),
-(2, '2026-03-15', '09:00:00', '09:45:00', 1, 31),
-(1, '2026-02-08', '08:00:00', '08:45:00', 1, 32),
-(2, '2026-02-08', '09:00:00', '09:45:00', 1, 32),
-(1, '2026-06-23', '08:00:00', '08:45:00', 1, 33),
-(2, '2026-06-23', '09:00:00', '09:45:00', 1, 33),
-(1, '2026-06-03', '08:00:00', '08:45:00', 3, 33),
-(2, '2026-06-03', '09:00:00', '09:45:00', 3, 33),
-(1, '2026-02-19', '08:00:00', '08:45:00', 1, 34),
-(2, '2026-02-19', '09:00:00', '09:45:00', 1, 34),
-(1, '2026-02-13', '08:00:00', '08:45:00', 2, 34),
-(2, '2026-02-13', '09:00:00', '09:45:00', 2, 34),
-(1, '2026-03-18', '08:00:00', '08:45:00', 1, 35),
-(2, '2026-03-18', '09:00:00', '09:45:00', 1, 35),
-(1, '2026-06-19', '08:00:00', '08:45:00', 1, 36),
-(2, '2026-06-19', '09:00:00', '09:45:00', 1, 36),
-(1, '2026-04-17', '08:00:00', '08:45:00', 3, 36),
-(2, '2026-04-17', '09:00:00', '09:45:00', 3, 36),
-(1, '2026-02-18', '08:00:00', '08:45:00', 1, 37),
-(2, '2026-02-18', '09:00:00', '09:45:00', 1, 37),
-(1, '2026-05-25', '08:00:00', '08:45:00', 1, 38),
-(2, '2026-05-25', '09:00:00', '09:45:00', 1, 38),
-(1, '2026-05-15', '08:00:00', '08:45:00', 1, 39),
-(1, '2026-03-29', '08:00:00', '08:45:00', 1, 40),
-(1, '2026-01-30', '08:00:00', '08:45:00', 1, 41),
-(1, '2026-05-28', '08:00:00', '08:45:00', 3, 41),
-(2, '2026-05-28', '09:00:00', '09:45:00', 3, 41),
-(1, '2026-05-26', '08:00:00', '08:45:00', 1, 42),
-(2, '2026-05-26', '09:00:00', '09:45:00', 1, 42),
-(1, '2026-05-11', '08:00:00', '08:45:00', 1, 43),
-(2, '2026-05-11', '09:00:00', '09:45:00', 1, 43),
-(1, '2026-03-26', '08:00:00', '08:45:00', 3, 43),
-(2, '2026-03-26', '09:00:00', '09:45:00', 3, 43),
-(1, '2026-06-14', '08:00:00', '08:45:00', 1, 44),
-(2, '2026-06-14', '09:00:00', '09:45:00', 1, 44),
-(1, '2026-07-05', '08:00:00', '08:45:00', 1, 45),
-(1, '2026-05-11', '08:00:00', '08:45:00', 2, 45),
-(2, '2026-05-11', '09:00:00', '09:45:00', 2, 45),
-(1, '2026-06-25', '08:00:00', '08:45:00', 1, 46),
-(2, '2026-06-25', '09:00:00', '09:45:00', 1, 46),
-(1, '2026-05-05', '08:00:00', '08:45:00', 1, 47),
-(1, '2026-03-02', '08:00:00', '08:45:00', 2, 47),
-(2, '2026-03-02', '09:00:00', '09:45:00', 2, 47),
-(1, '2026-04-06', '08:00:00', '08:45:00', 1, 48),
-(1, '2026-06-09', '08:00:00', '08:45:00', 1, 49),
-(1, '2026-06-20', '08:00:00', '08:45:00', 1, 50),
-(1, '2026-03-07', '08:00:00', '08:45:00', 2, 50),
-(2, '2026-03-07', '09:00:00', '09:45:00', 2, 50),
-(1, '2026-04-04', '08:00:00', '08:45:00', 1, 51),
-(1, '2026-06-30', '08:00:00', '08:45:00', 1, 52),
-(2, '2026-06-30', '09:00:00', '09:45:00', 1, 52),
-(1, '2026-03-30', '08:00:00', '08:45:00', 2, 52),
-(2, '2026-03-30', '09:00:00', '09:45:00', 2, 52),
-(1, '2026-06-05', '08:00:00', '08:45:00', 1, 53),
-(2, '2026-06-05', '09:00:00', '09:45:00', 1, 53),
-(1, '2026-05-11', '08:00:00', '08:45:00', 1, 54),
-(2, '2026-05-11', '09:00:00', '09:45:00', 1, 54),
-(1, '2026-02-03', '08:00:00', '08:45:00', 1, 55),
-(2, '2026-02-03', '09:00:00', '09:45:00', 1, 55),
-(1, '2026-04-25', '08:00:00', '08:45:00', 1, 56),
-(2, '2026-04-25', '09:00:00', '09:45:00', 1, 56),
-(1, '2026-02-14', '08:00:00', '08:45:00', 3, 56),
-(1, '2026-06-24', '08:00:00', '08:45:00', 1, 57),
-(1, '2026-04-06', '08:00:00', '08:45:00', 1, 58),
-(2, '2026-04-06', '09:00:00', '09:45:00', 1, 58),
-(1, '2026-02-27', '08:00:00', '08:45:00', 1, 59),
-(2, '2026-02-27', '09:00:00', '09:45:00', 1, 59),
-(1, '2026-04-21', '08:00:00', '08:45:00', 4, 59),
-(2, '2026-04-21', '09:00:00', '09:45:00', 4, 59),
-(1, '2026-02-25', '08:00:00', '08:45:00', 1, 60),
-(2, '2026-02-25', '09:00:00', '09:45:00', 1, 60),
-(1, '2026-05-03', '08:00:00', '08:45:00', 1, 61),
-(2, '2026-05-03', '09:00:00', '09:45:00', 1, 61),
-(1, '2026-02-08', '08:00:00', '08:45:00', 3, 61),
-(2, '2026-02-08', '09:00:00', '09:45:00', 3, 61),
-(1, '2026-06-25', '08:00:00', '08:45:00', 1, 62),
-(2, '2026-06-25', '09:00:00', '09:45:00', 1, 62),
-(1, '2026-03-11', '08:00:00', '08:45:00', 1, 63),
-(1, '2026-03-05', '08:00:00', '08:45:00', 1, 64),
-(2, '2026-03-05', '09:00:00', '09:45:00', 1, 64),
-(1, '2026-02-21', '08:00:00', '08:45:00', 1, 65),
-(2, '2026-02-21', '09:00:00', '09:45:00', 1, 65),
-(1, '2026-05-06', '08:00:00', '08:45:00', 1, 66),
-(2, '2026-05-06', '09:00:00', '09:45:00', 1, 66),
-(1, '2026-03-11', '08:00:00', '08:45:00', 2, 66),
-(2, '2026-03-11', '09:00:00', '09:45:00', 2, 66),
-(1, '2026-06-01', '08:00:00', '08:45:00', 1, 67),
-(2, '2026-06-01', '09:00:00', '09:45:00', 1, 67),
-(1, '2026-01-14', '08:00:00', '08:45:00', 2, 67),
-(2, '2026-01-14', '09:00:00', '09:45:00', 2, 67),
-(1, '2026-03-26', '08:00:00', '08:45:00', 1, 68),
-(1, '2026-05-28', '08:00:00', '08:45:00', 1, 69),
-(1, '2026-02-28', '08:00:00', '08:45:00', 4, 69),
-(2, '2026-02-28', '09:00:00', '09:45:00', 4, 69),
-(1, '2026-06-08', '08:00:00', '08:45:00', 1, 70),
-(2, '2026-06-08', '09:00:00', '09:45:00', 1, 70),
-(1, '2026-02-11', '08:00:00', '08:45:00', 2, 70),
-(2, '2026-02-11', '09:00:00', '09:45:00', 2, 70),
-(1, '2026-02-19', '08:00:00', '08:45:00', 1, 71),
-(1, '2026-01-27', '08:00:00', '08:45:00', 1, 72),
-(2, '2026-01-27', '09:00:00', '09:45:00', 1, 72),
-(1, '2026-04-23', '08:00:00', '08:45:00', 1, 73),
-(1, '2026-06-11', '08:00:00', '08:45:00', 1, 74),
-(1, '2026-04-06', '08:00:00', '08:45:00', 2, 74),
-(2, '2026-04-06', '09:00:00', '09:45:00', 2, 74),
-(1, '2026-06-27', '08:00:00', '08:45:00', 1, 75),
-(2, '2026-06-27', '09:00:00', '09:45:00', 1, 75),
-(1, '2026-04-29', '08:00:00', '08:45:00', 4, 75),
-(2, '2026-04-29', '09:00:00', '09:45:00', 4, 75),
-(1, '2026-03-17', '08:00:00', '08:45:00', 1, 76),
-(1, '2026-04-21', '08:00:00', '08:45:00', 1, 77),
-(1, '2026-03-20', '08:00:00', '08:45:00', 2, 77),
-(2, '2026-03-20', '09:00:00', '09:45:00', 2, 77),
-(1, '2026-01-28', '08:00:00', '08:45:00', 1, 78),
-(1, '2026-06-06', '08:00:00', '08:45:00', 2, 78),
-(2, '2026-06-06', '09:00:00', '09:45:00', 2, 78),
-(1, '2026-02-04', '08:00:00', '08:45:00', 1, 79),
-(1, '2026-04-17', '08:00:00', '08:45:00', 2, 79),
-(2, '2026-04-17', '09:00:00', '09:45:00', 2, 79),
-(1, '2026-03-18', '08:00:00', '08:45:00', 1, 80),
-(1, '2026-03-13', '08:00:00', '08:45:00', 1, 81),
-(2, '2026-03-13', '09:00:00', '09:45:00', 1, 81),
-(1, '2026-05-29', '08:00:00', '08:45:00', 1, 82),
-(2, '2026-05-29', '09:00:00', '09:45:00', 1, 82),
-(1, '2026-04-19', '08:00:00', '08:45:00', 2, 82),
-(2, '2026-04-19', '09:00:00', '09:45:00', 2, 82),
-(1, '2026-06-26', '08:00:00', '08:45:00', 1, 83),
-(2, '2026-06-26', '09:00:00', '09:45:00', 1, 83),
-(1, '2026-05-21', '08:00:00', '08:45:00', 2, 83),
-(2, '2026-05-21', '09:00:00', '09:45:00', 2, 83),
-(1, '2026-05-31', '08:00:00', '08:45:00', 1, 84),
-(2, '2026-05-31', '09:00:00', '09:45:00', 1, 84),
-(1, '2026-03-18', '08:00:00', '08:45:00', 1, 85),
-(1, '2026-02-18', '08:00:00', '08:45:00', 1, 86),
-(2, '2026-02-18', '09:00:00', '09:45:00', 1, 86),
-(1, '2026-04-07', '08:00:00', '08:45:00', 1, 87),
-(1, '2026-01-28', '08:00:00', '08:45:00', 3, 87),
-(2, '2026-01-28', '09:00:00', '09:45:00', 3, 87),
-(1, '2026-03-15', '08:00:00', '08:45:00', 1, 88),
-(2, '2026-03-15', '09:00:00', '09:45:00', 1, 88),
-(1, '2026-04-28', '08:00:00', '08:45:00', 1, 89),
-(2, '2026-04-28', '09:00:00', '09:45:00', 1, 89),
-(1, '2026-05-11', '08:00:00', '08:45:00', 2, 89),
-(2, '2026-05-11', '09:00:00', '09:45:00', 2, 89),
-(1, '2026-04-05', '08:00:00', '08:45:00', 1, 90),
-(2, '2026-04-05', '09:00:00', '09:45:00', 1, 90),
-(1, '2026-05-29', '10:00:00', '10:45:00', 4, 90),
-(2, '2026-05-29', '11:00:00', '11:45:00', 4, 90),
-(1, '2026-02-20', '08:00:00', '08:45:00', 1, 91),
-(2, '2026-02-20', '09:00:00', '09:45:00', 1, 91),
-(1, '2026-04-29', '08:00:00', '08:45:00', 1, 92),
-(2, '2026-04-29', '09:00:00', '09:45:00', 1, 92),
-(1, '2026-01-16', '08:00:00', '08:45:00', 2, 92),
-(2, '2026-01-16', '09:00:00', '09:45:00', 2, 92),
-(1, '2026-07-05', '08:00:00', '08:45:00', 1, 93),
-(2, '2026-07-05', '09:00:00', '09:45:00', 1, 93),
-(1, '2026-04-14', '08:00:00', '08:45:00', 1, 94),
-(2, '2026-04-14', '09:00:00', '09:45:00', 1, 94),
-(1, '2026-02-11', '08:00:00', '08:45:00', 1, 95),
-(1, '2026-01-20', '08:00:00', '08:45:00', 1, 96),
-(2, '2026-01-20', '09:00:00', '09:45:00', 1, 96),
-(1, '2026-04-19', '08:00:00', '08:45:00', 2, 96),
-(2, '2026-04-19', '09:00:00', '09:45:00', 2, 96),
-(1, '2026-03-14', '08:00:00', '08:45:00', 1, 97),
-(2, '2026-03-14', '09:00:00', '09:45:00', 1, 97),
-(1, '2026-06-02', '08:00:00', '08:45:00', 1, 98),
-(2, '2026-06-02', '09:00:00', '09:45:00', 1, 98),
-(1, '2026-07-09', '08:00:00', '08:45:00', 4, 98),
-(1, '2026-02-18', '08:00:00', '08:45:00', 1, 99),
-(2, '2026-02-18', '09:00:00', '09:45:00', 1, 99),
-(1, '2026-04-30', '08:00:00', '08:45:00', 2, 99),
-(2, '2026-04-30', '09:00:00', '09:45:00', 2, 99),
-(1, '2026-02-24', '08:00:00', '08:45:00', 1, 100),
-(2, '2026-02-24', '09:00:00', '09:45:00', 1, 100),
-(1, '2026-04-05', '08:00:00', '08:45:00', 1, 101),
-(1, '2026-07-08', '08:00:00', '08:45:00', 2, 101),
-(1, '2026-03-14', '08:00:00', '08:45:00', 1, 102),
-(1, '2026-05-09', '08:00:00', '08:45:00', 4, 102),
-(1, '2026-02-06', '08:00:00', '08:45:00', 1, 103),
-(1, '2026-02-16', '08:00:00', '08:45:00', 3, 103),
-(1, '2026-03-07', '08:00:00', '08:45:00', 1, 104),
-(1, '2026-01-16', '08:00:00', '08:45:00', 2, 104),
-(1, '2026-03-09', '08:00:00', '08:45:00', 1, 105),
-(1, '2026-02-11', '08:00:00', '08:45:00', 2, 105);
-
-
-INSERT INTO Dizajnira (id_istrazivac, id_ekspriment)
-VALUES
-(1, 5),
-(1, 22),
-(1, 47),
-(2, 1),
-(2, 18),
-(2, 63),
-(3, 7),
-(3, 29),
-(3, 88),
-(4, 12),
-(4, 35),
-(4, 91),
-(5, 3),
-(5, 44),
-(5, 76),
-(6, 9),
-(6, 51),
-(6, 100),
-(7, 14),
-(7, 37),
-(7, 82),
-(8, 6),
-(8, 58),
-(8, 104),
-(9, 21),
-(9, 40),
-(9, 73),
-(10, 11),
-(10, 66),
-(10, 95),
-(11, 2),
-(11, 27),
-(11, 69),
-(12, 8),
-(12, 31),
-(12, 90),
-(13, 15),
-(13, 54),
-(13, 101),
-(14, 24),
-(14, 46),
-(14, 79),
-(15, 4),
-(15, 33),
-(15, 87),
-(16, 10),
-(16, 61),
-(16, 103),
-(17, 17),
-(17, 42),
-(17, 74),
-(18, 25),
-(18, 56),
-(18, 98),
-(19, 13),
-(19, 48),
-(19, 85),
-(20, 30),
-(20, 67),
-(20, 92),
-(21, 19),
-(21, 52),
-(21, 105),
-(22, 16),
-(22, 39),
-(22, 71),
-(23, 23),
-(23, 60),
-(23, 94),
-(24, 28),
-(24, 49),
-(24, 81),
-(25, 20),
-(25, 55),
-(25, 99),
-(26, 26),
-(26, 62),
-(26, 89),
-(27, 34),
-(27, 68),
-(27, 102),
-(28, 32),
-(28, 57),
-(28, 83),
-(29, 36),
-(29, 70),
-(29, 96),
-(30, 38),
-(30, 64),
-(30, 97),
-(31, 41),
-(31, 75),
-(32, 43),
-(32, 77),
-(33, 45),
-(33, 80),
-(34, 50),
-(34, 84),
-(35, 53),
-(35, 86),
-(36, 59),
-(36, 93),
-(37, 65),
-(37, 1),
-(38, 72),
-(38, 6),
-(39, 78),
-(39, 12),
-(40, 97),
-(40, 24),
-(41, 5),
-(41, 68),
-(42, 11),
-(42, 73),
-(43, 17),
-(43, 88),
-(44, 22),
-(44, 91),
-(45, 29),
-(45, 100),
-(46, 3),
-(46, 36),
-(47, 9),
-(47, 40),
-(48, 14),
-(48, 52),
-(49, 18),
-(49, 63),
-(50, 21),
-(50, 76),
-(51, 27),
-(51, 82),
-(52, 31),
-(52, 95),
-(53, 35),
-(53, 104),
-(54, 44),
-(54, 7),
-(55, 48),
-(55, 15),
-(56, 51),
-(56, 23),
-(57, 54),
-(57, 30),
-(58, 58),
-(58, 34),
-(59, 60),
-(59, 39),
-(60, 66),
-(60, 46),
-(61, 69),
-(61, 53),
-(62, 74),
-(62, 61),
-(63, 79),
-(63, 67),
-(64, 81),
-(64, 72),
-(65, 85),
-(65, 78),
-(66, 90),
-(66, 83),
-(67, 94),
-(67, 89),
-(68, 98),
-(68, 101),
-(69, 102),
-(69, 105),
-(70, 4),
-(70, 92);
-
-
-
-
-INSERT INTO Angazovanje_izvodjaca (id_istrazivac, rb_izvodjenja, id_ekspriment)
-VALUES
-(54, 1, 1),
-(73, 1, 1),
-(92, 1, 1),
-(65, 2, 1),
-(61, 1, 2),
-(68, 1, 3),
-(87, 1, 3),
-(75, 1, 4),
-(94, 1, 4),
-(43, 1, 4),
-(86, 2, 4),
-(82, 1, 5),
-(93, 2, 5),
-(42, 2, 5),
-(89, 1, 6),
-(38, 1, 6),
-(52, 4, 6),
-(71, 4, 6),
-(96, 1, 7),
-(45, 1, 7),
-(64, 1, 7),
-(103, 1, 8),
-(40, 1, 9),
-(59, 1, 9),
-(62, 3, 9),
-(47, 1, 10),
-(66, 1, 10),
-(85, 1, 10),
-(54, 1, 11),
-(61, 1, 12),
-(80, 1, 12),
-(68, 1, 13),
-(87, 1, 13),
-(36, 1, 13),
-(75, 1, 14),
-(38, 4, 14),
-(82, 1, 15),
-(101, 1, 15),
-(45, 4, 15),
-(64, 4, 15),
-(89, 1, 16),
-(38, 1, 16),
-(57, 1, 16),
-(96, 1, 17),
-(103, 1, 18),
-(52, 1, 18),
-(40, 1, 19),
-(59, 1, 19),
-(78, 1, 19),
-(47, 1, 20),
-(54, 1, 21),
-(73, 1, 21),
-(61, 1, 22),
-(80, 1, 22),
-(99, 1, 22),
-(68, 1, 23),
-(90, 3, 23),
-(39, 3, 23),
-(58, 3, 23),
-(75, 1, 24),
-(94, 1, 24),
-(82, 1, 25),
-(101, 1, 25),
-(50, 1, 25),
-(93, 2, 25),
-(89, 1, 26),
-(100, 2, 26),
-(49, 2, 26),
-(96, 1, 27),
-(45, 1, 27),
-(103, 1, 28),
-(52, 1, 28),
-(71, 1, 28),
-(40, 1, 29),
-(47, 1, 30),
-(66, 1, 30),
-(54, 1, 31),
-(73, 1, 31),
-(92, 1, 31),
-(61, 1, 32),
-(68, 1, 33),
-(87, 1, 33),
-(90, 3, 33),
-(75, 1, 34),
-(94, 1, 34),
-(43, 1, 34),
-(86, 2, 34),
-(82, 1, 35),
-(89, 1, 36),
-(38, 1, 36),
-(41, 3, 36),
-(96, 1, 37),
-(45, 1, 37),
-(64, 1, 37),
-(103, 1, 38),
-(40, 1, 39),
-(59, 1, 39),
-(47, 1, 40),
-(66, 1, 40),
-(85, 1, 40),
-(54, 1, 41),
-(76, 3, 41),
-(95, 3, 41),
-(44, 3, 41),
-(61, 1, 42),
-(80, 1, 42),
-(68, 1, 43),
-(87, 1, 43),
-(36, 1, 43),
-(90, 3, 43),
-(39, 3, 43),
-(75, 1, 44),
-(82, 1, 45),
-(101, 1, 45),
-(93, 2, 45),
-(42, 2, 45),
-(61, 2, 45),
-(89, 1, 46),
-(38, 1, 46),
-(57, 1, 46),
-(96, 1, 47),
-(37, 2, 47),
-(56, 2, 47),
-(103, 1, 48),
-(52, 1, 48),
-(40, 1, 49),
-(59, 1, 49),
-(78, 1, 49),
-(47, 1, 50),
-(58, 2, 50),
-(77, 2, 50),
-(54, 1, 51),
-(73, 1, 51),
-(61, 1, 52),
-(80, 1, 52),
-(99, 1, 52),
-(72, 2, 52),
-(68, 1, 53),
-(75, 1, 54),
-(94, 1, 54),
-(82, 1, 55),
-(101, 1, 55),
-(50, 1, 55),
-(89, 1, 56),
-(41, 3, 56),
-(60, 3, 56),
-(79, 3, 56),
-(96, 1, 57),
-(45, 1, 57),
-(103, 1, 58),
-(52, 1, 58),
-(71, 1, 58),
-(40, 1, 59),
-(73, 4, 59),
-(47, 1, 60),
-(66, 1, 60),
-(54, 1, 61),
-(73, 1, 61),
-(92, 1, 61),
-(76, 3, 61),
-(95, 3, 61),
-(61, 1, 62),
-(68, 1, 63),
-(87, 1, 63),
-(75, 1, 64),
-(94, 1, 64),
-(43, 1, 64),
-(82, 1, 65),
-(89, 1, 66),
-(38, 1, 66),
-(100, 2, 66),
-(49, 2, 66),
-(68, 2, 66),
-(96, 1, 67),
-(45, 1, 67),
-(64, 1, 67),
-(37, 2, 67),
-(103, 1, 68),
-(40, 1, 69),
-(59, 1, 69),
-(73, 4, 69),
-(92, 4, 69),
-(47, 1, 70),
-(66, 1, 70),
-(85, 1, 70),
-(58, 2, 70),
-(54, 1, 71),
-(61, 1, 72),
-(80, 1, 72),
-(68, 1, 73),
-(87, 1, 73),
-(36, 1, 73),
-(75, 1, 74),
-(86, 2, 74),
-(105, 2, 74),
-(82, 1, 75),
-(101, 1, 75),
-(45, 4, 75),
-(64, 4, 75),
-(89, 1, 76),
-(38, 1, 76),
-(57, 1, 76),
-(96, 1, 77),
-(37, 2, 77),
-(56, 2, 77),
-(103, 1, 78),
-(52, 1, 78),
-(44, 2, 78),
-(63, 2, 78),
-(82, 2, 78),
-(40, 1, 79),
-(59, 1, 79),
-(78, 1, 79),
-(51, 2, 79),
-(47, 1, 80),
-(54, 1, 81),
-(73, 1, 81),
-(61, 1, 82),
-(80, 1, 82),
-(99, 1, 82),
-(72, 2, 82),
-(68, 1, 83),
-(79, 2, 83),
-(98, 2, 83),
-(75, 1, 84),
-(94, 1, 84),
-(82, 1, 85),
-(101, 1, 85),
-(50, 1, 85),
-(89, 1, 86),
-(96, 1, 87),
-(45, 1, 87),
-(48, 3, 87),
-(103, 1, 88),
-(52, 1, 88),
-(71, 1, 88),
-(40, 1, 89),
-(51, 2, 89),
-(70, 2, 89),
-(47, 1, 90),
-(66, 1, 90),
-(80, 4, 90),
-(99, 4, 90),
-(54, 1, 91),
-(73, 1, 91),
-(92, 1, 91),
-(61, 1, 92),
-(72, 2, 92),
-(91, 2, 92),
-(68, 1, 93),
-(87, 1, 93),
-(75, 1, 94),
-(94, 1, 94),
-(43, 1, 94),
-(82, 1, 95),
-(89, 1, 96),
-(38, 1, 96),
-(100, 2, 96),
-(49, 2, 96),
-(68, 2, 96),
-(96, 1, 97),
-(45, 1, 97),
-(64, 1, 97),
-(103, 1, 98),
-(66, 4, 98),
-(40, 1, 99),
-(59, 1, 99),
-(51, 2, 99),
-(70, 2, 99),
-(89, 2, 99),
-(47, 1, 100),
-(66, 1, 100),
-(85, 1, 100),
-(54, 1, 101),
-(65, 2, 101),
-(84, 2, 101),
-(61, 1, 102),
-(80, 1, 102),
-(94, 4, 102),
-(43, 4, 102),
-(68, 1, 103),
-(87, 1, 103),
-(36, 1, 103),
-(90, 3, 103),
-(39, 3, 103),
-(75, 1, 104),
-(86, 2, 104),
-(105, 2, 104),
-(82, 1, 105),
-(101, 1, 105),
-(93, 2, 105),
-(42, 2, 105),
-(61, 2, 105);
-
-
-INSERT INTO Ucestvovanje
-(status, prisustvo, napomena, razlog_izostanka, rb_izvodjenja, id_ekspriment, rb_sesije, id_pacijent)
-VALUES
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 1, 1, 52),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 1, 1, 53),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 1, 1, 54),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 1, 1, 55),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 1, 1, 69),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 1, 2, 92),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 1, 2, 93),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 1, 2, 94),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 1, 2, 95),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 2, 1, 63),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 2, 1, 64),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 2, 1, 65),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 2, 1, 66),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 2, 2, 86),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 2, 2, 87),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 2, 2, 88),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 2, 2, 89),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 3, 1, 74),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 3, 1, 75),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 4, 1, 85),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 4, 1, 86),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 4, 1, 87),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 4, 1, 88),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 4, 1, 102),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 4, 1, 103),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 4, 1, 104),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 4, 1, 105),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 5, 1, 96),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 5, 1, 97),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 5, 1, 98),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 5, 1, 99),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 5, 1, 8),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 5, 1, 9),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 5, 1, 10),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 5, 2, 31),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 5, 2, 32),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 5, 2, 33),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 5, 2, 34),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 6, 1, 2),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 6, 2, 25),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 6, 2, 26),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 6, 2, 27),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 6, 2, 28),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 4, 6, 1, 53),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 4, 6, 1, 54),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 4, 6, 1, 55),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 4, 6, 1, 56),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 4, 6, 2, 76),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 4, 6, 2, 77),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 4, 6, 2, 78),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 7, 1, 13),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 7, 1, 14),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 7, 1, 15),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 7, 1, 16),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 7, 2, 36),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 8, 1, 24),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 8, 1, 25),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 8, 1, 26),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 8, 1, 27),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 8, 2, 47),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 8, 2, 48),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 8, 2, 49),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 8, 2, 50),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 9, 1, 35),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 9, 1, 36),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 9, 1, 37),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 9, 1, 38),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 3, 9, 1, 69),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 3, 9, 1, 70),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 3, 9, 1, 71),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 3, 9, 1, 72),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 3, 9, 2, 92),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 3, 9, 2, 93),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 3, 9, 2, 94),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 3, 9, 2, 95),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 10, 1, 46),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 10, 1, 47),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 10, 1, 48),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 11, 1, 57),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 11, 1, 58),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 11, 1, 59),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 11, 1, 60),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 11, 2, 80),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 11, 2, 81),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 11, 2, 82),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 12, 1, 68),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 12, 1, 69),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 12, 1, 70),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 12, 1, 71),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 13, 1, 79),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 13, 1, 80),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 13, 2, 102),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 13, 2, 103),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 13, 2, 104),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 13, 2, 105),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 14, 1, 90),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 14, 1, 91),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 14, 1, 92),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 14, 1, 93),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 4, 14, 1, 36),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 4, 14, 1, 37),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 4, 14, 1, 38),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 4, 14, 1, 39),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 4, 14, 2, 59),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 4, 14, 2, 60),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 4, 14, 2, 61),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 4, 14, 2, 62),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 15, 1, 101),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 15, 1, 102),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 15, 1, 103),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 15, 1, 104),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 15, 2, 19),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 15, 2, 20),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 15, 2, 21),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 4, 15, 1, 47),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 4, 15, 1, 48),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 4, 15, 1, 49),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 16, 1, 7),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 16, 2, 30),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 16, 2, 31),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 16, 2, 32),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 17, 1, 18),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 17, 1, 19),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 17, 1, 20),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 18, 1, 29),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 18, 1, 30),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 18, 1, 31),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 18, 2, 52),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 18, 2, 53),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 18, 2, 54),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 19, 1, 40),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 19, 1, 41),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 19, 1, 42),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 19, 2, 63),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 19, 2, 64),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 19, 2, 65),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 20, 1, 51),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 20, 1, 52),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 20, 1, 53),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 20, 2, 74),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 20, 2, 75),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 20, 2, 76),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 21, 1, 62),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 21, 1, 63),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 21, 1, 64),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 21, 2, 85),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 21, 2, 86),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 21, 2, 87),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 22, 1, 73),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 22, 1, 74),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 22, 1, 75),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 22, 2, 96),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 22, 2, 97),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 22, 2, 98),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 23, 1, 84),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 23, 1, 85),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 23, 2, 2),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 23, 2, 3),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 23, 2, 4),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 3, 23, 1, 13),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 3, 23, 1, 14),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 3, 23, 2, 36),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 3, 23, 2, 37),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 3, 23, 2, 38),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 24, 1, 95),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 24, 1, 96),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 24, 1, 97),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 24, 2, 13),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 24, 2, 14),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 25, 1, 1),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 25, 1, 2),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 25, 1, 3),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 25, 1, 18),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 25, 1, 19),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 25, 1, 20),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 25, 2, 41),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 25, 2, 42),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 25, 2, 43),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 26, 1, 12),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 26, 2, 35),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 26, 2, 36),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 26, 2, 37),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 26, 1, 29),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 26, 1, 30),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 26, 1, 31),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 27, 1, 23),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 27, 1, 24),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 27, 1, 25),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 28, 1, 34),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 28, 1, 35),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 28, 1, 36),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 28, 2, 57),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 28, 2, 58),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 28, 2, 59),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 29, 1, 45),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 29, 1, 46),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 29, 1, 51),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 29, 2, 68),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 29, 2, 69),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 29, 2, 70),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 30, 1, 56),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 30, 1, 57),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 30, 1, 58),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 30, 2, 79),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 30, 2, 80),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 30, 2, 81),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 31, 1, 67),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 31, 1, 68),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 31, 1, 69),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 31, 2, 90),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 31, 2, 91),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 31, 2, 92),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 32, 1, 78),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 32, 1, 79),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 32, 1, 80),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 32, 2, 101),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 32, 2, 102),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 32, 2, 103),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 33, 1, 89),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 33, 1, 90),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 33, 2, 7),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 33, 2, 8),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 33, 2, 9),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 3, 33, 1, 18),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 3, 33, 1, 19),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 3, 33, 2, 41),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 3, 33, 2, 42),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 3, 33, 2, 43),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 34, 1, 100),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 34, 1, 101),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 34, 1, 102),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 34, 2, 18),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 34, 2, 19),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 34, 1, 12),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 34, 1, 13),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 34, 1, 14),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 34, 2, 35),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 34, 2, 36),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 34, 2, 37),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 35, 1, 6),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 35, 1, 7),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 35, 1, 8),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 35, 2, 29),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 35, 2, 30),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 35, 2, 31),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 36, 1, 17),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 36, 2, 40),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 36, 2, 41),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 36, 2, 42),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 3, 36, 1, 54),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 3, 36, 2, 77),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 3, 36, 2, 78),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 3, 36, 2, 79),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 37, 1, 28),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 37, 1, 29),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 37, 1, 30),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 37, 2, 51),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 38, 1, 39),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 38, 1, 40),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 38, 1, 41),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 38, 2, 62),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 38, 2, 63),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 38, 2, 64),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 39, 1, 50),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 39, 1, 51),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 39, 1, 52),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 40, 1, 61),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 40, 1, 62),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 40, 1, 63),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 41, 1, 72),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 41, 1, 73),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 41, 1, 74),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 3, 41, 1, 1),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 3, 41, 1, 2),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 3, 41, 1, 3),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 3, 41, 2, 24),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 3, 41, 2, 25),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 3, 41, 2, 26),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 42, 1, 83),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 42, 1, 84),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 42, 1, 85),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 42, 2, 1),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 42, 2, 2),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 42, 2, 3),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 43, 1, 94),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 43, 1, 95),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 43, 2, 12),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 43, 2, 13),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 43, 2, 14),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 3, 43, 1, 23),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 3, 43, 1, 24),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 3, 43, 2, 46),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 3, 43, 2, 47),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 3, 43, 2, 48),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 44, 1, 105),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 44, 1, 1),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 44, 1, 2),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 44, 2, 23),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 44, 2, 24),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 45, 1, 11),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 45, 1, 12),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 45, 1, 13),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 45, 1, 28),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 45, 1, 29),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 45, 1, 30),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 45, 2, 51),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 45, 2, 52),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 45, 2, 53),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 46, 1, 22),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 46, 2, 45),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 46, 2, 46),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 46, 2, 47),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 47, 1, 33),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 47, 1, 34),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 47, 1, 35),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 47, 1, 50),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 47, 1, 51),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 47, 1, 52),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 47, 2, 73),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 47, 2, 74),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 47, 2, 75),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 48, 1, 44),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 48, 1, 45),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 48, 1, 46),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 49, 1, 55),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 49, 1, 56),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 49, 1, 57),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 50, 1, 66),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 50, 1, 67),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 50, 1, 68),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 50, 1, 83),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 50, 1, 84),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 50, 1, 85),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 50, 2, 1),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 50, 2, 2),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 50, 2, 3),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 51, 1, 77),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 51, 1, 78),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 51, 1, 79),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 52, 1, 88),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 52, 1, 89),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 52, 1, 90),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 52, 2, 6),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 52, 2, 7),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 52, 2, 8),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 52, 1, 105),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 52, 1, 1),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 52, 1, 2),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 52, 2, 23),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 53, 1, 99),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 53, 1, 100),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 53, 2, 17),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 53, 2, 18),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 53, 2, 19),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 54, 1, 5),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 54, 1, 6),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 54, 1, 7),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 54, 2, 31),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 54, 2, 32),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 55, 1, 16),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 55, 1, 17),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 55, 1, 18),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 55, 2, 39),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 55, 2, 40),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 55, 2, 41),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 56, 1, 27),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 56, 2, 50),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 56, 2, 51),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 56, 2, 52),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 3, 56, 1, 61),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 57, 1, 38),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 57, 1, 39),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 57, 1, 40),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 58, 1, 49),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 58, 1, 50),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 58, 1, 51),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 58, 2, 72),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 58, 2, 73),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 58, 2, 74),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 59, 1, 60),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 59, 1, 61),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 59, 1, 62),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 59, 2, 83),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 59, 2, 84),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 59, 2, 85),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 4, 59, 1, 6),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 4, 59, 1, 7),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 4, 59, 1, 8),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 4, 59, 2, 29),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 4, 59, 2, 30),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 60, 1, 71),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 60, 1, 72),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 60, 1, 73),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 60, 2, 94),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 60, 2, 95),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 60, 2, 96),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 61, 1, 82),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 61, 1, 83),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 61, 1, 84),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 61, 2, 105),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 61, 2, 1),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 61, 2, 2),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 3, 61, 1, 11),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 3, 61, 1, 12),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 3, 61, 1, 13),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 3, 61, 2, 34),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 3, 61, 2, 35),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 3, 61, 2, 36),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 62, 1, 93),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 62, 1, 94),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 62, 1, 95),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 62, 2, 11),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 62, 2, 12),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 62, 2, 13),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 63, 1, 104),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 63, 1, 105),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 64, 1, 10),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 64, 1, 11),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 64, 1, 12),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 64, 2, 33),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 64, 2, 34),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 65, 1, 21),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 65, 1, 22),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 65, 1, 23),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 65, 2, 44),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 65, 2, 45),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 65, 2, 46),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 66, 1, 32),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 66, 2, 55),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 66, 2, 56),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 66, 2, 57),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 66, 1, 49),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 66, 1, 50),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 66, 1, 51),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 66, 2, 72),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 66, 2, 73),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 66, 2, 74),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 67, 1, 43),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 67, 1, 44),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 67, 1, 45),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 67, 2, 66),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 67, 1, 60),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 67, 1, 61),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 67, 1, 62),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 67, 2, 83),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 67, 2, 84),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 67, 2, 85),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 68, 1, 54),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 68, 1, 55),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 68, 1, 56),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 69, 1, 65),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 69, 1, 66),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 69, 1, 67),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 4, 69, 1, 11),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 4, 69, 1, 12),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 4, 69, 1, 13),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 4, 69, 2, 34),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 4, 69, 2, 35),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 70, 1, 76),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 70, 1, 77),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 70, 1, 78),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 70, 2, 99),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 70, 2, 100),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 70, 2, 101),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 70, 1, 93),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 70, 1, 94),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 70, 1, 95),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 70, 2, 11),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 70, 2, 12),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 70, 2, 13),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 71, 1, 87),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 71, 1, 88),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 71, 1, 89),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 72, 1, 98),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 72, 1, 99),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 72, 1, 100),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 72, 2, 16),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 72, 2, 17),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 72, 2, 18),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 73, 1, 4),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 73, 1, 5),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 74, 1, 15),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 74, 1, 16),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 74, 1, 17),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 74, 1, 32),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 74, 1, 33),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 74, 1, 34),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 74, 2, 55),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 74, 2, 56),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 74, 2, 57),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 75, 1, 26),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 75, 1, 27),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 75, 1, 28),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 75, 2, 49),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 75, 2, 50),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 75, 2, 51),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 4, 75, 1, 77),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 4, 75, 1, 78),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 4, 75, 1, 79),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 4, 75, 2, 100),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 4, 75, 2, 101),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 4, 75, 2, 102),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 76, 1, 37),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 77, 1, 48),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 77, 1, 49),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 77, 1, 50),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 77, 1, 65),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 77, 1, 66),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 77, 1, 67),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 77, 2, 88),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 77, 2, 89),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 77, 2, 90),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 78, 1, 59),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 78, 1, 60),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 78, 1, 61),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 78, 1, 76),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 78, 1, 77),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 78, 2, 99),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 78, 2, 100),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 78, 2, 101),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 79, 1, 70),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 79, 1, 71),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 79, 1, 72),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 79, 1, 87),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 79, 1, 88),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 79, 1, 89),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 79, 2, 5),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 79, 2, 6),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 80, 1, 81),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 80, 1, 82),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 80, 1, 83),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 81, 1, 92),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 81, 1, 93),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 81, 1, 94),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 81, 2, 10),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 81, 2, 11),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 81, 2, 12),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 82, 1, 103),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 82, 1, 104),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 82, 1, 105),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 82, 2, 21),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 82, 2, 22),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 82, 2, 23),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 82, 1, 15),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 82, 1, 16),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 82, 1, 17),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 82, 2, 38),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 83, 1, 9),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 83, 1, 10),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 83, 2, 32),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 83, 2, 33),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 83, 2, 34),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 83, 1, 26),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 83, 1, 27),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 83, 1, 28),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 83, 2, 49),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 83, 2, 50),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 83, 2, 51),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 84, 1, 20),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 84, 1, 21),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 84, 1, 22),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 84, 2, 43),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 84, 2, 44),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 85, 1, 32),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 85, 1, 33),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 85, 1, 34),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 86, 1, 42),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 86, 2, 65),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 86, 2, 66),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 86, 2, 67),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 87, 1, 53),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 87, 1, 54),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 87, 1, 55),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 3, 87, 1, 87),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 3, 87, 1, 88),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 3, 87, 1, 89),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 3, 87, 2, 5),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 88, 1, 64),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 88, 1, 65),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 88, 1, 66),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 88, 2, 87),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 88, 2, 88),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 88, 2, 89),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 89, 1, 75),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 89, 1, 76),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 89, 1, 77),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 89, 2, 98),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 89, 2, 99),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 89, 2, 100),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 89, 1, 92),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 89, 1, 93),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 89, 1, 96),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 89, 2, 10),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 89, 2, 11),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 90, 1, 86),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 90, 1, 87),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 90, 1, 88),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 90, 2, 4),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 90, 2, 5),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 90, 2, 6),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 4, 90, 1, 32),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 4, 90, 1, 33),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 4, 90, 1, 34),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 4, 90, 2, 55),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 4, 90, 2, 56),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 4, 90, 2, 57),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 91, 1, 97),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 91, 1, 98),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 91, 1, 99),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 91, 2, 15),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 91, 2, 16),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 91, 2, 17),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 92, 1, 3),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 92, 1, 4),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 92, 1, 5),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 92, 2, 26),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 92, 2, 27),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 92, 2, 28),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 92, 1, 20),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 92, 1, 21),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 92, 1, 22),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 92, 2, 43),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 93, 1, 14),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 93, 1, 15),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 93, 2, 37),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 93, 2, 38),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 93, 2, 39),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 94, 1, 25),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 94, 1, 26),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 94, 1, 27),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 94, 2, 48),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 94, 2, 49),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 95, 1, 36),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 95, 1, 37),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 95, 1, 38),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 96, 1, 47),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 96, 2, 70),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 96, 2, 71),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 96, 2, 72),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 96, 1, 64),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 96, 1, 65),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 96, 1, 66),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 96, 2, 87),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 2, 96, 2, 88),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 96, 2, 89),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 97, 1, 58),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 97, 1, 59),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 97, 1, 60),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 97, 2, 81),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 98, 1, 69),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 98, 1, 70),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 98, 1, 71),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 98, 2, 92),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 98, 2, 93),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 98, 2, 94),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 4, 98, 1, 15),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 4, 98, 1, 16),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 99, 1, 80),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 99, 1, 81),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 99, 1, 82),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 99, 2, 103),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 99, 2, 104),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 99, 2, 105),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 99, 1, 97),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 99, 1, 98),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 99, 1, 99),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 99, 2, 15),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 99, 2, 16),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 100, 1, 91),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 100, 1, 92),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 100, 1, 93),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 100, 2, 9),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 100, 2, 10),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 100, 2, 11),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 101, 1, 102),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 101, 1, 103),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 101, 1, 104),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 101, 1, 14),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 102, 1, 8),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 102, 1, 9),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 102, 1, 10),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 4, 102, 1, 59),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 4, 102, 1, 60),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 4, 102, 1, 61),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 1, 103, 1, 19),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 103, 1, 20),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 3, 103, 1, 53),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 3, 103, 1, 54),
-('zavrsio', 'prisutan', 'Pacijent je prisustvovao bez napomena', NULL, 1, 104, 1, 30),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 104, 1, 31),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 104, 1, 32),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 2, 104, 1, 47),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 104, 1, 48),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 104, 1, 49),
-('prijavljen', 'prisutan', 'Pacijent je ucestvovao u planiranom terminu', NULL, 1, 105, 1, 41),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 1, 105, 1, 42),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 1, 105, 1, 43),
-('odustao', 'odsutan', 'Pacijent nije prisustvovao zakazanoj sesiji', 'Licni razlozi', 2, 105, 1, 58),
-('prijavljen', 'odsutan', 'Pacijent je izostao sa sesije', 'Bolest', 2, 105, 1, 59),
-('zavrsio', 'prisutan', 'Pacijent je uspesno zavrsio sesiju', NULL, 2, 105, 1, 60);
-
-INSERT INTO Potrebni_resursi (id_ekspriment, id_resurs)
-VALUES
-(1, 6),
-(1, 17),
-(2, 15),
-(2, 38),
-(3, 9),
-(4, 11),
-(4, 84),
-(5, 28),
-(5, 99),
-(6, 7),
-(7, 30),
-(8, 35),
-(8, 84),
-(9, 81),
-(10, 82),
-(11, 31),
-(11, 54),
-(12, 32),
-(13, 38),
-(14, 78),
-(14, 96),
-(15, 96),
-(16, 29),
-(17, 75),
-(18, 72),
-(19, 73),
-(19, 27),
-(20, 74),
-(21, 36),
-(21, 99),
-(22, 36),
-(23, 33),
-(24, 34),
-(25, 32),
-(25, 48),
-(26, 77),
-(27, 27),
-(28, 62),
-(29, 41),
-(29, 97),
-(30, 42),
-(31, 89),
-(32, 14),
-(32, 86),
-(33, 83),
-(34, 90),
-(35, 16),
-(35, 88),
-(36, 12),
-(37, 29),
-(38, 38),
-(39, 99),
-(39, 103),
-(40, 39),
-(41, 39),
-(42, 40),
-(43, 64),
-(43, 71),
-(44, 64),
-(45, 84),
-(46, 83),
-(47, 69),
-(47, 83),
-(48, 48),
-(49, 97),
-(50, 70),
-(51, 64),
-(51, 91),
-(52, 63),
-(53, 93),
-(54, 20),
-(55, 55),
-(55, 71),
-(56, 87),
-(57, 16),
-(58, 101),
-(59, 78),
-(59, 104),
-(60, 10),
-(61, 89),
-(62, 90),
-(63, 98),
-(63, 48),
-(64, 64),
-(65, 61),
-(66, 67),
-(67, 81),
-(67, 93),
-(68, 82),
-(69, 83),
-(70, 70),
-(71, 71),
-(71, 64),
-(72, 72),
-(73, 73),
-(74, 74),
-(75, 75),
-(75, 101),
-(76, 76),
-(77, 77),
-(78, 78),
-(79, 79),
-(79, 101),
-(80, 80),
-(81, 81),
-(82, 82),
-(83, 83),
-(83, 69),
-(84, 84),
-(85, 85),
-(86, 86),
-(87, 87),
-(88, 88),
-(89, 89),
-(90, 90),
-(91, 91),
-(92, 92),
-(93, 93),
-(94, 94),
-(95, 95),
-(96, 96),
-(97, 97),
-(98, 98),
-(99, 99),
-(100, 100),
-(101, 101),
-(102, 102),
-(103, 103),
-(104, 104),
-(105, 105);
-
-INSERT INTO Dostupni_resursi (id_laboratorija, id_resurs)
-VALUES
-(1, 6),
-(1, 17),
-(2, 15),
-(2, 38),
-(3, 9),
-(3, 41),
-(4, 11),
-(4, 84),
-(5, 28),
-(5, 99),
-(6, 7),
-(6, 20),
-(7, 30),
-(7, 67),
-(8, 35),
-(8, 84),
-(9, 81),
-(9, 93),
-(10, 82),
-(10, 94),
-(11, 31),
-(11, 54),
-(12, 32),
-(12, 86),
-(13, 38),
-(13, 78),
-(14, 78),
-(14, 96),
-(15, 96),
-(15, 21),
-(16, 29),
-(16, 75),
-(17, 75),
-(17, 101),
-(18, 72),
-(18, 18),
-(19, 73),
-(19, 27),
-(20, 74),
-(20, 40),
-(21, 36),
-(21, 99),
-(22, 36),
-(22, 89),
-(23, 33),
-(23, 97),
-(24, 34),
-(24, 48),
-(25, 32),
-(25, 48),
-(26, 77),
-(26, 31),
-(27, 27),
-(27, 62),
-(28, 62),
-(28, 103),
-(29, 41),
-(29, 97),
-(30, 42),
-(30, 70),
-(31, 89),
-(31, 14),
-(32, 14),
-(32, 86),
-(33, 83),
-(33, 69),
-(34, 90),
-(34, 55),
-(35, 16),
-(35, 88),
-(36, 12),
-(36, 64),
-(37, 29),
-(37, 73),
-(38, 38),
-(38, 104),
-(39, 99),
-(39, 103),
-(40, 39),
-(40, 71),
-(41, 39),
-(41, 91),
-(42, 40),
-(42, 83),
-(43, 64),
-(43, 71),
-(44, 64),
-(44, 100),
-(45, 84),
-(45, 20),
-(46, 83),
-(46, 69),
-(47, 69),
-(47, 83),
-(48, 48),
-(48, 95),
-(49, 97),
-(49, 58),
-(50, 70),
-(50, 22),
-(51, 64),
-(51, 91),
-(52, 63),
-(52, 92),
-(53, 93),
-(53, 33),
-(54, 20),
-(54, 101),
-(55, 55),
-(55, 71),
-(56, 87),
-(56, 16),
-(57, 16),
-(57, 104),
-(58, 101),
-(58, 78),
-(59, 78),
-(59, 104),
-(60, 10),
-(60, 90),
-(61, 89),
-(61, 31),
-(62, 90),
-(62, 42),
-(63, 98),
-(63, 48),
-(64, 64),
-(64, 91),
-(65, 61),
-(65, 72),
-(66, 67),
-(66, 19),
-(67, 81),
-(67, 93),
-(68, 82),
-(68, 94);
-
-
-INSERT INTO Rezultat_eksprimenta (zakljucak, prosecna_vrednost, datum_formiranja, napomena, rb_izvodjenja, id_ekspriment)
-VALUES
-
-('Dobijeni podaci su stabilni i upotrebljivi', 65, '2026-02-09', 'Rezultat je uključen u dalju analizu', 1, 1),
-('Izvođenje nije dalo potpuno validne rezultate', 52, '2026-04-20', 'Podaci zahtevaju dodatnu proveru', 2, 1),
-('Izvođenje nije dalo potpuno validne rezultate', 56, '2026-02-17', 'Podaci zahtevaju dodatnu proveru', 1, 2),
-('Nije moguće formirati potpun rezultat', 0, '2026-05-29', 'Nema dovoljno podataka za analizu', 1, 3),
-('Zaključak će biti formiran nakon sesija', 0, '2026-01-18', 'Rezultat je privremen do realizacije', 1, 4),
-('Izvođenje je u toku', 31, '2026-04-30', 'Rezultat je preliminaran', 2, 4),
-('Izvođenje je u toku', 34, '2026-06-15', 'Rezultat je preliminaran', 1, 5),
-('Rezultati potvrđuju osnovnu hipotezu', 69, '2026-03-24', 'Rezultat je uključen u dalju analizu', 2, 5),
-('Rezultati potvrđuju osnovnu hipotezu', 75, '2026-06-28', 'Rezultat je uključen u dalju analizu', 1, 6),
-('Izvođenje je planirano i čeka realizaciju', 0, '2026-02-15', 'Rezultat je privremen do realizacije', 4, 6),
-('Zaključak je ograničen zbog odstupanja u toku izvođenja', 63, '2026-05-04', 'Podaci zahtevaju dodatnu proveru', 1, 7),
-('Izvođenje je otkazano', 0, '2026-02-20', 'Nema dovoljno podataka za analizu', 1, 8),
-('Izvođenje je planirano i čeka realizaciju', 0, '2026-02-20', 'Rezultat je privremen do realizacije', 1, 9),
-('Izvođenje je završeno uspešno', 73, '2026-04-23', 'Rezultat je uključen u dalju analizu', 3, 9),
-('Zaključak će biti dopunjen nakon završetka izvođenja', 40, '2026-04-20', 'Rezultat je preliminaran', 1, 10),
-('Izvođenje je završeno uspešno', 85, '2026-06-13', 'Rezultat je uključen u dalju analizu', 1, 11),
-('Potrebno je ponoviti deo eksperimentalne procedure', 71, '2026-05-28', 'Podaci zahtevaju dodatnu proveru', 1, 12),
-('Zaključak nije formiran zbog otkazivanja izvođenja', 0, '2026-03-28', 'Nema dovoljno podataka za analizu', 1, 13),
-('Rezultat još nije konačno formiran', 0, '2026-06-09', 'Rezultat je privremen do realizacije', 1, 14),
-('Izvođenje nije dalo potpuno validne rezultate', 65, '2026-03-23', 'Podaci zahtevaju dodatnu proveru', 4, 14),
-('Preliminarni rezultati su evidentirani', 45, '2026-03-09', 'Rezultat je preliminaran', 1, 15),
-('Nije moguće formirati potpun rezultat', 0, '2026-05-11', 'Nema dovoljno podataka za analizu', 4, 15),
-('Dobijeni podaci su stabilni i upotrebljivi', 95, '2026-02-05', 'Rezultat je uključen u dalju analizu', 1, 16),
-('Izvođenje nije dalo potpuno validne rezultate', 38, '2026-04-15', 'Podaci zahtevaju dodatnu proveru', 1, 17),
-('Nije moguće formirati potpun rezultat', 0, '2026-07-03', 'Nema dovoljno podataka za analizu', 1, 18),
-('Zaključak će biti formiran nakon sesija', 0, '2026-02-22', 'Rezultat je privremen do realizacije', 1, 19),
-('Izvođenje je u toku', 51, '2026-04-18', 'Rezultat je preliminaran', 1, 20),
-('Rezultati potvrđuju osnovnu hipotezu', 50, '2026-04-05', 'Rezultat je uključen u dalju analizu', 1, 21),
-('Zaključak je ograničen zbog odstupanja u toku izvođenja', 45, '2026-04-03', 'Podaci zahtevaju dodatnu proveru', 1, 22),
-('Izvođenje je otkazano', 0, '2026-06-04', 'Nema dovoljno podataka za analizu', 1, 23),
-('Zaključak će biti dopunjen nakon završetka izvođenja', 50, '2026-06-13', 'Rezultat je preliminaran', 3, 23),
-('Izvođenje je planirano i čeka realizaciju', 0, '2026-05-18', 'Rezultat je privremen do realizacije', 1, 24),
-('Zaključak će biti dopunjen nakon završetka izvođenja', 26, '2026-02-16', 'Rezultat je preliminaran', 1, 25),
-('Izvođenje je završeno uspešno', 54, '2026-04-03', 'Rezultat je uključen u dalju analizu', 2, 25),
-('Izvođenje je završeno uspešno', 60, '2026-06-11', 'Rezultat je uključen u dalju analizu', 1, 26),
-('Potrebno je ponoviti deo eksperimentalne procedure', 48, '2026-06-25', 'Podaci zahtevaju dodatnu proveru', 2, 26),
-('Potrebno je ponoviti deo eksperimentalne procedure', 53, '2026-03-07', 'Podaci zahtevaju dodatnu proveru', 1, 27),
-('Zaključak nije formiran zbog otkazivanja izvođenja', 0, '2026-01-23', 'Nema dovoljno podataka za analizu', 1, 28),
-('Rezultat još nije konačno formiran', 0, '2026-02-21', 'Rezultat je privremen do realizacije', 1, 29),
-('Preliminarni rezultati su evidentirani', 31, '2026-04-21', 'Rezultat je preliminaran', 1, 30),
-('Dobijeni podaci su stabilni i upotrebljivi', 70, '2026-03-15', 'Rezultat je uključen u dalju analizu', 1, 31),
-('Izvođenje nije dalo potpuno validne rezultate', 60, '2026-02-09', 'Podaci zahtevaju dodatnu proveru', 1, 32),
-('Nije moguće formirati potpun rezultat', 0, '2026-06-25', 'Nema dovoljno podataka za analizu', 1, 33),
-('Izvođenje je u toku', 30, '2026-06-03', 'Rezultat je preliminaran', 3, 33),
-('Zaključak će biti formiran nakon sesija', 0, '2026-02-22', 'Rezultat je privremen do realizacije', 1, 34),
-('Izvođenje je u toku', 34, '2026-02-13', 'Rezultat je preliminaran', 2, 34),
-('Izvođenje je u toku', 37, '2026-03-18', 'Rezultat je preliminaran', 1, 35),
-('Rezultati potvrđuju osnovnu hipotezu', 80, '2026-06-20', 'Rezultat je uključen u dalju analizu', 1, 36),
-('Izvođenje je otkazano', 0, '2026-04-20', 'Nema dovoljno podataka za analizu', 3, 36),
-('Zaključak je ograničen zbog odstupanja u toku izvođenja', 67, '2026-02-20', 'Podaci zahtevaju dodatnu proveru', 1, 37),
-('Izvođenje je otkazano', 0, '2026-05-28', 'Nema dovoljno podataka za analizu', 1, 38),
-('Izvođenje je planirano i čeka realizaciju', 0, '2026-05-15', 'Rezultat je privremen do realizacije', 1, 39),
-('Zaključak će biti dopunjen nakon završetka izvođenja', 42, '2026-03-30', 'Rezultat je preliminaran', 1, 40),
-('Izvođenje je završeno uspešno', 90, '2026-02-01', 'Rezultat je uključen u dalju analizu', 1, 41),
-('Zaključak nije formiran zbog otkazivanja izvođenja', 0, '2026-05-28', 'Nema dovoljno podataka za analizu', 3, 41),
-('Potrebno je ponoviti deo eksperimentalne procedure', 35, '2026-05-29', 'Podaci zahtevaju dodatnu proveru', 1, 42),
-('Zaključak nije formiran zbog otkazivanja izvođenja', 0, '2026-05-11', 'Nema dovoljno podataka za analizu', 1, 43),
-('Preliminarni rezultati su evidentirani', 41, '2026-03-28', 'Rezultat je preliminaran', 3, 43),
-('Rezultat još nije konačno formiran', 0, '2026-06-15', 'Rezultat je privremen do realizacije', 1, 44),
-('Preliminarni rezultati su evidentirani', 48, '2026-07-07', 'Rezultat je preliminaran', 1, 45),
-('Dobijeni podaci su stabilni i upotrebljivi', 94, '2026-05-14', 'Rezultat je uključen u dalju analizu', 2, 45),
-('Dobijeni podaci su stabilni i upotrebljivi', 45, '2026-06-28', 'Rezultat je uključen u dalju analizu', 1, 46),
-('Izvođenje nije dalo potpuno validne rezultate', 42, '2026-05-05', 'Podaci zahtevaju dodatnu proveru', 1, 47),
-('Nije moguće formirati potpun rezultat', 0, '2026-03-03', 'Nema dovoljno podataka za analizu', 2, 47),
-('Nije moguće formirati potpun rezultat', 0, '2026-04-07', 'Nema dovoljno podataka za analizu', 1, 48),
-('Zaključak će biti formiran nakon sesija', 0, '2026-06-11', 'Rezultat je privremen do realizacije', 1, 49),
-('Izvođenje je u toku', 53, '2026-06-23', 'Rezultat je preliminaran', 1, 50),
-('Rezultati potvrđuju osnovnu hipotezu', 49, '2026-03-07', 'Rezultat je uključen u dalju analizu', 2, 50),
-('Rezultati potvrđuju osnovnu hipotezu', 55, '2026-04-04', 'Rezultat je uključen u dalju analizu', 1, 51),
-('Zaključak je ograničen zbog odstupanja u toku izvođenja', 49, '2026-07-01', 'Podaci zahtevaju dodatnu proveru', 1, 52),
-('Izvođenje je otkazano', 0, '2026-04-01', 'Nema dovoljno podataka za analizu', 2, 52),
-('Izvođenje je otkazano', 0, '2026-06-07', 'Nema dovoljno podataka za analizu', 1, 53),
-('Izvođenje je planirano i čeka realizaciju', 0, '2026-05-14', 'Rezultat je privremen do realizacije', 1, 54),
-('Zaključak će biti dopunjen nakon završetka izvođenja', 29, '2026-02-03', 'Rezultat je preliminaran', 1, 55),
-('Izvođenje je završeno uspešno', 65, '2026-04-26', 'Rezultat je uključen u dalju analizu', 1, 56),
-('Zaključak nije formiran zbog otkazivanja izvođenja', 0, '2026-02-17', 'Nema dovoljno podataka za analizu', 3, 56),
-('Potrebno je ponoviti deo eksperimentalne procedure', 56, '2026-06-26', 'Podaci zahtevaju dodatnu proveru', 1, 57),
-('Zaključak nije formiran zbog otkazivanja izvođenja', 0, '2026-04-09', 'Nema dovoljno podataka za analizu', 1, 58),
-('Rezultat još nije konačno formiran', 0, '2026-02-27', 'Rezultat je privremen do realizacije', 1, 59),
-('Izvođenje nije dalo potpuno validne rezultate', 50, '2026-04-24', 'Podaci zahtevaju dodatnu proveru', 4, 59),
-('Preliminarni rezultati su evidentirani', 34, '2026-02-26', 'Rezultat je preliminaran', 1, 60),
-('Dobijeni podaci su stabilni i upotrebljivi', 75, '2026-05-05', 'Rezultat je uključen u dalju analizu', 1, 61),
-('Nije moguće formirati potpun rezultat', 0, '2026-02-08', 'Nema dovoljno podataka za analizu', 3, 61),
-('Izvođenje nije dalo potpuno validne rezultate', 63, '2026-06-28', 'Podaci zahtevaju dodatnu proveru', 1, 62),
-('Nije moguće formirati potpun rezultat', 0, '2026-03-11', 'Nema dovoljno podataka za analizu', 1, 63),
-('Zaključak će biti formiran nakon sesija', 0, '2026-03-06', 'Rezultat je privremen do realizacije', 1, 64),
-('Izvođenje je u toku', 40, '2026-02-23', 'Rezultat je preliminaran', 1, 65),
-('Rezultati potvrđuju osnovnu hipotezu', 85, '2026-05-09', 'Rezultat je uključen u dalju analizu', 1, 66),
-('Zaključak je ograničen zbog odstupanja u toku izvođenja', 66, '2026-03-11', 'Podaci zahtevaju dodatnu proveru', 2, 66),
-('Zaključak je ograničen zbog odstupanja u toku izvođenja', 71, '2026-06-01', 'Podaci zahtevaju dodatnu proveru', 1, 67),
-('Izvođenje je otkazano', 0, '2026-01-15', 'Nema dovoljno podataka za analizu', 2, 67),
-('Izvođenje je otkazano', 0, '2026-03-27', 'Nema dovoljno podataka za analizu', 1, 68),
-('Izvođenje je planirano i čeka realizaciju', 0, '2026-05-30', 'Rezultat je privremen do realizacije', 1, 69),
-('Potrebno je ponoviti deo eksperimentalne procedure', 65, '2026-03-01', 'Podaci zahtevaju dodatnu proveru', 4, 69),
-('Zaključak će biti dopunjen nakon završetka izvođenja', 45, '2026-06-11', 'Rezultat je preliminaran', 1, 70),
-('Izvođenje je završeno uspešno', 89, '2026-02-11', 'Rezultat je uključen u dalju analizu', 2, 70),
-('Izvođenje je završeno uspešno', 95, '2026-02-19', 'Rezultat je uključen u dalju analizu', 1, 71),
-('Potrebno je ponoviti deo eksperimentalne procedure', 38, '2026-01-28', 'Podaci zahtevaju dodatnu proveru', 1, 72),
-('Zaključak nije formiran zbog otkazivanja izvođenja', 0, '2026-04-25', 'Nema dovoljno podataka za analizu', 1, 73),
-('Rezultat još nije konačno formiran', 0, '2026-06-14', 'Rezultat je privremen do realizacije', 1, 74),
-('Preliminarni rezultati su evidentirani', 47, '2026-04-06', 'Rezultat je preliminaran', 2, 74),
-('Preliminarni rezultati su evidentirani', 51, '2026-06-27', 'Rezultat je preliminaran', 1, 75),
-('Nije moguće formirati potpun rezultat', 0, '2026-05-02', 'Nema dovoljno podataka za analizu', 4, 75),
-('Dobijeni podaci su stabilni i upotrebljivi', 50, '2026-03-18', 'Rezultat je uključen u dalju analizu', 1, 76),
-('Izvođenje nije dalo potpuno validne rezultate', 45, '2026-04-23', 'Podaci zahtevaju dodatnu proveru', 1, 77),
-('Nije moguće formirati potpun rezultat', 0, '2026-03-23', 'Nema dovoljno podataka za analizu', 2, 77),
-('Nije moguće formirati potpun rezultat', 0, '2026-01-31', 'Nema dovoljno podataka za analizu', 1, 78),
-('Zaključak će biti formiran nakon sesija', 0, '2026-06-06', 'Rezultat je privremen do realizacije', 2, 78),
-('Zaključak će biti formiran nakon sesija', 0, '2026-02-04', 'Rezultat je privremen do realizacije', 1, 79),
-('Izvođenje je u toku', 53, '2026-04-18', 'Rezultat je preliminaran', 2, 79),
-('Izvođenje je u toku', 26, '2026-03-19', 'Rezultat je preliminaran', 1, 80),
-('Rezultati potvrđuju osnovnu hipotezu', 60, '2026-03-15', 'Rezultat je uključen u dalju analizu', 1, 81),
-('Zaključak je ograničen zbog odstupanja u toku izvođenja', 53, '2026-06-01', 'Podaci zahtevaju dodatnu proveru', 1, 82),
-('Izvođenje je otkazano', 0, '2026-04-19', 'Nema dovoljno podataka za analizu', 2, 82),
-('Izvođenje je otkazano', 0, '2026-06-26', 'Nema dovoljno podataka za analizu', 1, 83),
-('Izvođenje je planirano i čeka realizaciju', 0, '2026-05-22', 'Rezultat je privremen do realizacije', 2, 83),
-('Izvođenje je planirano i čeka realizaciju', 0, '2026-06-01', 'Rezultat je privremen do realizacije', 1, 84),
-('Zaključak će biti dopunjen nakon završetka izvođenja', 31, '2026-03-20', 'Rezultat je preliminaran', 1, 85),
-('Izvođenje je završeno uspešno', 70, '2026-02-21', 'Rezultat je uključen u dalju analizu', 1, 86),
-('Potrebno je ponoviti deo eksperimentalne procedure', 60, '2026-04-07', 'Podaci zahtevaju dodatnu proveru', 1, 87),
-('Rezultat još nije konačno formiran', 0, '2026-01-30', 'Rezultat je privremen do realizacije', 3, 87),
-('Zaključak nije formiran zbog otkazivanja izvođenja', 0, '2026-03-16', 'Nema dovoljno podataka za analizu', 1, 88),
-('Rezultat još nije konačno formiran', 0, '2026-04-30', 'Rezultat je privremen do realizacije', 1, 89),
-('Preliminarni rezultati su evidentirani', 34, '2026-05-14', 'Rezultat je preliminaran', 2, 89),
-('Preliminarni rezultati su evidentirani', 37, '2026-04-08', 'Rezultat je preliminaran', 1, 90),
-('Nije moguće formirati potpun rezultat', 0, '2026-05-31', 'Nema dovoljno podataka za analizu', 4, 90),
-('Dobijeni podaci su stabilni i upotrebljivi', 80, '2026-02-20', 'Rezultat je uključen u dalju analizu', 1, 91),
-('Izvođenje nije dalo potpuno validne rezultate', 67, '2026-04-30', 'Podaci zahtevaju dodatnu proveru', 1, 92),
-('Nije moguće formirati potpun rezultat', 0, '2026-01-18', 'Nema dovoljno podataka za analizu', 2, 92),
-('Nije moguće formirati potpun rezultat', 0, '2026-07-07', 'Nema dovoljno podataka za analizu', 1, 93),
-('Zaključak će biti formiran nakon sesija', 0, '2026-04-17', 'Rezultat je privremen do realizacije', 1, 94),
-('Izvođenje je u toku', 42, '2026-02-11', 'Rezultat je preliminaran', 1, 95),
-('Rezultati potvrđuju osnovnu hipotezu', 90, '2026-01-21', 'Rezultat je uključen u dalju analizu', 1, 96),
-('Zaključak je ograničen zbog odstupanja u toku izvođenja', 70, '2026-04-21', 'Podaci zahtevaju dodatnu proveru', 2, 96),
-('Zaključak je ograničen zbog odstupanja u toku izvođenja', 35, '2026-03-16', 'Podaci zahtevaju dodatnu proveru', 1, 97),
-('Izvođenje je otkazano', 0, '2026-06-05', 'Nema dovoljno podataka za analizu', 1, 98),
-('Izvođenje je završeno uspešno', 82, '2026-07-11', 'Rezultat je uključen u dalju analizu', 4, 98),
-('Izvođenje je planirano i čeka realizaciju', 0, '2026-02-18', 'Rezultat je privremen do realizacije', 1, 99),
-('Zaključak će biti dopunjen nakon završetka izvođenja', 45, '2026-05-01', 'Rezultat je preliminaran', 2, 99),
-('Zaključak će biti dopunjen nakon završetka izvođenja', 48, '2026-02-25', 'Rezultat je preliminaran', 1, 100),
-('Izvođenje je završeno uspešno', 45, '2026-04-07', 'Rezultat je uključen u dalju analizu', 1, 101),
-('Potrebno je ponoviti deo eksperimentalne procedure', 37, '2026-07-11', 'Podaci zahtevaju dodatnu proveru', 2, 101),
-('Potrebno je ponoviti deo eksperimentalne procedure', 42, '2026-03-17', 'Podaci zahtevaju dodatnu proveru', 1, 102),
-('Preliminarni rezultati su evidentirani', 43, '2026-05-11', 'Rezultat je preliminaran', 4, 102),
-('Zaključak nije formiran zbog otkazivanja izvođenja', 0, '2026-02-06', 'Nema dovoljno podataka za analizu', 1, 103),
-('Preliminarni rezultati su evidentirani', 47, '2026-02-18', 'Rezultat je preliminaran', 3, 103),
-('Rezultat još nije konačno formiran', 0, '2026-03-08', 'Rezultat je privremen do realizacije', 1, 104),
-('Preliminarni rezultati su evidentirani', 50, '2026-01-18', 'Rezultat je preliminaran', 2, 104),
-('Preliminarni rezultati su evidentirani', 53, '2026-03-11', 'Rezultat je preliminaran', 1, 105),
-('Dobijeni podaci su stabilni i upotrebljivi', 49, '2026-02-14', 'Rezultat je uključen u dalju analizu', 2, 105);
-
-
-
-INSERT INTO Potrebni_alati (id_ekspriment, id_alat)
-VALUES
-(1, 1),
-(1, 10),
-(2, 5),
-(2, 6),
-(3, 1),
-(4, 4),
-(4, 15),
-(5, 12),
-(5, 13),
-(6, 2),
-(7, 2),
-(8, 7),
-(8, 47),
-(9, 9),
-(10, 9),
-(11, 54),
-(11, 77),
-(12, 10),
-(13, 1),
-(14, 31),
-(14, 54),
-(15, 20),
-(16, 2),
-(17, 18),
-(18, 43),
-(19, 49),
-(19, 73),
-(20, 41),
-(21, 54),
-(21, 77),
-(22, 54),
-(23, 1),
-(24, 31),
-(25, 4),
-(25, 20),
-(26, 31),
-(27, 2),
-(28, 43),
-(29, 1),
-(29, 10),
-(30, 2),
-(31, 10),
-(32, 5),
-(32, 21),
-(33, 41),
-(34, 6),
-(35, 45),
-(35, 69),
-(36, 1),
-(37, 41),
-(38, 2),
-(39, 54),
-(39, 77),
-(40, 31),
-(41, 31),
-(42, 54),
-(43, 7),
-(43, 47),
-(44, 2),
-(45, 7),
-(46, 15),
-(47, 23),
-(47, 24),
-(48, 2),
-(49, 1),
-(50, 1),
-(51, 2),
-(51, 43),
-(52, 31),
-(53, 33),
-(54, 2),
-(55, 43),
-(55, 49),
-(56, 9),
-(57, 9),
-(58, 1),
-(59, 2),
-(59, 43),
-(60, 2),
-(61, 89),
-(62, 93),
-(63, 15),
-(63, 16),
-(64, 15),
-(65, 2),
-(66, 1),
-(67, 4),
-(67, 9),
-(68, 4),
-(69, 7),
-(70, 7),
-(71, 9),
-(71, 49),
-(72, 2),
-(73, 2),
-(74, 2),
-(75, 31),
-(75, 54),
-(76, 1),
-(77, 54),
-(78, 31),
-(79, 31),
-(79, 77),
-(80, 7),
-(81, 7),
-(82, 1),
-(83, 6),
-(83, 93),
-(84, 5),
-(85, 2),
-(86, 2),
-(87, 1),
-(88, 1),
-(89, 1),
-(90, 1),
-(91, 10),
-(92, 10),
-(93, 15),
-(94, 15),
-(95, 9),
-(96, 4),
-(97, 2),
-(98, 2),
-(99, 1),
-(100, 1),
-(101, 2),
-(102, 2),
-(103, 1),
-(104, 1),
-(105, 103);
-
-
-INSERT INTO Rezultat_sesije
-(rb_rez_sesije, ostvarene_vrednosti, opis, datum_unosa, napomena, rb_izvodjenja, id_ekspriment, rb_sesije)
-VALUES
-(1, '81.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-02-07', 'Potrebno porediti sa narednom sesijom', 1, 1, 1),
-(2, '86.2', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-02-08', 'Nema dodatnih napomena', 1, 1, 1),
-(3, '91.3', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-02-07', 'Rezultat validan za dalju obradu', 1, 1, 1),
-(1, '92.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-04-17', 'Nema dodatnih napomena', 2, 1, 1),
-(2, '97.2', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-04-18', 'Rezultat validan za dalju obradu', 2, 1, 1),
-(1, '50.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-04-17', 'Rezultat validan za dalju obradu', 2, 1, 2),
-(1, '88.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-02-14', 'Nema dodatnih napomena', 1, 2, 1),
-(1, '46.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-02-14', 'Rezultat validan za dalju obradu', 1, 2, 2),
-(1, '95.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-05-29', 'Rezultat validan za dalju obradu', 1, 3, 1),
-(2, '45.2', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-05-30', 'Bez posebnih odstupanja', 1, 3, 1),
-(3, '50.3', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-05-29', 'Potrebna dodatna analiza', 1, 3, 1),
-(1, '47.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-01-17', 'Bez posebnih odstupanja', 1, 4, 1),
-(2, '52.2', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-01-18', 'Potrebna dodatna analiza', 1, 4, 1),
-(1, '58.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-04-28', 'Potrebna dodatna analiza', 2, 4, 1),
-(1, '54.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-06-13', 'Potrebna dodatna analiza', 1, 5, 1),
-(1, '65.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-03-21', 'Podaci su uredno evidentirani', 2, 5, 1),
-(1, '78.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-03-21', 'Manja odstupanja zabelezena', 2, 5, 2),
-(2, '83.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-03-22', 'Rezultat ukljucen u ukupnu obradu', 2, 5, 2),
-(3, '88.3', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-03-21', 'Sesija zavrsena po planu', 2, 5, 2),
-(1, '61.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-06-25', 'Podaci su uredno evidentirani', 1, 6, 1),
-(2, '66.2', 'Analizirani su odgovori pacijenata tokom sesije', '2026-06-26', 'Manja odstupanja zabelezena', 1, 6, 1),
-(1, '74.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-06-25', 'Manja odstupanja zabelezena', 1, 6, 2),
-(1, '94.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-02-13', 'Sesija zavrsena po planu', 4, 6, 1),
-(1, '52.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-02-13', 'Kvalitet podataka zadovoljavajuci', 4, 6, 2),
-(1, '68.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-05-04', 'Manja odstupanja zabelezena', 1, 7, 1),
-(2, '73.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-05-05', 'Rezultat ukljucen u ukupnu obradu', 1, 7, 1),
-(3, '78.3', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-05-04', 'Sesija zavrsena po planu', 1, 7, 1),
-(1, '81.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-05-04', 'Rezultat ukljucen u ukupnu obradu', 1, 7, 2),
-(2, '86.2', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-05-05', 'Sesija zavrsena po planu', 1, 7, 2),
-(1, '75.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-02-19', 'Rezultat ukljucen u ukupnu obradu', 1, 8, 1),
-(1, '88.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-02-19', 'Sesija zavrsena po planu', 1, 8, 2),
-(1, '82.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-02-18', 'Sesija zavrsena po planu', 1, 9, 1),
-(1, '49.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-04-23', 'Potrebno porediti sa narednom sesijom', 3, 9, 1),
-(2, '54.2', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-04-24', 'Nema dodatnih napomena', 3, 9, 1),
-(3, '59.3', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-04-23', 'Rezultat validan za dalju obradu', 3, 9, 1),
-(1, '62.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-04-23', 'Nema dodatnih napomena', 3, 9, 2),
-(2, '67.2', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-04-24', 'Rezultat validan za dalju obradu', 3, 9, 2),
-(1, '89.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-04-17', 'Kvalitet podataka zadovoljavajuci', 1, 10, 1),
-(1, '96.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-06-13', 'Potrebno porediti sa narednom sesijom', 1, 11, 1),
-(1, '54.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-06-13', 'Nema dodatnih napomena', 1, 11, 2),
-(1, '48.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-05-27', 'Nema dodatnih napomena', 1, 12, 1),
-(2, '53.2', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-05-28', 'Rezultat validan za dalju obradu', 1, 12, 1),
-(3, '58.3', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-05-27', 'Bez posebnih odstupanja', 1, 12, 1),
-(1, '55.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-03-26', 'Rezultat validan za dalju obradu', 1, 13, 1),
-(2, '60.2', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-03-27', 'Bez posebnih odstupanja', 1, 13, 1),
-(1, '68.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-03-26', 'Bez posebnih odstupanja', 1, 13, 2),
-(1, '62.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-06-06', 'Bez posebnih odstupanja', 1, 14, 1),
-(1, '95.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-03-21', 'Manja odstupanja zabelezena', 4, 14, 1),
-(1, '53.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-03-21', 'Rezultat ukljucen u ukupnu obradu', 4, 14, 2),
-(2, '58.2', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-03-22', 'Sesija zavrsena po planu', 4, 14, 2),
-(3, '63.3', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-03-21', 'Kvalitet podataka zadovoljavajuci', 4, 14, 2),
-(1, '69.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-03-09', 'Potrebna dodatna analiza', 1, 15, 1),
-(2, '74.2', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-03-10', 'Podaci su uredno evidentirani', 1, 15, 1),
-(1, '82.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-03-09', 'Podaci su uredno evidentirani', 1, 15, 2),
-(1, '47.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-05-08', 'Rezultat ukljucen u ukupnu obradu', 4, 15, 1),
-(1, '76.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-02-04', 'Podaci su uredno evidentirani', 1, 16, 1),
-(1, '89.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-02-04', 'Manja odstupanja zabelezena', 1, 16, 2),
-(2, '94.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-02-05', 'Rezultat ukljucen u ukupnu obradu', 1, 16, 2),
-(3, '99.3', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-02-04', 'Sesija zavrsena po planu', 1, 16, 2),
-(1, '83.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-04-13', 'Manja odstupanja zabelezena', 1, 17, 1),
-(2, '88.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-04-14', 'Rezultat ukljucen u ukupnu obradu', 1, 17, 1),
-(1, '90.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-06-30', 'Rezultat ukljucen u ukupnu obradu', 1, 18, 1),
-(1, '48.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-06-30', 'Sesija zavrsena po planu', 1, 18, 2),
-(1, '97.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-02-22', 'Sesija zavrsena po planu', 1, 19, 1),
-(1, '55.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-02-22', 'Kvalitet podataka zadovoljavajuci', 1, 19, 2),
-(2, '60.2', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-02-23', 'Potrebno porediti sa narednom sesijom', 1, 19, 2),
-(3, '65.3', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-02-22', 'Nema dodatnih napomena', 1, 19, 2),
-(1, '49.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-04-17', 'Kvalitet podataka zadovoljavajuci', 1, 20, 1),
-(2, '54.2', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-04-18', 'Potrebno porediti sa narednom sesijom', 1, 20, 1),
-(1, '62.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-04-17', 'Potrebno porediti sa narednom sesijom', 1, 20, 2),
-(1, '56.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-04-03', 'Potrebno porediti sa narednom sesijom', 1, 21, 1),
-(1, '69.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-04-03', 'Nema dodatnih napomena', 1, 21, 2),
-(1, '63.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-03-31', 'Nema dodatnih napomena', 1, 22, 1),
-(2, '68.2', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-04-01', 'Rezultat validan za dalju obradu', 1, 22, 1),
-(3, '73.3', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-03-31', 'Bez posebnih odstupanja', 1, 22, 1),
-(1, '76.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-03-31', 'Rezultat validan za dalju obradu', 1, 22, 2),
-(2, '81.2', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-04-01', 'Bez posebnih odstupanja', 1, 22, 2),
-(1, '70.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-06-04', 'Rezultat validan za dalju obradu', 1, 23, 1),
-(1, '83.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-06-04', 'Bez posebnih odstupanja', 1, 23, 2),
-(1, '92.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-06-11', 'Potrebna dodatna analiza', 3, 23, 1),
-(1, '50.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-06-11', 'Podaci su uredno evidentirani', 3, 23, 2),
-(2, '55.2', 'Analizirani su odgovori pacijenata tokom sesije', '2026-06-12', 'Manja odstupanja zabelezena', 3, 23, 2),
-(3, '60.3', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-06-11', 'Rezultat ukljucen u ukupnu obradu', 3, 23, 2),
-(1, '77.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-05-17', 'Bez posebnih odstupanja', 1, 24, 1),
-(2, '82.2', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-05-18', 'Potrebna dodatna analiza', 1, 24, 1),
-(1, '90.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-05-17', 'Potrebna dodatna analiza', 1, 24, 2),
-(1, '84.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-02-14', 'Potrebna dodatna analiza', 1, 25, 1),
-(1, '95.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-03-31', 'Podaci su uredno evidentirani', 2, 25, 1),
-(1, '53.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-03-31', 'Manja odstupanja zabelezena', 2, 25, 2),
-(2, '58.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-04-01', 'Rezultat ukljucen u ukupnu obradu', 2, 25, 2),
-(3, '63.3', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-03-31', 'Sesija zavrsena po planu', 2, 25, 2),
-(1, '91.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-06-08', 'Podaci su uredno evidentirani', 1, 26, 1),
-(2, '96.2', 'Analizirani su odgovori pacijenata tokom sesije', '2026-06-09', 'Manja odstupanja zabelezena', 1, 26, 1),
-(1, '49.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-06-08', 'Manja odstupanja zabelezena', 1, 26, 2),
-(1, '47.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-06-25', 'Manja odstupanja zabelezena', 2, 26, 1),
-(1, '98.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-03-07', 'Manja odstupanja zabelezena', 1, 27, 1),
-(1, '50.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-01-22', 'Rezultat ukljucen u ukupnu obradu', 1, 28, 1),
-(2, '55.2', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-01-23', 'Sesija zavrsena po planu', 1, 28, 1),
-(3, '60.3', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-01-22', 'Kvalitet podataka zadovoljavajuci', 1, 28, 1),
-(1, '63.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-01-22', 'Sesija zavrsena po planu', 1, 28, 2),
-(2, '68.2', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-01-23', 'Kvalitet podataka zadovoljavajuci', 1, 28, 2),
-(1, '57.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-02-19', 'Sesija zavrsena po planu', 1, 29, 1),
-(1, '70.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-02-19', 'Kvalitet podataka zadovoljavajuci', 1, 29, 2),
-(1, '64.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-04-18', 'Kvalitet podataka zadovoljavajuci', 1, 30, 1),
-(1, '77.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-04-18', 'Potrebno porediti sa narednom sesijom', 1, 30, 2),
-(2, '82.2', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-04-19', 'Nema dodatnih napomena', 1, 30, 2),
-(3, '87.3', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-04-18', 'Rezultat validan za dalju obradu', 1, 30, 2),
-(1, '71.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-03-15', 'Potrebno porediti sa narednom sesijom', 1, 31, 1),
-(2, '76.2', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-03-16', 'Nema dodatnih napomena', 1, 31, 1),
-(1, '84.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-03-15', 'Nema dodatnih napomena', 1, 31, 2),
-(1, '78.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-02-08', 'Nema dodatnih napomena', 1, 32, 1),
-(1, '91.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-02-08', 'Rezultat validan za dalju obradu', 1, 32, 2),
-(1, '85.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-06-23', 'Rezultat validan za dalju obradu', 1, 33, 1),
-(2, '90.2', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-06-24', 'Bez posebnih odstupanja', 1, 33, 1),
-(3, '95.3', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-06-23', 'Potrebna dodatna analiza', 1, 33, 1),
-(1, '98.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-06-23', 'Bez posebnih odstupanja', 1, 33, 2),
-(2, '48.2', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-06-24', 'Potrebna dodatna analiza', 1, 33, 2),
-(1, '52.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-06-03', 'Potrebna dodatna analiza', 3, 33, 1),
-(1, '65.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-06-03', 'Podaci su uredno evidentirani', 3, 33, 2),
-(1, '92.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-02-19', 'Bez posebnih odstupanja', 1, 34, 1),
-(1, '50.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-02-19', 'Potrebna dodatna analiza', 1, 34, 2),
-(2, '55.2', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-02-20', 'Podaci su uredno evidentirani', 1, 34, 2),
-(3, '60.3', 'Analizirani su odgovori pacijenata tokom sesije', '2026-02-19', 'Manja odstupanja zabelezena', 1, 34, 2),
-(1, '48.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-02-13', 'Potrebna dodatna analiza', 2, 34, 1),
-(2, '53.2', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-02-14', 'Podaci su uredno evidentirani', 2, 34, 1),
-(1, '61.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-02-13', 'Podaci su uredno evidentirani', 2, 34, 2),
-(1, '99.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-03-18', 'Potrebna dodatna analiza', 1, 35, 1),
-(1, '57.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-03-18', 'Podaci su uredno evidentirani', 1, 35, 2),
-(1, '51.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-06-19', 'Podaci su uredno evidentirani', 1, 36, 1),
-(2, '56.2', 'Analizirani su odgovori pacijenata tokom sesije', '2026-06-20', 'Manja odstupanja zabelezena', 1, 36, 1),
-(3, '61.3', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-06-19', 'Rezultat ukljucen u ukupnu obradu', 1, 36, 1),
-(1, '64.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-06-19', 'Manja odstupanja zabelezena', 1, 36, 2),
-(2, '69.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-06-20', 'Rezultat ukljucen u ukupnu obradu', 1, 36, 2),
-(1, '73.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-04-17', 'Rezultat ukljucen u ukupnu obradu', 3, 36, 1),
-(1, '86.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-04-17', 'Sesija zavrsena po planu', 3, 36, 2),
-(1, '58.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-02-18', 'Manja odstupanja zabelezena', 1, 37, 1),
-(1, '71.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-02-18', 'Rezultat ukljucen u ukupnu obradu', 1, 37, 2),
-(2, '76.2', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-02-19', 'Sesija zavrsena po planu', 1, 37, 2),
-(3, '81.3', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-02-18', 'Kvalitet podataka zadovoljavajuci', 1, 37, 2),
-(1, '65.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-05-25', 'Rezultat ukljucen u ukupnu obradu', 1, 38, 1),
-(2, '70.2', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-05-26', 'Sesija zavrsena po planu', 1, 38, 1),
-(1, '78.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-05-25', 'Sesija zavrsena po planu', 1, 38, 2),
-(1, '72.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-05-15', 'Sesija zavrsena po planu', 1, 39, 1),
-(1, '79.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-03-29', 'Kvalitet podataka zadovoljavajuci', 1, 40, 1),
-(1, '86.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-01-30', 'Potrebno porediti sa narednom sesijom', 1, 41, 1),
-(2, '91.2', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-01-31', 'Nema dodatnih napomena', 1, 41, 1),
-(3, '96.3', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-01-30', 'Rezultat validan za dalju obradu', 1, 41, 1),
-(1, '53.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-05-28', 'Rezultat validan za dalju obradu', 3, 41, 1),
-(2, '58.2', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-05-29', 'Bez posebnih odstupanja', 3, 41, 1),
-(1, '66.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-05-28', 'Bez posebnih odstupanja', 3, 41, 2),
-(1, '93.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-05-26', 'Nema dodatnih napomena', 1, 42, 1),
-(1, '51.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-05-26', 'Rezultat validan za dalju obradu', 1, 42, 2),
-(1, '45.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-05-11', 'Rezultat validan za dalju obradu', 1, 43, 1),
-(2, '50.2', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-05-12', 'Bez posebnih odstupanja', 1, 43, 1),
-(3, '55.3', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-05-11', 'Potrebna dodatna analiza', 1, 43, 1),
-(1, '58.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-05-11', 'Bez posebnih odstupanja', 1, 43, 2),
-(2, '63.2', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-05-12', 'Potrebna dodatna analiza', 1, 43, 2),
-(1, '67.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-03-26', 'Potrebna dodatna analiza', 3, 43, 1),
-(1, '80.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-03-26', 'Podaci su uredno evidentirani', 3, 43, 2),
-(1, '52.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-06-14', 'Bez posebnih odstupanja', 1, 44, 1),
-(1, '65.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-06-14', 'Potrebna dodatna analiza', 1, 44, 2),
-(2, '70.2', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-06-15', 'Podaci su uredno evidentirani', 1, 44, 2),
-(3, '75.3', 'Analizirani su odgovori pacijenata tokom sesije', '2026-06-14', 'Manja odstupanja zabelezena', 1, 44, 2),
-(1, '59.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-07-05', 'Potrebna dodatna analiza', 1, 45, 1),
-(2, '64.2', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-07-06', 'Podaci su uredno evidentirani', 1, 45, 1),
-(1, '70.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-05-11', 'Podaci su uredno evidentirani', 2, 45, 1),
-(1, '83.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-05-11', 'Manja odstupanja zabelezena', 2, 45, 2),
-(1, '66.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-06-25', 'Podaci su uredno evidentirani', 1, 46, 1),
-(1, '79.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-06-25', 'Manja odstupanja zabelezena', 1, 46, 2),
-(2, '84.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-06-26', 'Rezultat ukljucen u ukupnu obradu', 1, 46, 2),
-(3, '89.3', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-06-25', 'Sesija zavrsena po planu', 1, 46, 2),
-(1, '73.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-05-05', 'Manja odstupanja zabelezena', 1, 47, 1),
-(2, '78.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-05-06', 'Rezultat ukljucen u ukupnu obradu', 1, 47, 1),
-(1, '84.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-03-02', 'Rezultat ukljucen u ukupnu obradu', 2, 47, 1),
-(1, '97.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-03-02', 'Sesija zavrsena po planu', 2, 47, 2),
-(1, '80.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-04-06', 'Rezultat ukljucen u ukupnu obradu', 1, 48, 1),
-(1, '87.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-06-09', 'Sesija zavrsena po planu', 1, 49, 1),
-(2, '92.2', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-06-10', 'Kvalitet podataka zadovoljavajuci', 1, 49, 1),
-(3, '97.3', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-06-09', 'Potrebno porediti sa narednom sesijom', 1, 49, 1),
-(1, '94.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-06-20', 'Kvalitet podataka zadovoljavajuci', 1, 50, 1),
-(2, '99.2', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-06-21', 'Potrebno porediti sa narednom sesijom', 1, 50, 1),
-(1, '50.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-03-07', 'Potrebno porediti sa narednom sesijom', 2, 50, 1),
-(1, '63.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-03-07', 'Nema dodatnih napomena', 2, 50, 2),
-(1, '46.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-04-04', 'Potrebno porediti sa narednom sesijom', 1, 51, 1),
-(1, '53.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-06-30', 'Nema dodatnih napomena', 1, 52, 1),
-(2, '58.2', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-07-01', 'Rezultat validan za dalju obradu', 1, 52, 1),
-(3, '63.3', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-06-30', 'Bez posebnih odstupanja', 1, 52, 1),
-(1, '66.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-06-30', 'Rezultat validan za dalju obradu', 1, 52, 2),
-(2, '71.2', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-07-01', 'Bez posebnih odstupanja', 1, 52, 2),
-(1, '64.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-03-30', 'Rezultat validan za dalju obradu', 2, 52, 1),
-(1, '77.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-03-30', 'Bez posebnih odstupanja', 2, 52, 2),
-(1, '60.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-06-05', 'Rezultat validan za dalju obradu', 1, 53, 1),
-(1, '73.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-06-05', 'Bez posebnih odstupanja', 1, 53, 2),
-(2, '78.2', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-06-06', 'Potrebna dodatna analiza', 1, 53, 2),
-(3, '83.3', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-06-05', 'Podaci su uredno evidentirani', 1, 53, 2),
-(1, '67.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-05-11', 'Bez posebnih odstupanja', 1, 54, 1),
-(2, '72.2', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-05-12', 'Potrebna dodatna analiza', 1, 54, 1),
-(1, '80.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-05-11', 'Potrebna dodatna analiza', 1, 54, 2),
-(1, '74.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-02-03', 'Potrebna dodatna analiza', 1, 55, 1),
-(1, '87.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-02-03', 'Podaci su uredno evidentirani', 1, 55, 2),
-(1, '81.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-04-25', 'Podaci su uredno evidentirani', 1, 56, 1),
-(2, '86.2', 'Analizirani su odgovori pacijenata tokom sesije', '2026-04-26', 'Manja odstupanja zabelezena', 1, 56, 1),
-(3, '91.3', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-04-25', 'Rezultat ukljucen u ukupnu obradu', 1, 56, 1),
-(1, '94.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-04-25', 'Manja odstupanja zabelezena', 1, 56, 2),
-(2, '99.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-04-26', 'Rezultat ukljucen u ukupnu obradu', 1, 56, 2),
-(1, '48.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-02-14', 'Rezultat ukljucen u ukupnu obradu', 3, 56, 1),
-(1, '88.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-06-24', 'Manja odstupanja zabelezena', 1, 57, 1),
-(1, '95.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-04-06', 'Rezultat ukljucen u ukupnu obradu', 1, 58, 1),
-(1, '53.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-04-06', 'Sesija zavrsena po planu', 1, 58, 2),
-(2, '58.2', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-04-07', 'Kvalitet podataka zadovoljavajuci', 1, 58, 2),
-(3, '63.3', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-04-06', 'Potrebno porediti sa narednom sesijom', 1, 58, 2),
-(1, '47.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-02-27', 'Sesija zavrsena po planu', 1, 59, 1),
-(2, '52.2', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-02-28', 'Kvalitet podataka zadovoljavajuci', 1, 59, 1),
-(1, '60.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-02-27', 'Kvalitet podataka zadovoljavajuci', 1, 59, 2),
-(1, '80.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-04-21', 'Nema dodatnih napomena', 4, 59, 1),
-(1, '93.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-04-21', 'Rezultat validan za dalju obradu', 4, 59, 2),
-(1, '54.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-02-25', 'Kvalitet podataka zadovoljavajuci', 1, 60, 1),
-(2, '59.2', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-02-26', 'Potrebno porediti sa narednom sesijom', 1, 60, 1),
-(3, '64.3', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-02-25', 'Nema dodatnih napomena', 1, 60, 1),
-(1, '67.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-02-25', 'Potrebno porediti sa narednom sesijom', 1, 60, 2),
-(2, '72.2', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-02-26', 'Nema dodatnih napomena', 1, 60, 2),
-(1, '61.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-05-03', 'Potrebno porediti sa narednom sesijom', 1, 61, 1),
-(1, '74.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-05-03', 'Nema dodatnih napomena', 1, 61, 2),
-(1, '83.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-02-08', 'Rezultat validan za dalju obradu', 3, 61, 1),
-(1, '96.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-02-08', 'Bez posebnih odstupanja', 3, 61, 2),
-(2, '46.2', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-02-09', 'Potrebna dodatna analiza', 3, 61, 2),
-(3, '51.3', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-02-08', 'Podaci su uredno evidentirani', 3, 61, 2),
-(1, '68.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-06-25', 'Nema dodatnih napomena', 1, 62, 1),
-(2, '73.2', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-06-26', 'Rezultat validan za dalju obradu', 1, 62, 1),
-(1, '81.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-06-25', 'Rezultat validan za dalju obradu', 1, 62, 2),
-(1, '75.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-03-11', 'Rezultat validan za dalju obradu', 1, 63, 1),
-(1, '82.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-03-05', 'Bez posebnih odstupanja', 1, 64, 1),
-(1, '95.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-03-05', 'Potrebna dodatna analiza', 1, 64, 2),
-(2, '45.2', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-03-06', 'Podaci su uredno evidentirani', 1, 64, 2),
-(3, '50.3', 'Analizirani su odgovori pacijenata tokom sesije', '2026-03-05', 'Manja odstupanja zabelezena', 1, 64, 2),
-(1, '89.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-02-21', 'Potrebna dodatna analiza', 1, 65, 1),
-(2, '94.2', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-02-22', 'Podaci su uredno evidentirani', 1, 65, 1),
-(1, '47.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-02-21', 'Podaci su uredno evidentirani', 1, 65, 2),
-(1, '96.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-05-06', 'Podaci su uredno evidentirani', 1, 66, 1),
-(1, '54.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-05-06', 'Manja odstupanja zabelezena', 1, 66, 2),
-(1, '52.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-03-11', 'Manja odstupanja zabelezena', 2, 66, 1),
-(2, '57.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-03-12', 'Rezultat ukljucen u ukupnu obradu', 2, 66, 1),
-(3, '62.3', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-03-11', 'Sesija zavrsena po planu', 2, 66, 1),
-(1, '65.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-03-11', 'Rezultat ukljucen u ukupnu obradu', 2, 66, 2),
-(2, '70.2', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-03-12', 'Sesija zavrsena po planu', 2, 66, 2),
-(1, '48.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-06-01', 'Manja odstupanja zabelezena', 1, 67, 1),
-(1, '61.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-06-01', 'Rezultat ukljucen u ukupnu obradu', 1, 67, 2),
-(1, '59.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-01-14', 'Rezultat ukljucen u ukupnu obradu', 2, 67, 1),
-(1, '72.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-01-14', 'Sesija zavrsena po planu', 2, 67, 2),
-(2, '77.2', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-01-15', 'Kvalitet podataka zadovoljavajuci', 2, 67, 2),
-(3, '82.3', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-01-14', 'Potrebno porediti sa narednom sesijom', 2, 67, 2),
-(1, '55.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-03-26', 'Rezultat ukljucen u ukupnu obradu', 1, 68, 1),
-(2, '60.2', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-03-27', 'Sesija zavrsena po planu', 1, 68, 1),
-(1, '62.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-05-28', 'Sesija zavrsena po planu', 1, 69, 1),
-(1, '95.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-02-28', 'Nema dodatnih napomena', 4, 69, 1),
-(1, '53.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-02-28', 'Rezultat validan za dalju obradu', 4, 69, 2),
-(1, '69.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-06-08', 'Kvalitet podataka zadovoljavajuci', 1, 70, 1),
-(2, '74.2', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-06-09', 'Potrebno porediti sa narednom sesijom', 1, 70, 1),
-(3, '79.3', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-06-08', 'Nema dodatnih napomena', 1, 70, 1),
-(1, '82.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-06-08', 'Potrebno porediti sa narednom sesijom', 1, 70, 2),
-(2, '87.2', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-06-09', 'Nema dodatnih napomena', 1, 70, 2),
-(1, '80.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-02-11', 'Potrebno porediti sa narednom sesijom', 2, 70, 1),
-(1, '93.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-02-11', 'Nema dodatnih napomena', 2, 70, 2),
-(1, '76.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-02-19', 'Potrebno porediti sa narednom sesijom', 1, 71, 1),
-(1, '83.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-01-27', 'Nema dodatnih napomena', 1, 72, 1),
-(2, '88.2', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-01-28', 'Rezultat validan za dalju obradu', 1, 72, 1),
-(3, '93.3', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-01-27', 'Bez posebnih odstupanja', 1, 72, 1),
-(1, '96.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-01-27', 'Rezultat validan za dalju obradu', 1, 72, 2),
-(2, '46.2', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-01-28', 'Bez posebnih odstupanja', 1, 72, 2),
-(1, '90.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-04-23', 'Rezultat validan za dalju obradu', 1, 73, 1),
-(1, '97.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-06-11', 'Bez posebnih odstupanja', 1, 74, 1),
-(1, '53.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-04-06', 'Potrebna dodatna analiza', 2, 74, 1),
-(1, '66.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-04-06', 'Podaci su uredno evidentirani', 2, 74, 2),
-(2, '71.2', 'Analizirani su odgovori pacijenata tokom sesije', '2026-04-07', 'Manja odstupanja zabelezena', 2, 74, 2),
-(3, '76.3', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-04-06', 'Rezultat ukljucen u ukupnu obradu', 2, 74, 2),
-(1, '49.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-06-27', 'Potrebna dodatna analiza', 1, 75, 1),
-(2, '54.2', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-06-28', 'Podaci su uredno evidentirani', 1, 75, 1),
-(1, '62.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-06-27', 'Podaci su uredno evidentirani', 1, 75, 2),
-(1, '82.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-04-29', 'Rezultat ukljucen u ukupnu obradu', 4, 75, 1),
-(1, '95.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-04-29', 'Sesija zavrsena po planu', 4, 75, 2),
-(1, '56.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-03-17', 'Podaci su uredno evidentirani', 1, 76, 1),
-(2, '61.2', 'Analizirani su odgovori pacijenata tokom sesije', '2026-03-18', 'Manja odstupanja zabelezena', 1, 76, 1),
-(3, '66.3', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-03-17', 'Rezultat ukljucen u ukupnu obradu', 1, 76, 1),
-(1, '63.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-04-21', 'Manja odstupanja zabelezena', 1, 77, 1),
-(2, '68.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-04-22', 'Rezultat ukljucen u ukupnu obradu', 1, 77, 1),
-(1, '74.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-03-20', 'Rezultat ukljucen u ukupnu obradu', 2, 77, 1),
-(1, '87.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-03-20', 'Sesija zavrsena po planu', 2, 77, 2),
-(1, '70.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-01-28', 'Rezultat ukljucen u ukupnu obradu', 1, 78, 1),
-(1, '81.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-06-06', 'Sesija zavrsena po planu', 2, 78, 1),
-(2, '86.2', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-06-07', 'Kvalitet podataka zadovoljavajuci', 2, 78, 1),
-(3, '91.3', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-06-06', 'Potrebno porediti sa narednom sesijom', 2, 78, 1),
-(1, '94.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-06-06', 'Kvalitet podataka zadovoljavajuci', 2, 78, 2),
-(2, '99.2', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-06-07', 'Potrebno porediti sa narednom sesijom', 2, 78, 2),
-(1, '77.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-02-04', 'Sesija zavrsena po planu', 1, 79, 1),
-(1, '88.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-04-17', 'Kvalitet podataka zadovoljavajuci', 2, 79, 1),
-(1, '46.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-04-17', 'Potrebno porediti sa narednom sesijom', 2, 79, 2),
-(1, '84.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-03-18', 'Kvalitet podataka zadovoljavajuci', 1, 80, 1),
-(2, '89.2', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-03-19', 'Potrebno porediti sa narednom sesijom', 1, 80, 1),
-(3, '94.3', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-03-18', 'Nema dodatnih napomena', 1, 80, 1),
-(1, '91.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-03-13', 'Potrebno porediti sa narednom sesijom', 1, 81, 1),
-(2, '96.2', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-03-14', 'Nema dodatnih napomena', 1, 81, 1),
-(1, '49.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-03-13', 'Nema dodatnih napomena', 1, 81, 2),
-(1, '98.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-05-29', 'Nema dodatnih napomena', 1, 82, 1),
-(1, '56.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-05-29', 'Rezultat validan za dalju obradu', 1, 82, 2),
-(1, '54.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-04-19', 'Rezultat validan za dalju obradu', 2, 82, 1),
-(2, '59.2', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-04-20', 'Bez posebnih odstupanja', 2, 82, 1),
-(3, '64.3', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-04-19', 'Potrebna dodatna analiza', 2, 82, 1),
-(1, '67.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-04-19', 'Bez posebnih odstupanja', 2, 82, 2),
-(2, '72.2', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-04-20', 'Potrebna dodatna analiza', 2, 82, 2),
-(1, '50.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-06-26', 'Rezultat validan za dalju obradu', 1, 83, 1),
-(1, '63.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-06-26', 'Bez posebnih odstupanja', 1, 83, 2),
-(1, '61.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-05-21', 'Bez posebnih odstupanja', 2, 83, 1),
-(1, '74.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-05-21', 'Potrebna dodatna analiza', 2, 83, 2),
-(2, '79.2', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-05-22', 'Podaci su uredno evidentirani', 2, 83, 2),
-(3, '84.3', 'Analizirani su odgovori pacijenata tokom sesije', '2026-05-21', 'Manja odstupanja zabelezena', 2, 83, 2),
-(1, '57.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-05-31', 'Bez posebnih odstupanja', 1, 84, 1),
-(2, '62.2', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-06-01', 'Potrebna dodatna analiza', 1, 84, 1),
-(1, '70.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-05-31', 'Potrebna dodatna analiza', 1, 84, 2),
-(1, '64.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-03-18', 'Potrebna dodatna analiza', 1, 85, 1),
-(1, '71.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-02-18', 'Podaci su uredno evidentirani', 1, 86, 1),
-(1, '84.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-02-18', 'Manja odstupanja zabelezena', 1, 86, 2),
-(2, '89.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-02-19', 'Rezultat ukljucen u ukupnu obradu', 1, 86, 2),
-(3, '94.3', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-02-18', 'Sesija zavrsena po planu', 1, 86, 2),
-(1, '78.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-04-07', 'Manja odstupanja zabelezena', 1, 87, 1),
-(2, '83.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-04-08', 'Rezultat ukljucen u ukupnu obradu', 1, 87, 1),
-(1, '45.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-01-28', 'Sesija zavrsena po planu', 3, 87, 1),
-(1, '58.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-01-28', 'Kvalitet podataka zadovoljavajuci', 3, 87, 2),
-(1, '85.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-03-15', 'Rezultat ukljucen u ukupnu obradu', 1, 88, 1),
-(1, '98.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-03-15', 'Sesija zavrsena po planu', 1, 88, 2),
-(2, '48.2', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-03-16', 'Kvalitet podataka zadovoljavajuci', 1, 88, 2),
-(3, '53.3', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-03-15', 'Potrebno porediti sa narednom sesijom', 1, 88, 2),
-(1, '92.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-04-28', 'Sesija zavrsena po planu', 1, 89, 1),
-(2, '97.2', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-04-29', 'Kvalitet podataka zadovoljavajuci', 1, 89, 1),
-(1, '50.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-04-28', 'Kvalitet podataka zadovoljavajuci', 1, 89, 2),
-(1, '48.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-05-11', 'Kvalitet podataka zadovoljavajuci', 2, 89, 1),
-(1, '61.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-05-11', 'Potrebno porediti sa narednom sesijom', 2, 89, 2),
-(1, '99.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-04-05', 'Kvalitet podataka zadovoljavajuci', 1, 90, 1),
-(2, '49.2', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-04-06', 'Potrebno porediti sa narednom sesijom', 1, 90, 1),
-(3, '54.3', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-04-05', 'Nema dodatnih napomena', 1, 90, 1),
-(1, '57.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-04-05', 'Potrebno porediti sa narednom sesijom', 1, 90, 2),
-(2, '62.2', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-04-06', 'Nema dodatnih napomena', 1, 90, 2),
-(1, '77.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-05-29', 'Rezultat validan za dalju obradu', 4, 90, 1),
-(1, '90.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-05-29', 'Bez posebnih odstupanja', 4, 90, 2),
-(1, '51.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-02-20', 'Potrebno porediti sa narednom sesijom', 1, 91, 1),
-(1, '64.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-02-20', 'Nema dodatnih napomena', 1, 91, 2),
-(2, '69.2', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-02-21', 'Rezultat validan za dalju obradu', 1, 91, 2),
-(3, '74.3', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-02-20', 'Bez posebnih odstupanja', 1, 91, 2),
-(1, '58.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-04-29', 'Nema dodatnih napomena', 1, 92, 1),
-(2, '63.2', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-04-30', 'Rezultat validan za dalju obradu', 1, 92, 1),
-(1, '71.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-04-29', 'Rezultat validan za dalju obradu', 1, 92, 2),
-(1, '69.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-01-16', 'Rezultat validan za dalju obradu', 2, 92, 1),
-(1, '82.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-01-16', 'Bez posebnih odstupanja', 2, 92, 2),
-(1, '65.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-07-05', 'Rezultat validan za dalju obradu', 1, 93, 1),
-(2, '70.2', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-07-06', 'Bez posebnih odstupanja', 1, 93, 1),
-(3, '75.3', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-07-05', 'Potrebna dodatna analiza', 1, 93, 1),
-(1, '78.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-07-05', 'Bez posebnih odstupanja', 1, 93, 2),
-(2, '83.2', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-07-06', 'Potrebna dodatna analiza', 1, 93, 2),
-(1, '72.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-04-14', 'Bez posebnih odstupanja', 1, 94, 1),
-(1, '85.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-04-14', 'Potrebna dodatna analiza', 1, 94, 2),
-(1, '79.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-02-11', 'Potrebna dodatna analiza', 1, 95, 1),
-(1, '86.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-01-20', 'Podaci su uredno evidentirani', 1, 96, 1),
-(2, '91.2', 'Analizirani su odgovori pacijenata tokom sesije', '2026-01-21', 'Manja odstupanja zabelezena', 1, 96, 1),
-(3, '96.3', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-01-20', 'Rezultat ukljucen u ukupnu obradu', 1, 96, 1),
-(1, '99.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-01-20', 'Manja odstupanja zabelezena', 1, 96, 2),
-(2, '49.2', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-01-21', 'Rezultat ukljucen u ukupnu obradu', 1, 96, 2),
-(1, '97.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-04-19', 'Manja odstupanja zabelezena', 2, 96, 1),
-(1, '55.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-04-19', 'Rezultat ukljucen u ukupnu obradu', 2, 96, 2),
-(1, '93.1', 'Analizirani su odgovori pacijenata tokom sesije', '2026-03-14', 'Manja odstupanja zabelezena', 1, 97, 1),
-(1, '51.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-03-14', 'Rezultat ukljucen u ukupnu obradu', 1, 97, 2),
-(2, '56.2', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-03-15', 'Sesija zavrsena po planu', 1, 97, 2),
-(3, '61.3', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-03-14', 'Kvalitet podataka zadovoljavajuci', 1, 97, 2),
-(1, '45.1', 'Obradjeni su podaci prikupljeni tokom aktivnosti', '2026-06-02', 'Rezultat ukljucen u ukupnu obradu', 1, 98, 1),
-(2, '50.2', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-06-03', 'Sesija zavrsena po planu', 1, 98, 1),
-(1, '58.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-06-02', 'Sesija zavrsena po planu', 1, 98, 2),
-(1, '78.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-07-09', 'Potrebno porediti sa narednom sesijom', 4, 98, 1),
-(1, '52.1', 'Izmerene su reakcije pacijenata na zadate stimuluse', '2026-02-18', 'Sesija zavrsena po planu', 1, 99, 1),
-(1, '65.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-02-18', 'Kvalitet podataka zadovoljavajuci', 1, 99, 2),
-(2, '70.2', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-02-19', 'Potrebno porediti sa narednom sesijom', 1, 99, 2),
-(3, '75.3', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-02-18', 'Nema dodatnih napomena', 1, 99, 2),
-(1, '63.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-04-30', 'Kvalitet podataka zadovoljavajuci', 2, 99, 1),
-(2, '68.2', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-05-01', 'Potrebno porediti sa narednom sesijom', 2, 99, 1),
-(1, '76.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-04-30', 'Potrebno porediti sa narednom sesijom', 2, 99, 2),
-(1, '59.1', 'Uporedjeni su odgovori pacijenata u okviru sesije', '2026-02-24', 'Kvalitet podataka zadovoljavajuci', 1, 100, 1),
-(1, '72.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-02-24', 'Potrebno porediti sa narednom sesijom', 1, 100, 2),
-(1, '66.1', 'Evidentirane su osnovne vrednosti i napomene istrazivaca', '2026-04-05', 'Potrebno porediti sa narednom sesijom', 1, 101, 1),
-(2, '71.2', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-04-06', 'Nema dodatnih napomena', 1, 101, 1),
-(3, '76.3', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-04-05', 'Rezultat validan za dalju obradu', 1, 101, 1),
-(1, '77.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-07-08', 'Nema dodatnih napomena', 2, 101, 1),
-(2, '82.2', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-07-09', 'Rezultat validan za dalju obradu', 2, 101, 1),
-(1, '73.1', 'Obradjeni su rezultati pojedinacnih zadataka', '2026-03-14', 'Nema dodatnih napomena', 1, 102, 1),
-(1, '51.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-05-09', 'Potrebna dodatna analiza', 4, 102, 1),
-(1, '80.1', 'Procena je izvrsena na osnovu ucinka pacijenata', '2026-02-06', 'Rezultat validan za dalju obradu', 1, 103, 1),
-(1, '47.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-02-16', 'Potrebna dodatna analiza', 3, 103, 1),
-(2, '52.2', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-02-17', 'Podaci su uredno evidentirani', 3, 103, 1),
-(3, '57.3', 'Analizirani su odgovori pacijenata tokom sesije', '2026-02-16', 'Manja odstupanja zabelezena', 3, 103, 1),
-(1, '87.1', 'Prikupljeni podaci su provereni nakon zavrsetka sesije', '2026-03-07', 'Bez posebnih odstupanja', 1, 104, 1),
-(2, '92.2', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-03-08', 'Potrebna dodatna analiza', 1, 104, 1),
-(1, '98.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-01-16', 'Potrebna dodatna analiza', 2, 104, 1),
-(1, '94.1', 'Sesijski rezultat je formiran iz prikupljenih merenja', '2026-03-09', 'Potrebna dodatna analiza', 1, 105, 1),
-(1, '50.1', 'Rezultat opisuje tok i ishod sprovedene aktivnosti', '2026-02-11', 'Podaci su uredno evidentirani', 2, 105, 1);
+SET FOREIGN_KEY_CHECKS=1;
+-- =============================================
+-- Kraj punjenja podataka
+-- =============================================
