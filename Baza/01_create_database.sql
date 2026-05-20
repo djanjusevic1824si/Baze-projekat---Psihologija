@@ -15,14 +15,13 @@ USE `test_baza` ;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `test_baza`.`laboratorija` (
   `id_laboratorija` INT NOT NULL,
-  `naziv` VARCHAR(1000) NOT NULL,
-  `lokacija` VARCHAR(100) NOT NULL,
-  `tip` VARCHAR(1000) NOT NULL,
+  `naziv` VARCHAR(100) NOT NULL,
+  `adresa` VARCHAR(100) NOT NULL,
+  `grad` VARCHAR(50) NOT NULL,
+  `tip` VARCHAR(100) NOT NULL,
   `kapacitet` INT NOT NULL,
-  PRIMARY KEY (`id_laboratorija`))
-ENGINE = InnoDB
-DEFAULT CHARACTER SET = utf8mb3;
-
+  PRIMARY KEY (`id_laboratorija`)
+);
 
 -- -----------------------------------------------------
 -- Table `test_baza`.`alat`
@@ -59,7 +58,6 @@ CREATE TABLE IF NOT EXISTS `test_baza`.`istrazivac` (
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb3;
 
-
 -- -----------------------------------------------------
 -- Table `test_baza`.`izvodjac`
 -- -----------------------------------------------------
@@ -75,7 +73,6 @@ CREATE TABLE IF NOT EXISTS `test_baza`.`izvodjac` (
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb3;
 
-
 -- -----------------------------------------------------
 -- Table `test_baza`.`ekspriment`
 -- -----------------------------------------------------
@@ -84,15 +81,15 @@ CREATE TABLE IF NOT EXISTS `test_baza`.`ekspriment` (
   `naziv` VARCHAR(100) NOT NULL,
   `opis` VARCHAR(1000) NOT NULL,
   `cilj` VARCHAR(1000) NOT NULL,
-  `tip` VARCHAR(1000) NOT NULL,
+  `tip` VARCHAR(100) NOT NULL,
   `trajanje` INT NOT NULL,
   `br_ucesnika` INT NOT NULL,
-  `oblast` VARCHAR(1000) NOT NULL,
+  `oblast` VARCHAR(100) NOT NULL,
   `hipoteza` VARCHAR(1000) NOT NULL,
-  PRIMARY KEY (`id_ekspriment`))
+  PRIMARY KEY (`id_ekspriment`)
+)
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb3;
-
 
 -- -----------------------------------------------------
 -- Table `test_baza`.`izvodjenje`

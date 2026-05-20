@@ -7,106 +7,107 @@ SET FOREIGN_KEY_CHECKS=0;
 -- -----------------------------------------------------
 -- laboratorija
 -- -----------------------------------------------------
-INSERT INTO `laboratorija` VALUES (1, 'Laboratorija za fizicka merenja 1', 'Cara Dusana 63, Beograd', 'Fizicka', 19);
-INSERT INTO `laboratorija` VALUES (2, 'Bioloska istrazivacka laboratorija 2', 'Balkanska 23, Novi Sad', 'Bioloska', 42);
-INSERT INTO `laboratorija` VALUES (3, 'Laboratorija za genetska istrazivanja 3', 'Knez Mihailova 24, Beograd', 'Geneticka', 18);
-INSERT INTO `laboratorija` VALUES (4, 'Medicinska laboratorija 4', 'Nusiceva 7, Leskovac', 'Medicinska', 40);
-INSERT INTO `laboratorija` VALUES (5, 'Medicinska laboratorija 5', 'Trg slobode 57, Leskovac', 'Medicinska', 33);
-INSERT INTO `laboratorija` VALUES (6, 'Laboratorija za elektrotehnicka ispitivanja 6', 'Knez Mihailova 41, Subotica', 'Elektricna', 49);
-INSERT INTO `laboratorija` VALUES (7, 'Laboratorija za genetska istrazivanja 7', 'Cara Dusana 40, Zrenjanin', 'Geneticka', 18);
-INSERT INTO `laboratorija` VALUES (8, 'Laboratorija za robotiku i automatizaciju 8', 'Bulevar oslobodjenja 98, Novi Sad', 'Roboticka', 11);
-INSERT INTO `laboratorija` VALUES (9, 'Laboratorija za robotiku i automatizaciju 9', 'Nusiceva 68, Zrenjanin', 'Roboticka', 7);
-INSERT INTO `laboratorija` VALUES (10, 'Nuklearna istrazivacka laboratorija 10', 'Bulevar oslobodjenja 97, Leskovac', 'Nuklearna', 10);
-INSERT INTO `laboratorija` VALUES (11, 'Farmaceutska razvojna laboratorija 11', 'Nusiceva 93, Subotica', 'Farmaceutska', 41);
-INSERT INTO `laboratorija` VALUES (12, 'Medicinska laboratorija 12', 'Knez Mihailova 59, Novi Sad', 'Medicinska', 23);
-INSERT INTO `laboratorija` VALUES (13, 'Laboratorija za fizicka merenja 13', 'Bulevar oslobodjenja 98, Kragujevac', 'Fizicka', 22);
-INSERT INTO `laboratorija` VALUES (14, 'Nuklearna istrazivacka laboratorija 14', 'Nemanjina 95, Zrenjanin', 'Nuklearna', 27);
-INSERT INTO `laboratorija` VALUES (15, 'Medicinska laboratorija 15', 'Bulevar oslobodjenja 44, Subotica', 'Medicinska', 39);
-INSERT INTO `laboratorija` VALUES (16, 'Medicinska laboratorija 16', 'Savska 98, Nis', 'Medicinska', 22);
-INSERT INTO `laboratorija` VALUES (17, 'Farmaceutska razvojna laboratorija 17', 'Zmaj Jovina 15, Kragujevac', 'Farmaceutska', 19);
-INSERT INTO `laboratorija` VALUES (18, 'Laboratorija za hemijsku analizu 18', 'Trg slobode 69, Zrenjanin', 'Hemijska', 9);
-INSERT INTO `laboratorija` VALUES (19, 'Medicinska laboratorija 19', 'Zmaj Jovina 55, Valjevo', 'Medicinska', 46);
-INSERT INTO `laboratorija` VALUES (20, 'Nuklearna istrazivacka laboratorija 20', 'Savska 37, Pancevo', 'Nuklearna', 21);
-INSERT INTO `laboratorija` VALUES (21, 'Bioloska istrazivacka laboratorija 21', 'Balkanska 138, Kragujevac', 'Bioloska', 21);
-INSERT INTO `laboratorija` VALUES (22, 'Laboratorija za elektrotehnicka ispitivanja 22', 'Nusiceva 103, Pancevo', 'Elektricna', 28);
-INSERT INTO `laboratorija` VALUES (23, 'Medicinska laboratorija 23', 'Balkanska 127, Nis', 'Medicinska', 10);
-INSERT INTO `laboratorija` VALUES (24, 'Laboratorija za hemijsku analizu 24', 'Nemanjina 41, Novi Sad', 'Hemijska', 48);
-INSERT INTO `laboratorija` VALUES (25, 'Laboratorija za genetska istrazivanja 25', 'Bulevar oslobodjenja 99, Valjevo', 'Geneticka', 29);
-INSERT INTO `laboratorija` VALUES (26, 'Laboratorija za elektrotehnicka ispitivanja 26', 'Balkanska 65, Cacak', 'Elektricna', 40);
-INSERT INTO `laboratorija` VALUES (27, 'Laboratorija za hemijsku analizu 27', 'Balkanska 69, Novi Sad', 'Hemijska', 46);
-INSERT INTO `laboratorija` VALUES (28, 'Laboratorija za robotiku i automatizaciju 28', 'Cara Dusana 112, Novi Sad', 'Roboticka', 15);
-INSERT INTO `laboratorija` VALUES (29, 'Nuklearna istrazivacka laboratorija 29', 'Cara Dusana 129, Beograd', 'Nuklearna', 16);
-INSERT INTO `laboratorija` VALUES (30, 'Farmaceutska razvojna laboratorija 30', 'Cara Dusana 130, Novi Sad', 'Farmaceutska', 43);
-INSERT INTO `laboratorija` VALUES (31, 'Medicinska laboratorija 31', 'Zmaj Jovina 42, Nis', 'Medicinska', 39);
-INSERT INTO `laboratorija` VALUES (32, 'Farmaceutska razvojna laboratorija 32', 'Nusiceva 83, Beograd', 'Farmaceutska', 36);
-INSERT INTO `laboratorija` VALUES (33, 'Laboratorija za hemijsku analizu 33', 'Zmaj Jovina 79, Novi Sad', 'Hemijska', 20);
-INSERT INTO `laboratorija` VALUES (34, 'Laboratorija za hemijsku analizu 34', 'Nusiceva 21, Kragujevac', 'Hemijska', 10);
-INSERT INTO `laboratorija` VALUES (35, 'Nuklearna istrazivacka laboratorija 35', 'Balkanska 33, Novi Sad', 'Nuklearna', 13);
-INSERT INTO `laboratorija` VALUES (36, 'Nuklearna istrazivacka laboratorija 36', 'Nemanjina 68, Leskovac', 'Nuklearna', 38);
-INSERT INTO `laboratorija` VALUES (37, 'Laboratorija za elektrotehnicka ispitivanja 37', 'Vojvode Stepe 139, Pancevo', 'Elektricna', 49);
-INSERT INTO `laboratorija` VALUES (38, 'Medicinska laboratorija 38', 'Trg slobode 96, Subotica', 'Medicinska', 33);
-INSERT INTO `laboratorija` VALUES (39, 'Farmaceutska razvojna laboratorija 39', 'Bulevar oslobodjenja 64, Cacak', 'Farmaceutska', 19);
-INSERT INTO `laboratorija` VALUES (40, 'Laboratorija za fizicka merenja 40', 'Knez Mihailova 142, Zrenjanin', 'Fizicka', 19);
-INSERT INTO `laboratorija` VALUES (41, 'Laboratorija za elektrotehnicka ispitivanja 41', 'Knez Mihailova 19, Kragujevac', 'Elektricna', 50);
-INSERT INTO `laboratorija` VALUES (42, 'Laboratorija za hemijsku analizu 42', 'Bulevar oslobodjenja 9, Kragujevac', 'Hemijska', 26);
-INSERT INTO `laboratorija` VALUES (43, 'Laboratorija za fizicka merenja 43', 'Vojvode Stepe 72, Leskovac', 'Fizicka', 47);
-INSERT INTO `laboratorija` VALUES (44, 'Nuklearna istrazivacka laboratorija 44', 'Balkanska 34, Kragujevac', 'Nuklearna', 41);
-INSERT INTO `laboratorija` VALUES (45, 'Laboratorija za elektrotehnicka ispitivanja 45', 'Vojvode Stepe 122, Cacak', 'Elektricna', 31);
-INSERT INTO `laboratorija` VALUES (46, 'Medicinska laboratorija 46', 'Bulevar oslobodjenja 111, Novi Sad', 'Medicinska', 27);
-INSERT INTO `laboratorija` VALUES (47, 'Laboratorija za genetska istrazivanja 47', 'Savska 14, Pancevo', 'Geneticka', 48);
-INSERT INTO `laboratorija` VALUES (48, 'Laboratorija za fizicka merenja 48', 'Trg slobode 87, Beograd', 'Fizicka', 11);
-INSERT INTO `laboratorija` VALUES (49, 'Medicinska laboratorija 49', 'Vojvode Stepe 138, Kragujevac', 'Medicinska', 33);
-INSERT INTO `laboratorija` VALUES (50, 'Bioloska istrazivacka laboratorija 50', 'Nemanjina 72, Pancevo', 'Bioloska', 34);
-INSERT INTO `laboratorija` VALUES (51, 'Medicinska laboratorija 51', 'Savska 141, Novi Sad', 'Medicinska', 11);
-INSERT INTO `laboratorija` VALUES (52, 'Laboratorija za hemijsku analizu 52', 'Knez Mihailova 24, Leskovac', 'Hemijska', 20);
-INSERT INTO `laboratorija` VALUES (53, 'Bioloska istrazivacka laboratorija 53', 'Savska 124, Pancevo', 'Bioloska', 18);
-INSERT INTO `laboratorija` VALUES (54, 'Laboratorija za genetska istrazivanja 54', 'Nemanjina 98, Beograd', 'Geneticka', 5);
-INSERT INTO `laboratorija` VALUES (55, 'Laboratorija za genetska istrazivanja 55', 'Savska 74, Subotica', 'Geneticka', 32);
-INSERT INTO `laboratorija` VALUES (56, 'Farmaceutska razvojna laboratorija 56', 'Nemanjina 49, Cacak', 'Farmaceutska', 23);
-INSERT INTO `laboratorija` VALUES (57, 'Medicinska laboratorija 57', 'Nusiceva 139, Beograd', 'Medicinska', 8);
-INSERT INTO `laboratorija` VALUES (58, 'Laboratorija za robotiku i automatizaciju 58', 'Knez Mihailova 150, Beograd', 'Roboticka', 35);
-INSERT INTO `laboratorija` VALUES (59, 'Farmaceutska razvojna laboratorija 59', 'Nemanjina 15, Leskovac', 'Farmaceutska', 37);
-INSERT INTO `laboratorija` VALUES (60, 'Laboratorija za fizicka merenja 60', 'Bulevar oslobodjenja 18, Nis', 'Fizicka', 48);
-INSERT INTO `laboratorija` VALUES (61, 'Medicinska laboratorija 61', 'Bulevar oslobodjenja 146, Pancevo', 'Medicinska', 20);
-INSERT INTO `laboratorija` VALUES (62, 'Laboratorija za elektrotehnicka ispitivanja 62', 'Knez Mihailova 21, Valjevo', 'Elektricna', 31);
-INSERT INTO `laboratorija` VALUES (63, 'Laboratorija za elektrotehnicka ispitivanja 63', 'Balkanska 81, Valjevo', 'Elektricna', 21);
-INSERT INTO `laboratorija` VALUES (64, 'Medicinska laboratorija 64', 'Vojvode Stepe 68, Zrenjanin', 'Medicinska', 30);
-INSERT INTO `laboratorija` VALUES (65, 'Bioloska istrazivacka laboratorija 65', 'Savska 81, Subotica', 'Bioloska', 9);
-INSERT INTO `laboratorija` VALUES (66, 'Laboratorija za hemijsku analizu 66', 'Nusiceva 145, Cacak', 'Hemijska', 11);
-INSERT INTO `laboratorija` VALUES (67, 'Laboratorija za fizicka merenja 67', 'Vojvode Stepe 130, Leskovac', 'Fizicka', 21);
-INSERT INTO `laboratorija` VALUES (68, 'Bioloska istrazivacka laboratorija 68', 'Bulevar oslobodjenja 63, Zrenjanin', 'Bioloska', 28);
-INSERT INTO `laboratorija` VALUES (69, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 69', 'Savska 140, Nis', 'Informaticka', 50);
-INSERT INTO `laboratorija` VALUES (70, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 70', 'Balkanska 3, Valjevo', 'Informaticka', 47);
-INSERT INTO `laboratorija` VALUES (71, 'Farmaceutska razvojna laboratorija 71', 'Bulevar oslobodjenja 35, Subotica', 'Farmaceutska', 21);
-INSERT INTO `laboratorija` VALUES (72, 'Laboratorija za fizicka merenja 72', 'Balkanska 40, Novi Sad', 'Fizicka', 22);
-INSERT INTO `laboratorija` VALUES (73, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 73', 'Vojvode Stepe 88, Valjevo', 'Informaticka', 18);
-INSERT INTO `laboratorija` VALUES (74, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 74', 'Savska 65, Leskovac', 'Informaticka', 8);
-INSERT INTO `laboratorija` VALUES (75, 'Laboratorija za fizicka merenja 75', 'Cara Dusana 12, Pancevo', 'Fizicka', 5);
-INSERT INTO `laboratorija` VALUES (76, 'Laboratorija za robotiku i automatizaciju 76', 'Cara Dusana 42, Nis', 'Roboticka', 33);
-INSERT INTO `laboratorija` VALUES (77, 'Farmaceutska razvojna laboratorija 77', 'Balkanska 3, Pancevo', 'Farmaceutska', 12);
-INSERT INTO `laboratorija` VALUES (78, 'Laboratorija za fizicka merenja 78', 'Balkanska 10, Nis', 'Fizicka', 28);
-INSERT INTO `laboratorija` VALUES (79, 'Laboratorija za elektrotehnicka ispitivanja 79', 'Nemanjina 111, Leskovac', 'Elektricna', 13);
-INSERT INTO `laboratorija` VALUES (80, 'Laboratorija za hemijsku analizu 80', 'Zmaj Jovina 11, Subotica', 'Hemijska', 27);
-INSERT INTO `laboratorija` VALUES (81, 'Medicinska laboratorija 81', 'Bulevar oslobodjenja 91, Kragujevac', 'Medicinska', 40);
-INSERT INTO `laboratorija` VALUES (82, 'Laboratorija za genetska istrazivanja 82', 'Nemanjina 61, Valjevo', 'Geneticka', 15);
-INSERT INTO `laboratorija` VALUES (83, 'Bioloska istrazivacka laboratorija 83', 'Knez Mihailova 46, Pancevo', 'Bioloska', 26);
-INSERT INTO `laboratorija` VALUES (84, 'Laboratorija za genetska istrazivanja 84', 'Cara Dusana 41, Kragujevac', 'Geneticka', 49);
-INSERT INTO `laboratorija` VALUES (85, 'Laboratorija za fizicka merenja 85', 'Knez Mihailova 121, Pancevo', 'Fizicka', 19);
-INSERT INTO `laboratorija` VALUES (86, 'Medicinska laboratorija 86', 'Zmaj Jovina 79, Cacak', 'Medicinska', 19);
-INSERT INTO `laboratorija` VALUES (87, 'Medicinska laboratorija 87', 'Vojvode Stepe 103, Beograd', 'Medicinska', 26);
-INSERT INTO `laboratorija` VALUES (88, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 88', 'Cara Dusana 90, Novi Sad', 'Informaticka', 46);
-INSERT INTO `laboratorija` VALUES (89, 'Farmaceutska razvojna laboratorija 89', 'Balkanska 85, Pancevo', 'Farmaceutska', 6);
-INSERT INTO `laboratorija` VALUES (90, 'Laboratorija za fizicka merenja 90', 'Nemanjina 149, Subotica', 'Fizicka', 21);
-INSERT INTO `laboratorija` VALUES (91, 'Laboratorija za hemijsku analizu 91', 'Nusiceva 112, Novi Sad', 'Hemijska', 27);
-INSERT INTO `laboratorija` VALUES (92, 'Laboratorija za robotiku i automatizaciju 92', 'Nusiceva 131, Pancevo', 'Roboticka', 12);
-INSERT INTO `laboratorija` VALUES (93, 'Laboratorija za genetska istrazivanja 93', 'Vojvode Stepe 66, Valjevo', 'Geneticka', 7);
-INSERT INTO `laboratorija` VALUES (94, 'Laboratorija za genetska istrazivanja 94', 'Balkanska 138, Beograd', 'Geneticka', 48);
-INSERT INTO `laboratorija` VALUES (95, 'Medicinska laboratorija 95', 'Trg slobode 18, Zrenjanin', 'Medicinska', 47);
-INSERT INTO `laboratorija` VALUES (96, 'Laboratorija za robotiku i automatizaciju 96', 'Zmaj Jovina 32, Valjevo', 'Roboticka', 24);
-INSERT INTO `laboratorija` VALUES (97, 'Farmaceutska razvojna laboratorija 97', 'Trg slobode 84, Subotica', 'Farmaceutska', 30);
-INSERT INTO `laboratorija` VALUES (98, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 98', 'Nemanjina 50, Leskovac', 'Informaticka', 31);
-INSERT INTO `laboratorija` VALUES (99, 'Laboratorija za genetska istrazivanja 99', 'Nusiceva 146, Nis', 'Geneticka', 24);
-INSERT INTO `laboratorija` VALUES (100, 'Laboratorija za genetska istrazivanja 100', 'Knez Mihailova 78, Leskovac', 'Geneticka', 23);
+INSERT INTO `laboratorija` (`id_laboratorija`, `naziv`, `adresa`, `grad`, `tip`, `kapacitet`) VALUES
+(1, 'Laboratorija za fizicka merenja 1', 'Cara Dusana 63', 'Beograd', 'Fizicka', 19),
+(2, 'Bioloska istrazivacka laboratorija 2', 'Balkanska 23', 'Novi Sad', 'Bioloska', 42),
+(3, 'Laboratorija za genetska istrazivanja 3', 'Knez Mihailova 24', 'Beograd', 'Geneticka', 18),
+(4, 'Medicinska laboratorija 4', 'Nusiceva 7', 'Leskovac', 'Medicinska', 40),
+(5, 'Medicinska laboratorija 5', 'Trg slobode 57', 'Leskovac', 'Medicinska', 33),
+(6, 'Laboratorija za elektrotehnicka ispitivanja 6', 'Knez Mihailova 41', 'Subotica', 'Elektricna', 49),
+(7, 'Laboratorija za genetska istrazivanja 7', 'Cara Dusana 40', 'Zrenjanin', 'Geneticka', 18),
+(8, 'Laboratorija za robotiku i automatizaciju 8', 'Bulevar oslobodjenja 98', 'Novi Sad', 'Roboticka', 11),
+(9, 'Laboratorija za robotiku i automatizaciju 9', 'Nusiceva 68', 'Zrenjanin', 'Roboticka', 7),
+(10, 'Nuklearna istrazivacka laboratorija 10', 'Bulevar oslobodjenja 97', 'Leskovac', 'Nuklearna', 10),
+(11, 'Farmaceutska razvojna laboratorija 11', 'Nusiceva 93', 'Subotica', 'Farmaceutska', 41),
+(12, 'Medicinska laboratorija 12', 'Knez Mihailova 59', 'Novi Sad', 'Medicinska', 23),
+(13, 'Laboratorija za fizicka merenja 13', 'Bulevar oslobodjenja 98', 'Kragujevac', 'Fizicka', 22),
+(14, 'Nuklearna istrazivacka laboratorija 14', 'Nemanjina 95', 'Zrenjanin', 'Nuklearna', 27),
+(15, 'Medicinska laboratorija 15', 'Bulevar oslobodjenja 44', 'Subotica', 'Medicinska', 39),
+(16, 'Medicinska laboratorija 16', 'Savska 98', 'Nis', 'Medicinska', 22),
+(17, 'Farmaceutska razvojna laboratorija 17', 'Zmaj Jovina 15', 'Kragujevac', 'Farmaceutska', 19),
+(18, 'Laboratorija za hemijsku analizu 18', 'Trg slobode 69', 'Zrenjanin', 'Hemijska', 9),
+(19, 'Medicinska laboratorija 19', 'Zmaj Jovina 55', 'Valjevo', 'Medicinska', 46),
+(20, 'Nuklearna istrazivacka laboratorija 20', 'Savska 37', 'Pancevo', 'Nuklearna', 21),
+(21, 'Bioloska istrazivacka laboratorija 21', 'Balkanska 138', 'Kragujevac', 'Bioloska', 21),
+(22, 'Laboratorija za elektrotehnicka ispitivanja 22', 'Nusiceva 103', 'Pancevo', 'Elektricna', 28),
+(23, 'Medicinska laboratorija 23', 'Balkanska 127', 'Nis', 'Medicinska', 10),
+(24, 'Laboratorija za hemijsku analizu 24', 'Nemanjina 41', 'Novi Sad', 'Hemijska', 48),
+(25, 'Laboratorija za genetska istrazivanja 25', 'Bulevar oslobodjenja 99', 'Valjevo', 'Geneticka', 29),
+(26, 'Laboratorija za elektrotehnicka ispitivanja 26', 'Balkanska 65', 'Cacak', 'Elektricna', 40),
+(27, 'Laboratorija za hemijsku analizu 27', 'Balkanska 69', 'Novi Sad', 'Hemijska', 46),
+(28, 'Laboratorija za robotiku i automatizaciju 28', 'Cara Dusana 112', 'Novi Sad', 'Roboticka', 15),
+(29, 'Nuklearna istrazivacka laboratorija 29', 'Cara Dusana 129', 'Beograd', 'Nuklearna', 16),
+(30, 'Farmaceutska razvojna laboratorija 30', 'Cara Dusana 130', 'Novi Sad', 'Farmaceutska', 43),
+(31, 'Medicinska laboratorija 31', 'Zmaj Jovina 42', 'Nis', 'Medicinska', 39),
+(32, 'Farmaceutska razvojna laboratorija 32', 'Nusiceva 83', 'Beograd', 'Farmaceutska', 36),
+(33, 'Laboratorija za hemijsku analizu 33', 'Zmaj Jovina 79', 'Novi Sad', 'Hemijska', 20),
+(34, 'Laboratorija za hemijsku analizu 34', 'Nusiceva 21', 'Kragujevac', 'Hemijska', 10),
+(35, 'Nuklearna istrazivacka laboratorija 35', 'Balkanska 33', 'Novi Sad', 'Nuklearna', 13),
+(36, 'Nuklearna istrazivacka laboratorija 36', 'Nemanjina 68', 'Leskovac', 'Nuklearna', 38),
+(37, 'Laboratorija za elektrotehnicka ispitivanja 37', 'Vojvode Stepe 139', 'Pancevo', 'Elektricna', 49),
+(38, 'Medicinska laboratorija 38', 'Trg slobode 96', 'Subotica', 'Medicinska', 33),
+(39, 'Farmaceutska razvojna laboratorija 39', 'Bulevar oslobodjenja 64', 'Cacak', 'Farmaceutska', 19),
+(40, 'Laboratorija za fizicka merenja 40', 'Knez Mihailova 142', 'Zrenjanin', 'Fizicka', 19),
+(41, 'Laboratorija za elektrotehnicka ispitivanja 41', 'Knez Mihailova 19', 'Kragujevac', 'Elektricna', 50),
+(42, 'Laboratorija za hemijsku analizu 42', 'Bulevar oslobodjenja 9', 'Kragujevac', 'Hemijska', 26),
+(43, 'Laboratorija za fizicka merenja 43', 'Vojvode Stepe 72', 'Leskovac', 'Fizicka', 47),
+(44, 'Nuklearna istrazivacka laboratorija 44', 'Balkanska 34', 'Kragujevac', 'Nuklearna', 41),
+(45, 'Laboratorija za elektrotehnicka ispitivanja 45', 'Vojvode Stepe 122', 'Cacak', 'Elektricna', 31),
+(46, 'Medicinska laboratorija 46', 'Bulevar oslobodjenja 111', 'Novi Sad', 'Medicinska', 27),
+(47, 'Laboratorija za genetska istrazivanja 47', 'Savska 14', 'Pancevo', 'Geneticka', 48),
+(48, 'Laboratorija za fizicka merenja 48', 'Trg slobode 87', 'Beograd', 'Fizicka', 11),
+(49, 'Medicinska laboratorija 49', 'Vojvode Stepe 138', 'Kragujevac', 'Medicinska', 33),
+(50, 'Bioloska istrazivacka laboratorija 50', 'Nemanjina 72', 'Pancevo', 'Bioloska', 34),
+(51, 'Medicinska laboratorija 51', 'Savska 141', 'Novi Sad', 'Medicinska', 11),
+(52, 'Laboratorija za hemijsku analizu 52', 'Knez Mihailova 24', 'Leskovac', 'Hemijska', 20),
+(53, 'Bioloska istrazivacka laboratorija 53', 'Savska 124', 'Pancevo', 'Bioloska', 18),
+(54, 'Laboratorija za genetska istrazivanja 54', 'Nemanjina 98', 'Beograd', 'Geneticka', 5),
+(55, 'Laboratorija za genetska istrazivanja 55', 'Savska 74', 'Subotica', 'Geneticka', 32),
+(56, 'Farmaceutska razvojna laboratorija 56', 'Nemanjina 49', 'Cacak', 'Farmaceutska', 23),
+(57, 'Medicinska laboratorija 57', 'Nusiceva 139', 'Beograd', 'Medicinska', 8),
+(58, 'Laboratorija za robotiku i automatizaciju 58', 'Knez Mihailova 150', 'Beograd', 'Roboticka', 35),
+(59, 'Farmaceutska razvojna laboratorija 59', 'Nemanjina 15', 'Leskovac', 'Farmaceutska', 37),
+(60, 'Laboratorija za fizicka merenja 60', 'Bulevar oslobodjenja 18', 'Nis', 'Fizicka', 48),
+(61, 'Medicinska laboratorija 61', 'Bulevar oslobodjenja 146', 'Pancevo', 'Medicinska', 20),
+(62, 'Laboratorija za elektrotehnicka ispitivanja 62', 'Knez Mihailova 21', 'Valjevo', 'Elektricna', 31),
+(63, 'Laboratorija za elektrotehnicka ispitivanja 63', 'Balkanska 81', 'Valjevo', 'Elektricna', 21),
+(64, 'Medicinska laboratorija 64', 'Vojvode Stepe 68', 'Zrenjanin', 'Medicinska', 30),
+(65, 'Bioloska istrazivacka laboratorija 65', 'Savska 81', 'Subotica', 'Bioloska', 9),
+(66, 'Laboratorija za hemijsku analizu 66', 'Nusiceva 145', 'Cacak', 'Hemijska', 11),
+(67, 'Laboratorija za fizicka merenja 67', 'Vojvode Stepe 130', 'Leskovac', 'Fizicka', 21),
+(68, 'Bioloska istrazivacka laboratorija 68', 'Bulevar oslobodjenja 63', 'Zrenjanin', 'Bioloska', 28),
+(69, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 69', 'Savska 140', 'Nis', 'Informaticka', 50),
+(70, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 70', 'Balkanska 3', 'Valjevo', 'Informaticka', 47),
+(71, 'Farmaceutska razvojna laboratorija 71', 'Bulevar oslobodjenja 35', 'Subotica', 'Farmaceutska', 21),
+(72, 'Laboratorija za fizicka merenja 72', 'Balkanska 40', 'Novi Sad', 'Fizicka', 22),
+(73, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 73', 'Vojvode Stepe 88', 'Valjevo', 'Informaticka', 18),
+(74, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 74', 'Savska 65', 'Leskovac', 'Informaticka', 8),
+(75, 'Laboratorija za fizicka merenja 75', 'Cara Dusana 12', 'Pancevo', 'Fizicka', 5),
+(76, 'Laboratorija za robotiku i automatizaciju 76', 'Cara Dusana 42', 'Nis', 'Roboticka', 33),
+(77, 'Farmaceutska razvojna laboratorija 77', 'Balkanska 3', 'Pancevo', 'Farmaceutska', 12),
+(78, 'Laboratorija za fizicka merenja 78', 'Balkanska 10', 'Nis', 'Fizicka', 28),
+(79, 'Laboratorija za elektrotehnicka ispitivanja 79', 'Nemanjina 111', 'Leskovac', 'Elektricna', 13),
+(80, 'Laboratorija za hemijsku analizu 80', 'Zmaj Jovina 11', 'Subotica', 'Hemijska', 27),
+(81, 'Medicinska laboratorija 81', 'Bulevar oslobodjenja 91', 'Kragujevac', 'Medicinska', 40),
+(82, 'Laboratorija za genetska istrazivanja 82', 'Nemanjina 61', 'Valjevo', 'Geneticka', 15),
+(83, 'Bioloska istrazivacka laboratorija 83', 'Knez Mihailova 46', 'Pancevo', 'Bioloska', 26),
+(84, 'Laboratorija za genetska istrazivanja 84', 'Cara Dusana 41', 'Kragujevac', 'Geneticka', 49),
+(85, 'Laboratorija za fizicka merenja 85', 'Knez Mihailova 121', 'Pancevo', 'Fizicka', 19),
+(86, 'Medicinska laboratorija 86', 'Zmaj Jovina 79', 'Cacak', 'Medicinska', 19),
+(87, 'Medicinska laboratorija 87', 'Vojvode Stepe 103', 'Beograd', 'Medicinska', 26),
+(88, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 88', 'Cara Dusana 90', 'Novi Sad', 'Informaticka', 46),
+(89, 'Farmaceutska razvojna laboratorija 89', 'Balkanska 85', 'Pancevo', 'Farmaceutska', 6),
+(90, 'Laboratorija za fizicka merenja 90', 'Nemanjina 149', 'Subotica', 'Fizicka', 21),
+(91, 'Laboratorija za hemijsku analizu 91', 'Nusiceva 112', 'Novi Sad', 'Hemijska', 27),
+(92, 'Laboratorija za robotiku i automatizaciju 92', 'Nusiceva 131', 'Pancevo', 'Roboticka', 12),
+(93, 'Laboratorija za genetska istrazivanja 93', 'Vojvode Stepe 66', 'Valjevo', 'Geneticka', 7),
+(94, 'Laboratorija za genetska istrazivanja 94', 'Balkanska 138', 'Beograd', 'Geneticka', 48),
+(95, 'Medicinska laboratorija 95', 'Trg slobode 18', 'Zrenjanin', 'Medicinska', 47),
+(96, 'Laboratorija za robotiku i automatizaciju 96', 'Zmaj Jovina 32', 'Valjevo', 'Roboticka', 24),
+(97, 'Farmaceutska razvojna laboratorija 97', 'Trg slobode 84', 'Subotica', 'Farmaceutska', 30),
+(98, 'Laboratorija za racunarstvo i vestavstacku inteligenciju 98', 'Nemanjina 50', 'Leskovac', 'Informaticka', 31),
+(99, 'Laboratorija za genetska istrazivanja 99', 'Nusiceva 146', 'Nis', 'Geneticka', 24),
+(100, 'Laboratorija za genetska istrazivanja 100', 'Knez Mihailova 78', 'Leskovac', 'Geneticka', 23);
 
 -- -----------------------------------------------------
 -- alat
