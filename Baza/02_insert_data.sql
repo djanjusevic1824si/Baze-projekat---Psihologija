@@ -1241,256 +1241,256 @@ INSERT INTO `dostupni_resursi` VALUES (100, 84, 19);
 -- -----------------------------------------------------
 -- izvodjenje
 -- -----------------------------------------------------
-INSERT INTO `izvodjenje` VALUES (1, '2023-09-26', 1, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 36, 52, 14);
-INSERT INTO `izvodjenje` VALUES (2, '2022-02-09', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 88, 89, 129);
-INSERT INTO `izvodjenje` VALUES (3, '2022-02-20', 1, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 43, 89, 129);
-INSERT INTO `izvodjenje` VALUES (4, '2022-01-21', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 61, 35, 81);
-INSERT INTO `izvodjenje` VALUES (5, '2024-05-13', 2, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 39, 40, 67);
-INSERT INTO `izvodjenje` VALUES (6, '2024-06-08', 3, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 90, 88, 128);
-INSERT INTO `izvodjenje` VALUES (7, '2024-03-03', 2, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 18, 39, 40);
-INSERT INTO `izvodjenje` VALUES (8, '2023-09-12', 3, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 42, 35, 81);
-INSERT INTO `izvodjenje` VALUES (9, '2022-08-05', 2, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 12, 25, 109);
-INSERT INTO `izvodjenje` VALUES (10, '2024-02-17', 4, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 53, 95, 133);
-INSERT INTO `izvodjenje` VALUES (11, '2022-03-09', 5, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 48, 8, 36);
-INSERT INTO `izvodjenje` VALUES (12, '2022-05-19', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 91, 65, 76);
-INSERT INTO `izvodjenje` VALUES (13, '2022-06-27', 3, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 68, 73, 124);
-INSERT INTO `izvodjenje` VALUES (14, '2022-02-03', 4, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 26, 8, 36);
-INSERT INTO `izvodjenje` VALUES (15, '2022-10-08', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 7, 47, 115);
-INSERT INTO `izvodjenje` VALUES (16, '2023-10-13', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 60, 65, 76);
-INSERT INTO `izvodjenje` VALUES (17, '2022-09-05', 4, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 16, 88, 128);
-INSERT INTO `izvodjenje` VALUES (18, '2022-07-01', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 63, 77, 73);
-INSERT INTO `izvodjenje` VALUES (19, '2022-12-19', 3, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 61, 76, 71);
-INSERT INTO `izvodjenje` VALUES (20, '2022-04-03', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 34, 96, 66);
-INSERT INTO `izvodjenje` VALUES (21, '2022-06-16', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 4, 50, 37);
-INSERT INTO `izvodjenje` VALUES (22, '2024-05-27', 5, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 74, 100, 16);
-INSERT INTO `izvodjenje` VALUES (23, '2022-10-03', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 83, 29, 42);
-INSERT INTO `izvodjenje` VALUES (24, '2024-06-04', 4, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 53, 66, 122);
-INSERT INTO `izvodjenje` VALUES (25, '2023-05-01', 1, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 99, 88, 128);
-INSERT INTO `izvodjenje` VALUES (26, '2023-09-08', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 17, 83, 50);
-INSERT INTO `izvodjenje` VALUES (27, '2023-09-15', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 2, 29, 98);
-INSERT INTO `izvodjenje` VALUES (28, '2023-03-10', 1, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 40, 92, 70);
-INSERT INTO `izvodjenje` VALUES (29, '2022-09-16', 4, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 49, 45, 58);
-INSERT INTO `izvodjenje` VALUES (30, '2023-08-22', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 60, 39, 40);
-INSERT INTO `izvodjenje` VALUES (31, '2023-07-29', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 1, 66, 122);
-INSERT INTO `izvodjenje` VALUES (32, '2022-11-02', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 77, 78, 126);
-INSERT INTO `izvodjenje` VALUES (33, '2022-12-11', 5, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 14, 62, 39);
-INSERT INTO `izvodjenje` VALUES (34, '2022-09-25', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 82, 42, 84);
-INSERT INTO `izvodjenje` VALUES (35, '2022-07-12', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 92, 84, 15);
-INSERT INTO `izvodjenje` VALUES (36, '2022-02-28', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 67, 98, 134);
-INSERT INTO `izvodjenje` VALUES (37, '2023-11-29', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 77, 52, 14);
-INSERT INTO `izvodjenje` VALUES (38, '2023-05-25', 5, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 93, 4, 88);
-INSERT INTO `izvodjenje` VALUES (39, '2023-02-02', 1, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 34, 54, 34);
-INSERT INTO `izvodjenje` VALUES (40, '2022-12-18', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 5, 75, 1);
-INSERT INTO `izvodjenje` VALUES (41, '2023-11-19', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 92, 29, 98);
-INSERT INTO `izvodjenje` VALUES (42, '2024-05-10', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 65, 39, 40);
-INSERT INTO `izvodjenje` VALUES (43, '2022-04-10', 3, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 72, 24, 89);
-INSERT INTO `izvodjenje` VALUES (44, '2024-01-13', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 17, 95, 133);
-INSERT INTO `izvodjenje` VALUES (45, '2023-11-28', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 72, 98, 134);
-INSERT INTO `izvodjenje` VALUES (46, '2022-08-16', 1, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 43, 84, 15);
-INSERT INTO `izvodjenje` VALUES (47, '2023-03-07', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 29, 96, 57);
-INSERT INTO `izvodjenje` VALUES (48, '2023-08-23', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 43, 48, 116);
-INSERT INTO `izvodjenje` VALUES (49, '2022-02-24', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 60, 16, 19);
-INSERT INTO `izvodjenje` VALUES (50, '2023-04-29', 4, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 82, 75, 1);
-INSERT INTO `izvodjenje` VALUES (51, '2024-06-07', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 25, 65, 76);
-INSERT INTO `izvodjenje` VALUES (52, '2023-02-28', 4, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 49, 68, 123);
-INSERT INTO `izvodjenje` VALUES (53, '2022-12-17', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 20, 18, 107);
-INSERT INTO `izvodjenje` VALUES (54, '2022-11-20', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 73, 59, 79);
-INSERT INTO `izvodjenje` VALUES (55, '2023-05-15', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 92, 24, 89);
-INSERT INTO `izvodjenje` VALUES (56, '2023-10-12', 4, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 81, 23, 80);
-INSERT INTO `izvodjenje` VALUES (57, '2022-08-03', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 1, 58, 119);
-INSERT INTO `izvodjenje` VALUES (58, '2023-05-17', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 100, 22, 46);
-INSERT INTO `izvodjenje` VALUES (59, '2022-05-13', 1, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 98, 100, 16);
-INSERT INTO `izvodjenje` VALUES (60, '2023-02-18', 5, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 56, 82, 127);
-INSERT INTO `izvodjenje` VALUES (61, '2022-02-08', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 62, 50, 37);
-INSERT INTO `izvodjenje` VALUES (62, '2022-01-15', 4, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 26, 94, 132);
-INSERT INTO `izvodjenje` VALUES (63, '2022-01-19', 3, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 42, 97, 55);
-INSERT INTO `izvodjenje` VALUES (64, '2022-08-20', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 1, 81, 27);
-INSERT INTO `izvodjenje` VALUES (65, '2022-04-16', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 45, 40, 8);
-INSERT INTO `izvodjenje` VALUES (66, '2022-06-21', 2, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 65, 76, 71);
-INSERT INTO `izvodjenje` VALUES (67, '2023-04-12', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 6, 39, 40);
-INSERT INTO `izvodjenje` VALUES (68, '2023-03-21', 5, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 67, 77, 73);
-INSERT INTO `izvodjenje` VALUES (69, '2023-05-17', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 88, 18, 107);
-INSERT INTO `izvodjenje` VALUES (70, '2024-04-11', 1, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 97, 25, 109);
-INSERT INTO `izvodjenje` VALUES (71, '2024-01-15', 1, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 3, 30, 32);
-INSERT INTO `izvodjenje` VALUES (72, '2023-08-27', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 28, 94, 132);
-INSERT INTO `izvodjenje` VALUES (73, '2023-12-30', 5, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 22, 16, 19);
-INSERT INTO `izvodjenje` VALUES (74, '2024-02-29', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 5, 49, 117);
-INSERT INTO `izvodjenje` VALUES (75, '2023-11-09', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 80, 7, 18);
-INSERT INTO `izvodjenje` VALUES (76, '2023-12-08', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 84, 3, 38);
-INSERT INTO `izvodjenje` VALUES (77, '2022-05-07', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 54, 57, 28);
-INSERT INTO `izvodjenje` VALUES (78, '2022-07-30', 4, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 33, 61, 4);
-INSERT INTO `izvodjenje` VALUES (79, '2022-11-05', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 88, 81, 27);
-INSERT INTO `izvodjenje` VALUES (80, '2023-09-30', 5, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 85, 13, 105);
-INSERT INTO `izvodjenje` VALUES (81, '2024-04-30', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 90, 18, 107);
-INSERT INTO `izvodjenje` VALUES (82, '2022-10-17', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 14, 66, 122);
-INSERT INTO `izvodjenje` VALUES (83, '2023-09-16', 5, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 14, 64, 121);
-INSERT INTO `izvodjenje` VALUES (84, '2023-01-02', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 100, 34, 25);
-INSERT INTO `izvodjenje` VALUES (85, '2022-02-10', 4, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 53, 38, 113);
-INSERT INTO `izvodjenje` VALUES (86, '2022-12-05', 1, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 64, 27, 111);
-INSERT INTO `izvodjenje` VALUES (87, '2022-04-24', 2, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 1, 2, 102);
-INSERT INTO `izvodjenje` VALUES (88, '2022-06-02', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 74, 86, 45);
-INSERT INTO `izvodjenje` VALUES (89, '2024-01-11', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 100, 66, 122);
-INSERT INTO `izvodjenje` VALUES (90, '2023-04-13', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 13, 33, 112);
-INSERT INTO `izvodjenje` VALUES (91, '2022-04-13', 1, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 34, 60, 20);
-INSERT INTO `izvodjenje` VALUES (92, '2023-01-04', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 23, 6, 74);
-INSERT INTO `izvodjenje` VALUES (93, '2024-01-27', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 87, 41, 114);
-INSERT INTO `izvodjenje` VALUES (94, '2022-01-10', 1, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 13, 98, 134);
-INSERT INTO `izvodjenje` VALUES (95, '2022-12-03', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 18, 85, 6);
-INSERT INTO `izvodjenje` VALUES (96, '2024-06-18', 1, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 57, 80, 61);
-INSERT INTO `izvodjenje` VALUES (97, '2022-07-07', 2, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 12, 48, 116);
-INSERT INTO `izvodjenje` VALUES (98, '2022-10-06', 4, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 52, 52, 14);
-INSERT INTO `izvodjenje` VALUES (99, '2024-03-30', 2, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 50, 89, 129);
-INSERT INTO `izvodjenje` VALUES (100, '2022-05-16', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 84, 22, 46);
-INSERT INTO `izvodjenje` VALUES (101, '2022-04-17', 5, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 93, 8, 36);
-INSERT INTO `izvodjenje` VALUES (102, '2022-07-05', 2, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 76, 62, 39);
-INSERT INTO `izvodjenje` VALUES (103, '2023-09-19', 4, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 49, 100, 82);
-INSERT INTO `izvodjenje` VALUES (104, '2023-05-10', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 88, 94, 132);
-INSERT INTO `izvodjenje` VALUES (105, '2023-03-28', 5, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 63, 15, 63);
-INSERT INTO `izvodjenje` VALUES (106, '2022-01-13', 1, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 9, 34, 52);
-INSERT INTO `izvodjenje` VALUES (107, '2023-11-17', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 87, 68, 123);
-INSERT INTO `izvodjenje` VALUES (108, '2023-03-20', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 44, 67, 93);
-INSERT INTO `izvodjenje` VALUES (109, '2022-12-21', 5, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 94, 32, 60);
-INSERT INTO `izvodjenje` VALUES (110, '2022-06-02', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 87, 83, 50);
-INSERT INTO `izvodjenje` VALUES (111, '2022-01-12', 3, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 72, 79, 22);
-INSERT INTO `izvodjenje` VALUES (112, '2024-05-22', 1, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 21, 65, 76);
-INSERT INTO `izvodjenje` VALUES (113, '2022-11-25', 5, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 22, 10, 104);
-INSERT INTO `izvodjenje` VALUES (114, '2023-06-04', 1, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 43, 36, 26);
-INSERT INTO `izvodjenje` VALUES (115, '2023-02-17', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 71, 83, 50);
-INSERT INTO `izvodjenje` VALUES (116, '2023-03-31', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 31, 11, 31);
-INSERT INTO `izvodjenje` VALUES (117, '2024-05-27', 5, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 74, 58, 119);
-INSERT INTO `izvodjenje` VALUES (118, '2023-05-25', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 58, 41, 114);
-INSERT INTO `izvodjenje` VALUES (119, '2023-02-18', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 84, 3, 38);
-INSERT INTO `izvodjenje` VALUES (120, '2024-04-25', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 5, 72, 95);
-INSERT INTO `izvodjenje` VALUES (121, '2024-06-30', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 78, 80, 61);
-INSERT INTO `izvodjenje` VALUES (122, '2022-12-16', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 72, 27, 111);
-INSERT INTO `izvodjenje` VALUES (123, '2022-12-06', 2, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 7, 29, 98);
-INSERT INTO `izvodjenje` VALUES (124, '2024-01-04', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 99, 80, 61);
-INSERT INTO `izvodjenje` VALUES (125, '2022-04-27', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 47, 92, 70);
-INSERT INTO `izvodjenje` VALUES (126, '2022-01-03', 1, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 98, 85, 6);
-INSERT INTO `izvodjenje` VALUES (127, '2023-07-15', 4, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 46, 82, 127);
-INSERT INTO `izvodjenje` VALUES (128, '2022-02-16', 5, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 48, 90, 72);
-INSERT INTO `izvodjenje` VALUES (129, '2024-04-21', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 22, 64, 121);
-INSERT INTO `izvodjenje` VALUES (130, '2022-04-20', 4, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 96, 93, 131);
-INSERT INTO `izvodjenje` VALUES (131, '2022-05-04', 2, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 79, 26, 110);
-INSERT INTO `izvodjenje` VALUES (132, '2024-04-24', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 51, 28, 53);
-INSERT INTO `izvodjenje` VALUES (133, '2022-04-21', 4, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 25, 92, 70);
-INSERT INTO `izvodjenje` VALUES (134, '2024-03-01', 1, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 54, 6, 74);
-INSERT INTO `izvodjenje` VALUES (135, '2023-05-26', 2, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 58, 59, 79);
-INSERT INTO `izvodjenje` VALUES (136, '2023-07-21', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 68, 95, 133);
-INSERT INTO `izvodjenje` VALUES (137, '2023-06-05', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 56, 75, 100);
-INSERT INTO `izvodjenje` VALUES (138, '2024-01-19', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 23, 89, 129);
-INSERT INTO `izvodjenje` VALUES (139, '2023-11-05', 5, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 17, 14, 106);
-INSERT INTO `izvodjenje` VALUES (140, '2023-03-05', 5, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 78, 42, 84);
-INSERT INTO `izvodjenje` VALUES (141, '2022-10-08', 4, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 89, 98, 134);
-INSERT INTO `izvodjenje` VALUES (142, '2024-04-04', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 44, 38, 113);
-INSERT INTO `izvodjenje` VALUES (143, '2024-05-13', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 18, 53, 118);
-INSERT INTO `izvodjenje` VALUES (144, '2022-07-25', 3, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 71, 41, 114);
-INSERT INTO `izvodjenje` VALUES (145, '2023-12-05', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 80, 92, 70);
-INSERT INTO `izvodjenje` VALUES (146, '2023-05-31', 3, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 87, 17, 62);
-INSERT INTO `izvodjenje` VALUES (147, '2023-12-29', 4, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 89, 82, 127);
-INSERT INTO `izvodjenje` VALUES (148, '2023-08-20', 1, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 98, 46, 90);
-INSERT INTO `izvodjenje` VALUES (149, '2023-11-22', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 86, 91, 130);
-INSERT INTO `izvodjenje` VALUES (150, '2024-04-07', 2, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 69, 37, 29);
-INSERT INTO `izvodjenje` VALUES (151, '2023-01-26', 5, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 67, 14, 106);
-INSERT INTO `izvodjenje` VALUES (152, '2022-07-24', 2, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 7, 86, 45);
-INSERT INTO `izvodjenje` VALUES (153, '2023-12-01', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 97, 21, 108);
-INSERT INTO `izvodjenje` VALUES (154, '2022-07-28', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 19, 8, 36);
-INSERT INTO `izvodjenje` VALUES (155, '2024-04-13', 3, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 70, 5, 103);
-INSERT INTO `izvodjenje` VALUES (156, '2024-01-31', 5, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 14, 79, 22);
-INSERT INTO `izvodjenje` VALUES (157, '2023-06-08', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 72, 50, 37);
-INSERT INTO `izvodjenje` VALUES (158, '2023-01-26', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 90, 37, 29);
-INSERT INTO `izvodjenje` VALUES (159, '2023-07-20', 1, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 54, 88, 128);
-INSERT INTO `izvodjenje` VALUES (160, '2022-07-27', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 2, 96, 57);
-INSERT INTO `izvodjenje` VALUES (161, '2023-10-11', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 100, 57, 3);
-INSERT INTO `izvodjenje` VALUES (162, '2024-02-13', 5, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 91, 83, 50);
-INSERT INTO `izvodjenje` VALUES (163, '2024-03-05', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 70, 95, 133);
-INSERT INTO `izvodjenje` VALUES (164, '2022-07-01', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 25, 38, 113);
-INSERT INTO `izvodjenje` VALUES (165, '2024-01-23', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 10, 24, 89);
-INSERT INTO `izvodjenje` VALUES (166, '2023-03-15', 4, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 16, 49, 117);
-INSERT INTO `izvodjenje` VALUES (167, '2022-06-14', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 72, 34, 25);
-INSERT INTO `izvodjenje` VALUES (168, '2023-04-23', 4, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 33, 1, 101);
-INSERT INTO `izvodjenje` VALUES (169, '2022-11-27', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 20, 6, 74);
-INSERT INTO `izvodjenje` VALUES (170, '2023-05-18', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 7, 100, 82);
-INSERT INTO `izvodjenje` VALUES (171, '2022-03-16', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 74, 71, 23);
-INSERT INTO `izvodjenje` VALUES (172, '2022-07-08', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 91, 41, 114);
-INSERT INTO `izvodjenje` VALUES (173, '2023-03-02', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 9, 65, 76);
-INSERT INTO `izvodjenje` VALUES (174, '2022-12-24', 2, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 69, 52, 14);
-INSERT INTO `izvodjenje` VALUES (175, '2022-12-06', 1, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 28, 85, 49);
-INSERT INTO `izvodjenje` VALUES (176, '2023-07-29', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 38, 28, 53);
-INSERT INTO `izvodjenje` VALUES (177, '2022-04-28', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 97, 84, 15);
-INSERT INTO `izvodjenje` VALUES (178, '2023-10-20', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 45, 58, 119);
-INSERT INTO `izvodjenje` VALUES (179, '2023-11-30', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 80, 32, 10);
-INSERT INTO `izvodjenje` VALUES (180, '2023-01-31', 3, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 42, 49, 117);
-INSERT INTO `izvodjenje` VALUES (181, '2022-01-26', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 70, 93, 131);
-INSERT INTO `izvodjenje` VALUES (182, '2023-06-11', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 67, 99, 11);
-INSERT INTO `izvodjenje` VALUES (183, '2022-02-14', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 66, 58, 119);
-INSERT INTO `izvodjenje` VALUES (184, '2023-06-11', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 84, 25, 109);
-INSERT INTO `izvodjenje` VALUES (185, '2023-10-04', 1, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 13, 22, 46);
-INSERT INTO `izvodjenje` VALUES (186, '2024-06-04', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 27, 86, 45);
-INSERT INTO `izvodjenje` VALUES (187, '2023-07-05', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 55, 14, 106);
-INSERT INTO `izvodjenje` VALUES (188, '2023-10-25', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 90, 95, 133);
-INSERT INTO `izvodjenje` VALUES (189, '2022-06-07', 1, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 10, 96, 66);
-INSERT INTO `izvodjenje` VALUES (190, '2022-02-08', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 59, 92, 70);
-INSERT INTO `izvodjenje` VALUES (191, '2024-03-24', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 10, 7, 18);
-INSERT INTO `izvodjenje` VALUES (192, '2022-09-22', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 72, 10, 104);
-INSERT INTO `izvodjenje` VALUES (193, '2023-03-20', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 50, 58, 119);
-INSERT INTO `izvodjenje` VALUES (194, '2023-07-02', 1, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 3, 50, 37);
-INSERT INTO `izvodjenje` VALUES (195, '2024-02-14', 4, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 83, 93, 131);
-INSERT INTO `izvodjenje` VALUES (196, '2023-01-02', 1, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 75, 6, 74);
-INSERT INTO `izvodjenje` VALUES (197, '2024-03-16', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 65, 14, 106);
-INSERT INTO `izvodjenje` VALUES (198, '2022-10-16', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 39, 78, 126);
-INSERT INTO `izvodjenje` VALUES (199, '2024-04-21', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 57, 49, 117);
-INSERT INTO `izvodjenje` VALUES (200, '2023-07-01', 3, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 4, 61, 4);
-INSERT INTO `izvodjenje` VALUES (201, '2024-03-26', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 18, 96, 57);
-INSERT INTO `izvodjenje` VALUES (202, '2022-11-02', 3, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 70, 38, 113);
-INSERT INTO `izvodjenje` VALUES (203, '2022-01-12', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 94, 83, 50);
-INSERT INTO `izvodjenje` VALUES (204, '2022-02-12', 3, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 72, 19, 9);
-INSERT INTO `izvodjenje` VALUES (205, '2023-07-05', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 74, 77, 73);
-INSERT INTO `izvodjenje` VALUES (206, '2024-02-06', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 11, 40, 8);
-INSERT INTO `izvodjenje` VALUES (207, '2023-02-27', 5, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 93, 45, 58);
-INSERT INTO `izvodjenje` VALUES (208, '2022-06-14', 4, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 83, 66, 122);
-INSERT INTO `izvodjenje` VALUES (209, '2022-07-18', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 29, 79, 87);
-INSERT INTO `izvodjenje` VALUES (210, '2024-05-21', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 24, 86, 45);
-INSERT INTO `izvodjenje` VALUES (211, '2023-07-17', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 71, 60, 64);
-INSERT INTO `izvodjenje` VALUES (212, '2022-09-14', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 38, 86, 45);
-INSERT INTO `izvodjenje` VALUES (213, '2022-12-05', 4, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 26, 93, 131);
-INSERT INTO `izvodjenje` VALUES (214, '2022-04-13', 5, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 17, 86, 45);
-INSERT INTO `izvodjenje` VALUES (215, '2022-11-22', 3, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 80, 9, 59);
-INSERT INTO `izvodjenje` VALUES (216, '2023-12-12', 2, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 58, 43, 30);
-INSERT INTO `izvodjenje` VALUES (217, '2024-04-07', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 20, 73, 124);
-INSERT INTO `izvodjenje` VALUES (218, '2022-11-17', 5, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 55, 22, 46);
-INSERT INTO `izvodjenje` VALUES (219, '2022-10-11', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 29, 92, 70);
-INSERT INTO `izvodjenje` VALUES (220, '2024-06-17', 3, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 47, 18, 107);
-INSERT INTO `izvodjenje` VALUES (221, '2024-03-04', 3, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 60, 58, 119);
-INSERT INTO `izvodjenje` VALUES (222, '2022-06-29', 5, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 63, 71, 23);
-INSERT INTO `izvodjenje` VALUES (223, '2024-05-29', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 78, 11, 31);
-INSERT INTO `izvodjenje` VALUES (224, '2022-09-27', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 18, 69, 41);
-INSERT INTO `izvodjenje` VALUES (225, '2022-01-20', 4, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 81, 10, 104);
-INSERT INTO `izvodjenje` VALUES (226, '2024-04-12', 2, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 65, 81, 27);
-INSERT INTO `izvodjenje` VALUES (227, '2022-02-07', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 75, 52, 14);
-INSERT INTO `izvodjenje` VALUES (228, '2023-11-01', 1, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 34, 70, 35);
-INSERT INTO `izvodjenje` VALUES (229, '2022-08-17', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 20, 47, 115);
-INSERT INTO `izvodjenje` VALUES (230, '2022-05-18', 1, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 99, 76, 71);
-INSERT INTO `izvodjenje` VALUES (231, '2023-02-11', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 65, 66, 122);
-INSERT INTO `izvodjenje` VALUES (232, '2024-05-18', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 65, 2, 102);
-INSERT INTO `izvodjenje` VALUES (233, '2024-02-15', 2, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 79, 88, 128);
-INSERT INTO `izvodjenje` VALUES (234, '2022-07-03', 2, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 18, 58, 119);
-INSERT INTO `izvodjenje` VALUES (235, '2024-01-24', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 73, 85, 6);
-INSERT INTO `izvodjenje` VALUES (236, '2022-08-13', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 62, 46, 90);
-INSERT INTO `izvodjenje` VALUES (237, '2022-09-28', 5, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 63, 30, 32);
-INSERT INTO `izvodjenje` VALUES (238, '2023-06-15', 2, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 30, 6, 74);
-INSERT INTO `izvodjenje` VALUES (239, '2023-04-11', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 47, 50, 37);
-INSERT INTO `izvodjenje` VALUES (240, '2022-04-16', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 6, 6, 74);
-INSERT INTO `izvodjenje` VALUES (241, '2024-05-04', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 67, 82, 127);
-INSERT INTO `izvodjenje` VALUES (242, '2023-01-21', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 34, 75, 1);
-INSERT INTO `izvodjenje` VALUES (243, '2023-06-14', 4, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 49, 47, 115);
-INSERT INTO `izvodjenje` VALUES (244, '2022-12-28', 4, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 49, 29, 98);
-INSERT INTO `izvodjenje` VALUES (245, '2024-06-27', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 45, 63, 120);
-INSERT INTO `izvodjenje` VALUES (246, '2023-03-27', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 1, 65, 76);
-INSERT INTO `izvodjenje` VALUES (247, '2022-08-05', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 30, 10, 104);
-INSERT INTO `izvodjenje` VALUES (248, '2023-09-09', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 24, 21, 108);
-INSERT INTO `izvodjenje` VALUES (249, '2023-03-01', 4, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 16, 85, 6);
-INSERT INTO `izvodjenje` VALUES (250, '2023-05-09', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 43, 93, 131);
+INSERT INTO `izvodjenje` VALUES (1, '2023-09-26', 1, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 36, 52);
+INSERT INTO `izvodjenje` VALUES (2, '2022-02-09', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 88, 89);
+INSERT INTO `izvodjenje` VALUES (3, '2022-02-20', 1, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 43, 89);
+INSERT INTO `izvodjenje` VALUES (4, '2022-01-21', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 61, 35);
+INSERT INTO `izvodjenje` VALUES (5, '2024-05-13', 2, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 39, 40);
+INSERT INTO `izvodjenje` VALUES (6, '2024-06-08', 3, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 90, 88);
+INSERT INTO `izvodjenje` VALUES (7, '2024-03-03', 2, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 18, 39);
+INSERT INTO `izvodjenje` VALUES (8, '2023-09-12', 3, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 42, 35);
+INSERT INTO `izvodjenje` VALUES (9, '2022-08-05', 2, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 12, 25);
+INSERT INTO `izvodjenje` VALUES (10, '2024-02-17', 4, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 53, 95);
+INSERT INTO `izvodjenje` VALUES (11, '2022-03-09', 5, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 48, 8);
+INSERT INTO `izvodjenje` VALUES (12, '2022-05-19', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 91, 65);
+INSERT INTO `izvodjenje` VALUES (13, '2022-06-27', 3, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 68, 73);
+INSERT INTO `izvodjenje` VALUES (14, '2022-02-03', 4, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 26, 8);
+INSERT INTO `izvodjenje` VALUES (15, '2022-10-08', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 7, 47);
+INSERT INTO `izvodjenje` VALUES (16, '2023-10-13', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 60, 65);
+INSERT INTO `izvodjenje` VALUES (17, '2022-09-05', 4, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 16, 88);
+INSERT INTO `izvodjenje` VALUES (18, '2022-07-01', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 63, 77);
+INSERT INTO `izvodjenje` VALUES (19, '2022-12-19', 3, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 61, 76);
+INSERT INTO `izvodjenje` VALUES (20, '2022-04-03', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 34, 96);
+INSERT INTO `izvodjenje` VALUES (21, '2022-06-16', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 4, 50);
+INSERT INTO `izvodjenje` VALUES (22, '2024-05-27', 5, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 74, 100);
+INSERT INTO `izvodjenje` VALUES (23, '2022-10-03', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 83, 29);
+INSERT INTO `izvodjenje` VALUES (24, '2024-06-04', 4, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 53, 66);
+INSERT INTO `izvodjenje` VALUES (25, '2023-05-01', 1, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 99, 88);
+INSERT INTO `izvodjenje` VALUES (26, '2023-09-08', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 17, 83);
+INSERT INTO `izvodjenje` VALUES (27, '2023-09-15', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 2, 29);
+INSERT INTO `izvodjenje` VALUES (28, '2023-03-10', 1, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 40, 92);
+INSERT INTO `izvodjenje` VALUES (29, '2022-09-16', 4, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 49, 45);
+INSERT INTO `izvodjenje` VALUES (30, '2023-08-22', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 60, 39);
+INSERT INTO `izvodjenje` VALUES (31, '2023-07-29', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 1, 66);
+INSERT INTO `izvodjenje` VALUES (32, '2022-11-02', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 77, 78);
+INSERT INTO `izvodjenje` VALUES (33, '2022-12-11', 5, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 14, 62);
+INSERT INTO `izvodjenje` VALUES (34, '2022-09-25', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 82, 42);
+INSERT INTO `izvodjenje` VALUES (35, '2022-07-12', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 92, 84);
+INSERT INTO `izvodjenje` VALUES (36, '2022-02-28', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 67, 98);
+INSERT INTO `izvodjenje` VALUES (37, '2023-11-29', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 77, 52);
+INSERT INTO `izvodjenje` VALUES (38, '2023-05-25', 5, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 93, 4);
+INSERT INTO `izvodjenje` VALUES (39, '2023-02-02', 1, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 34, 54);
+INSERT INTO `izvodjenje` VALUES (40, '2022-12-18', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 5, 75);
+INSERT INTO `izvodjenje` VALUES (41, '2023-11-19', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 92, 29);
+INSERT INTO `izvodjenje` VALUES (42, '2024-05-10', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 65, 39);
+INSERT INTO `izvodjenje` VALUES (43, '2022-04-10', 3, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 72, 24);
+INSERT INTO `izvodjenje` VALUES (44, '2024-01-13', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 17, 95);
+INSERT INTO `izvodjenje` VALUES (45, '2023-11-28', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 72, 98);
+INSERT INTO `izvodjenje` VALUES (46, '2022-08-16', 1, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 43, 84);
+INSERT INTO `izvodjenje` VALUES (47, '2023-03-07', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 29, 96);
+INSERT INTO `izvodjenje` VALUES (48, '2023-08-23', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 43, 48);
+INSERT INTO `izvodjenje` VALUES (49, '2022-02-24', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 60, 16);
+INSERT INTO `izvodjenje` VALUES (50, '2023-04-29', 4, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 82, 75);
+INSERT INTO `izvodjenje` VALUES (51, '2024-06-07', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 25, 65);
+INSERT INTO `izvodjenje` VALUES (52, '2023-02-28', 4, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 49, 68);
+INSERT INTO `izvodjenje` VALUES (53, '2022-12-17', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 20, 18);
+INSERT INTO `izvodjenje` VALUES (54, '2022-11-20', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 73, 59);
+INSERT INTO `izvodjenje` VALUES (55, '2023-05-15', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 92, 24);
+INSERT INTO `izvodjenje` VALUES (56, '2023-10-12', 4, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 81, 23);
+INSERT INTO `izvodjenje` VALUES (57, '2022-08-03', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 1, 58);
+INSERT INTO `izvodjenje` VALUES (58, '2023-05-17', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 100, 22);
+INSERT INTO `izvodjenje` VALUES (59, '2022-05-13', 1, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 98, 100);
+INSERT INTO `izvodjenje` VALUES (60, '2023-02-18', 5, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 56, 82);
+INSERT INTO `izvodjenje` VALUES (61, '2022-02-08', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 62, 50);
+INSERT INTO `izvodjenje` VALUES (62, '2022-01-15', 4, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 26, 94);
+INSERT INTO `izvodjenje` VALUES (63, '2022-01-19', 3, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 42, 97);
+INSERT INTO `izvodjenje` VALUES (64, '2022-08-20', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 1, 81);
+INSERT INTO `izvodjenje` VALUES (65, '2022-04-16', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 45, 40);
+INSERT INTO `izvodjenje` VALUES (66, '2022-06-21', 2, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 65, 76);
+INSERT INTO `izvodjenje` VALUES (67, '2023-04-12', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 6, 39);
+INSERT INTO `izvodjenje` VALUES (68, '2023-03-21', 5, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 67, 77);
+INSERT INTO `izvodjenje` VALUES (69, '2023-05-17', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 88, 18);
+INSERT INTO `izvodjenje` VALUES (70, '2024-04-11', 1, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 97, 25);
+INSERT INTO `izvodjenje` VALUES (71, '2024-01-15', 1, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 3, 30);
+INSERT INTO `izvodjenje` VALUES (72, '2023-08-27', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 28, 94);
+INSERT INTO `izvodjenje` VALUES (73, '2023-12-30', 5, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 22, 16);
+INSERT INTO `izvodjenje` VALUES (74, '2024-02-29', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 5, 49);
+INSERT INTO `izvodjenje` VALUES (75, '2023-11-09', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 80, 7);
+INSERT INTO `izvodjenje` VALUES (76, '2023-12-08', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 84, 3);
+INSERT INTO `izvodjenje` VALUES (77, '2022-05-07', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 54, 57);
+INSERT INTO `izvodjenje` VALUES (78, '2022-07-30', 4, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 33, 61);
+INSERT INTO `izvodjenje` VALUES (79, '2022-11-05', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 88, 81);
+INSERT INTO `izvodjenje` VALUES (80, '2023-09-30', 5, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 85, 13);
+INSERT INTO `izvodjenje` VALUES (81, '2024-04-30', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 90, 18);
+INSERT INTO `izvodjenje` VALUES (82, '2022-10-17', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 14, 66);
+INSERT INTO `izvodjenje` VALUES (83, '2023-09-16', 5, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 14, 64);
+INSERT INTO `izvodjenje` VALUES (84, '2023-01-02', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 100, 34);
+INSERT INTO `izvodjenje` VALUES (85, '2022-02-10', 4, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 53, 38);
+INSERT INTO `izvodjenje` VALUES (86, '2022-12-05', 1, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 64, 27);
+INSERT INTO `izvodjenje` VALUES (87, '2022-04-24', 2, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 1, 2);
+INSERT INTO `izvodjenje` VALUES (88, '2022-06-02', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 74, 86);
+INSERT INTO `izvodjenje` VALUES (89, '2024-01-11', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 100, 66);
+INSERT INTO `izvodjenje` VALUES (90, '2023-04-13', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 13, 33);
+INSERT INTO `izvodjenje` VALUES (91, '2022-04-13', 1, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 34, 60);
+INSERT INTO `izvodjenje` VALUES (92, '2023-01-04', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 23, 6);
+INSERT INTO `izvodjenje` VALUES (93, '2024-01-27', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 87, 41);
+INSERT INTO `izvodjenje` VALUES (94, '2022-01-10', 1, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 13, 98);
+INSERT INTO `izvodjenje` VALUES (95, '2022-12-03', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 18, 85);
+INSERT INTO `izvodjenje` VALUES (96, '2024-06-18', 1, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 57, 80);
+INSERT INTO `izvodjenje` VALUES (97, '2022-07-07', 2, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 12, 48);
+INSERT INTO `izvodjenje` VALUES (98, '2022-10-06', 4, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 52, 52);
+INSERT INTO `izvodjenje` VALUES (99, '2024-03-30', 2, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 50, 89);
+INSERT INTO `izvodjenje` VALUES (100, '2022-05-16', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 84, 22);
+INSERT INTO `izvodjenje` VALUES (101, '2022-04-17', 5, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 93, 8);
+INSERT INTO `izvodjenje` VALUES (102, '2022-07-05', 2, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 76, 62);
+INSERT INTO `izvodjenje` VALUES (103, '2023-09-19', 4, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 49, 100);
+INSERT INTO `izvodjenje` VALUES (104, '2023-05-10', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 88, 94);
+INSERT INTO `izvodjenje` VALUES (105, '2023-03-28', 5, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 63, 15);
+INSERT INTO `izvodjenje` VALUES (106, '2022-01-13', 1, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 9, 34);
+INSERT INTO `izvodjenje` VALUES (107, '2023-11-17', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 87, 68);
+INSERT INTO `izvodjenje` VALUES (108, '2023-03-20', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 44, 67);
+INSERT INTO `izvodjenje` VALUES (109, '2022-12-21', 5, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 94, 32);
+INSERT INTO `izvodjenje` VALUES (110, '2022-06-02', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 87, 83);
+INSERT INTO `izvodjenje` VALUES (111, '2022-01-12', 3, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 72, 79);
+INSERT INTO `izvodjenje` VALUES (112, '2024-05-22', 1, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 21, 65);
+INSERT INTO `izvodjenje` VALUES (113, '2022-11-25', 5, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 22, 10);
+INSERT INTO `izvodjenje` VALUES (114, '2023-06-04', 1, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 43, 36);
+INSERT INTO `izvodjenje` VALUES (115, '2023-02-17', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 71, 83);
+INSERT INTO `izvodjenje` VALUES (116, '2023-03-31', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 31, 11);
+INSERT INTO `izvodjenje` VALUES (117, '2024-05-27', 5, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 74, 58);
+INSERT INTO `izvodjenje` VALUES (118, '2023-05-25', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 58, 41);
+INSERT INTO `izvodjenje` VALUES (119, '2023-02-18', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 84, 3);
+INSERT INTO `izvodjenje` VALUES (120, '2024-04-25', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 5, 72);
+INSERT INTO `izvodjenje` VALUES (121, '2024-06-30', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 78, 80);
+INSERT INTO `izvodjenje` VALUES (122, '2022-12-16', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 72, 27);
+INSERT INTO `izvodjenje` VALUES (123, '2022-12-06', 2, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 7, 29);
+INSERT INTO `izvodjenje` VALUES (124, '2024-01-04', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 99, 80);
+INSERT INTO `izvodjenje` VALUES (125, '2022-04-27', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 47, 92);
+INSERT INTO `izvodjenje` VALUES (126, '2022-01-03', 1, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 98, 85);
+INSERT INTO `izvodjenje` VALUES (127, '2023-07-15', 4, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 46, 82);
+INSERT INTO `izvodjenje` VALUES (128, '2022-02-16', 5, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 48, 90);
+INSERT INTO `izvodjenje` VALUES (129, '2024-04-21', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 22, 64);
+INSERT INTO `izvodjenje` VALUES (130, '2022-04-20', 4, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 96, 93);
+INSERT INTO `izvodjenje` VALUES (131, '2022-05-04', 2, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 79, 26);
+INSERT INTO `izvodjenje` VALUES (132, '2024-04-24', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 51, 28);
+INSERT INTO `izvodjenje` VALUES (133, '2022-04-21', 4, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 25, 92);
+INSERT INTO `izvodjenje` VALUES (134, '2024-03-01', 1, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 54, 6);
+INSERT INTO `izvodjenje` VALUES (135, '2023-05-26', 2, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 58, 59);
+INSERT INTO `izvodjenje` VALUES (136, '2023-07-21', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 68, 95);
+INSERT INTO `izvodjenje` VALUES (137, '2023-06-05', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 56, 75);
+INSERT INTO `izvodjenje` VALUES (138, '2024-01-19', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 23, 89);
+INSERT INTO `izvodjenje` VALUES (139, '2023-11-05', 5, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 17, 14);
+INSERT INTO `izvodjenje` VALUES (140, '2023-03-05', 5, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 78, 42);
+INSERT INTO `izvodjenje` VALUES (141, '2022-10-08', 4, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 89, 98);
+INSERT INTO `izvodjenje` VALUES (142, '2024-04-04', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 44, 38);
+INSERT INTO `izvodjenje` VALUES (143, '2024-05-13', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 18, 53);
+INSERT INTO `izvodjenje` VALUES (144, '2022-07-25', 3, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 71, 41);
+INSERT INTO `izvodjenje` VALUES (145, '2023-12-05', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 80, 92);
+INSERT INTO `izvodjenje` VALUES (146, '2023-05-31', 3, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 87, 17);
+INSERT INTO `izvodjenje` VALUES (147, '2023-12-29', 4, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 89, 82);
+INSERT INTO `izvodjenje` VALUES (148, '2023-08-20', 1, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 98, 46);
+INSERT INTO `izvodjenje` VALUES (149, '2023-11-22', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 86, 91);
+INSERT INTO `izvodjenje` VALUES (150, '2024-04-07', 2, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 69, 37);
+INSERT INTO `izvodjenje` VALUES (151, '2023-01-26', 5, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 67, 14);
+INSERT INTO `izvodjenje` VALUES (152, '2022-07-24', 2, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 7, 86);
+INSERT INTO `izvodjenje` VALUES (153, '2023-12-01', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 97, 21);
+INSERT INTO `izvodjenje` VALUES (154, '2022-07-28', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 19, 8);
+INSERT INTO `izvodjenje` VALUES (155, '2024-04-13', 3, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 70, 5);
+INSERT INTO `izvodjenje` VALUES (156, '2024-01-31', 5, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 14, 79);
+INSERT INTO `izvodjenje` VALUES (157, '2023-06-08', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 72, 50);
+INSERT INTO `izvodjenje` VALUES (158, '2023-01-26', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 90, 37);
+INSERT INTO `izvodjenje` VALUES (159, '2023-07-20', 1, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 54, 88);
+INSERT INTO `izvodjenje` VALUES (160, '2022-07-27', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 2, 96);
+INSERT INTO `izvodjenje` VALUES (161, '2023-10-11', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 100, 57);
+INSERT INTO `izvodjenje` VALUES (162, '2024-02-13', 5, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 91, 83);
+INSERT INTO `izvodjenje` VALUES (163, '2024-03-05', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 70, 95);
+INSERT INTO `izvodjenje` VALUES (164, '2022-07-01', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 25, 38);
+INSERT INTO `izvodjenje` VALUES (165, '2024-01-23', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 10, 24);
+INSERT INTO `izvodjenje` VALUES (166, '2023-03-15', 4, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 16, 49);
+INSERT INTO `izvodjenje` VALUES (167, '2022-06-14', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 72, 34);
+INSERT INTO `izvodjenje` VALUES (168, '2023-04-23', 4, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 33, 1);
+INSERT INTO `izvodjenje` VALUES (169, '2022-11-27', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 20, 6);
+INSERT INTO `izvodjenje` VALUES (170, '2023-05-18', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 7, 100);
+INSERT INTO `izvodjenje` VALUES (171, '2022-03-16', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 74, 71);
+INSERT INTO `izvodjenje` VALUES (172, '2022-07-08', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 91, 41);
+INSERT INTO `izvodjenje` VALUES (173, '2023-03-02', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 9, 65);
+INSERT INTO `izvodjenje` VALUES (174, '2022-12-24', 2, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 69, 52);
+INSERT INTO `izvodjenje` VALUES (175, '2022-12-06', 1, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 28, 85);
+INSERT INTO `izvodjenje` VALUES (176, '2023-07-29', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 38, 28);
+INSERT INTO `izvodjenje` VALUES (177, '2022-04-28', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 97, 84);
+INSERT INTO `izvodjenje` VALUES (178, '2023-10-20', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 45, 58);
+INSERT INTO `izvodjenje` VALUES (179, '2023-11-30', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 80, 32);
+INSERT INTO `izvodjenje` VALUES (180, '2023-01-31', 3, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 42, 49);
+INSERT INTO `izvodjenje` VALUES (181, '2022-01-26', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 70, 93);
+INSERT INTO `izvodjenje` VALUES (182, '2023-06-11', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 67, 99);
+INSERT INTO `izvodjenje` VALUES (183, '2022-02-14', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 66, 58);
+INSERT INTO `izvodjenje` VALUES (184, '2023-06-11', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 84, 25);
+INSERT INTO `izvodjenje` VALUES (185, '2023-10-04', 1, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 13, 22);
+INSERT INTO `izvodjenje` VALUES (186, '2024-06-04', 4, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 27, 86);
+INSERT INTO `izvodjenje` VALUES (187, '2023-07-05', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 55, 14);
+INSERT INTO `izvodjenje` VALUES (188, '2023-10-25', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 90, 95);
+INSERT INTO `izvodjenje` VALUES (189, '2022-06-07', 1, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 10, 96);
+INSERT INTO `izvodjenje` VALUES (190, '2022-02-08', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 59, 92);
+INSERT INTO `izvodjenje` VALUES (191, '2024-03-24', 1, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 10, 7);
+INSERT INTO `izvodjenje` VALUES (192, '2022-09-22', 3, 'Zavrsen', 'Zabelezeno je povecano prisustvo kontaminanata u prvoj sesiji, analiza ponovljena.', 72, 10);
+INSERT INTO `izvodjenje` VALUES (193, '2023-03-20', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 50, 58);
+INSERT INTO `izvodjenje` VALUES (194, '2023-07-02', 1, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 3, 50);
+INSERT INTO `izvodjenje` VALUES (195, '2024-02-14', 4, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 83, 93);
+INSERT INTO `izvodjenje` VALUES (196, '2023-01-02', 1, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 75, 6);
+INSERT INTO `izvodjenje` VALUES (197, '2024-03-16', 2, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 65, 14);
+INSERT INTO `izvodjenje` VALUES (198, '2022-10-16', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 39, 78);
+INSERT INTO `izvodjenje` VALUES (199, '2024-04-21', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 57, 49);
+INSERT INTO `izvodjenje` VALUES (200, '2023-07-01', 3, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 4, 61);
+INSERT INTO `izvodjenje` VALUES (201, '2024-03-26', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 18, 96);
+INSERT INTO `izvodjenje` VALUES (202, '2022-11-02', 3, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 70, 38);
+INSERT INTO `izvodjenje` VALUES (203, '2022-01-12', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 94, 83);
+INSERT INTO `izvodjenje` VALUES (204, '2022-02-12', 3, 'Zavrsen', 'Izvodjenje proteklo bez komplikacija, svi protokoli su ispostovani.', 72, 19);
+INSERT INTO `izvodjenje` VALUES (205, '2023-07-05', 5, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 74, 77);
+INSERT INTO `izvodjenje` VALUES (206, '2024-02-06', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 11, 40);
+INSERT INTO `izvodjenje` VALUES (207, '2023-02-27', 5, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 93, 45);
+INSERT INTO `izvodjenje` VALUES (208, '2022-06-14', 4, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 83, 66);
+INSERT INTO `izvodjenje` VALUES (209, '2022-07-18', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 29, 79);
+INSERT INTO `izvodjenje` VALUES (210, '2024-05-21', 3, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 24, 86);
+INSERT INTO `izvodjenje` VALUES (211, '2023-07-17', 3, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 71, 60);
+INSERT INTO `izvodjenje` VALUES (212, '2022-09-14', 5, 'Zavrsen', 'Zabelezena manja odstupanja u temperaturi inkubatora, nije uticalo na rezultate.', 38, 86);
+INSERT INTO `izvodjenje` VALUES (213, '2022-12-05', 4, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 26, 93);
+INSERT INTO `izvodjenje` VALUES (214, '2022-04-13', 5, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 17, 86);
+INSERT INTO `izvodjenje` VALUES (215, '2022-11-22', 3, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 80, 9);
+INSERT INTO `izvodjenje` VALUES (216, '2023-12-12', 2, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 58, 43);
+INSERT INTO `izvodjenje` VALUES (217, '2024-04-07', 3, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 20, 73);
+INSERT INTO `izvodjenje` VALUES (218, '2022-11-17', 5, 'Zavrsen', 'Sve sesije odrzane u planiranom terminu, oprema funkcionisala ispravno.', 55, 22);
+INSERT INTO `izvodjenje` VALUES (219, '2022-10-11', 3, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 29, 92);
+INSERT INTO `izvodjenje` VALUES (220, '2024-06-17', 3, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 47, 18);
+INSERT INTO `izvodjenje` VALUES (221, '2024-03-04', 3, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 60, 58);
+INSERT INTO `izvodjenje` VALUES (222, '2022-06-29', 5, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 63, 71);
+INSERT INTO `izvodjenje` VALUES (223, '2024-05-29', 5, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 78, 11);
+INSERT INTO `izvodjenje` VALUES (224, '2022-09-27', 2, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 18, 69);
+INSERT INTO `izvodjenje` VALUES (225, '2022-01-20', 4, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 81, 10);
+INSERT INTO `izvodjenje` VALUES (226, '2024-04-12', 2, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 65, 81);
+INSERT INTO `izvodjenje` VALUES (227, '2022-02-07', 1, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 75, 52);
+INSERT INTO `izvodjenje` VALUES (228, '2023-11-01', 1, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 34, 70);
+INSERT INTO `izvodjenje` VALUES (229, '2022-08-17', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 20, 47);
+INSERT INTO `izvodjenje` VALUES (230, '2022-05-18', 1, 'Zavrsen', 'Uzorak br. 7 iskljucen iz analize zbog hemolize.', 99, 76);
+INSERT INTO `izvodjenje` VALUES (231, '2023-02-11', 2, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 65, 66);
+INSERT INTO `izvodjenje` VALUES (232, '2024-05-18', 2, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 65, 2);
+INSERT INTO `izvodjenje` VALUES (233, '2024-02-15', 2, 'Zavrsen', 'Svi reagensi su bili u roku i na odgovarajucoj temperaturi cuvani.', 79, 88);
+INSERT INTO `izvodjenje` VALUES (234, '2022-07-03', 2, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 18, 58);
+INSERT INTO `izvodjenje` VALUES (235, '2024-01-24', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 73, 85);
+INSERT INTO `izvodjenje` VALUES (236, '2022-08-13', 5, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 62, 46);
+INSERT INTO `izvodjenje` VALUES (237, '2022-09-28', 5, 'Zavrsen', 'Pacijenti su pokazali dobru saradnju tokom citavog izvodjenja.', 63, 30);
+INSERT INTO `izvodjenje` VALUES (238, '2023-06-15', 2, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 30, 6);
+INSERT INTO `izvodjenje` VALUES (239, '2023-04-11', 3, 'Zavrsen', 'Ucestvovanje pacijenata bilo je vece od ocekivanog, sto je pozitivno uticalo na statisticku snagu.', 47, 50);
+INSERT INTO `izvodjenje` VALUES (240, '2022-04-16', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 6, 6);
+INSERT INTO `izvodjenje` VALUES (241, '2024-05-04', 5, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 67, 82);
+INSERT INTO `izvodjenje` VALUES (242, '2023-01-21', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 34, 75);
+INSERT INTO `izvodjenje` VALUES (243, '2023-06-14', 4, 'Zavrsen', 'Tokom druge sesije doslo do kratkog nestanka struje, merenja ponovljena.', 49, 47);
+INSERT INTO `izvodjenje` VALUES (244, '2022-12-28', 4, 'Zavrsen', 'Sve mere zastite na radu su ispostovane, nije bilo nezeljenih dogadjaja.', 49, 29);
+INSERT INTO `izvodjenje` VALUES (245, '2024-06-27', 3, 'Zavrsen', 'Izvodjenje odlozeno za dan zbog kvara na centrifugi, zatim nastavljeno.', 45, 63);
+INSERT INTO `izvodjenje` VALUES (246, '2023-03-27', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 1, 65);
+INSERT INTO `izvodjenje` VALUES (247, '2022-08-05', 2, 'Zavrsen', 'Uzorci primljeni sa zakasnenjem od 30 minuta, procedura prilagodjena.', 30, 10);
+INSERT INTO `izvodjenje` VALUES (248, '2023-09-09', 3, 'Zavrsen', 'Primecena je veca varijabilnost u grupi B, uzeto u obzir pri analizi.', 24, 21);
+INSERT INTO `izvodjenje` VALUES (249, '2023-03-01', 4, 'Zavrsen', 'Protokol prilagodjen prema preporukama eticke komisije.', 16, 85);
+INSERT INTO `izvodjenje` VALUES (250, '2023-05-09', 1, 'Zavrsen', 'Nema posebnih napomena, izvodjenje zavrseno u predvidjenom roku.', 43, 93);
 
 -- -----------------------------------------------------
 -- potrebni_resursi
@@ -5423,6 +5423,320 @@ INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dola
 INSERT INTO `ucestvovanje` VALUES ('Povucen', 'Prisutan', 'Pacijent redovno dolazi i aktivno ucestvuje.', NULL, 249, 16, 4, 69);
 INSERT INTO `ucestvovanje` VALUES ('Zavrsen', 'Prisutan', 'Pacijent je potpisao pristanak pre pocetka sesije.', NULL, 250, 43, 1, 61);
 
+
+-- =============================================
+-- Potrebni alati - INSERT naredbe (nova tabela)
+-- =============================================
+USE `test_baza`;
+SET FOREIGN_KEY_CHECKS=0;
+
+INSERT INTO `potrebni_alati` (`rb_izvodjenja`, `id_ekspriment`, `id_alat`) VALUES
+(205, 74, 73),
+(84, 100, 25),
+(62, 26, 132),
+(211, 71, 20),
+(75, 80, 18),
+(244, 49, 42),
+(38, 93, 88),
+(162, 91, 50),
+(218, 55, 65),
+(8, 42, 81),
+(45, 72, 134),
+(130, 96, 131),
+(47, 29, 57),
+(83, 14, 121),
+(23, 83, 98),
+(137, 56, 100),
+(53, 20, 107),
+(50, 82, 1),
+(21, 4, 37),
+(179, 80, 99),
+(231, 65, 122),
+(153, 97, 108),
+(26, 17, 50),
+(191, 10, 18),
+(218, 55, 46),
+(25, 99, 128),
+(212, 38, 45),
+(235, 73, 6),
+(70, 97, 109),
+(161, 100, 3),
+(90, 13, 112),
+(213, 26, 131),
+(193, 50, 119),
+(57, 1, 119),
+(104, 88, 132),
+(197, 65, 106),
+(4, 61, 43),
+(14, 26, 36),
+(195, 83, 131),
+(31, 1, 122),
+(15, 7, 115),
+(211, 71, 64),
+(168, 33, 101),
+(38, 93, 68),
+(136, 68, 133),
+(5, 39, 67),
+(235, 73, 49),
+(237, 63, 32),
+(148, 98, 90),
+(16, 60, 76),
+(38, 93, 44),
+(180, 42, 117),
+(171, 74, 23),
+(30, 60, 40),
+(250, 43, 131),
+(27, 2, 42),
+(54, 73, 79),
+(42, 65, 40),
+(39, 34, 12),
+(13, 68, 124),
+(172, 91, 114),
+(248, 24, 108),
+(126, 98, 49),
+(154, 19, 36),
+(121, 78, 61),
+(76, 84, 97),
+(74, 5, 117),
+(224, 18, 41),
+(19, 61, 71),
+(5, 39, 8),
+(3, 43, 129),
+(169, 20, 74),
+(131, 79, 110),
+(174, 69, 14),
+(200, 4, 96),
+(43, 72, 89),
+(244, 49, 98),
+(73, 22, 19),
+(225, 81, 104),
+(50, 82, 100),
+(217, 20, 124),
+(220, 47, 107),
+(81, 90, 107),
+(199, 57, 117),
+(249, 16, 49),
+(194, 3, 37),
+(192, 72, 104),
+(97, 12, 116),
+(71, 3, 32),
+(93, 87, 114),
+(55, 92, 89),
+(164, 25, 113),
+(117, 74, 119),
+(127, 46, 127),
+(202, 70, 113),
+(111, 72, 22),
+(29, 49, 58),
+(10, 53, 133),
+(210, 24, 45),
+(163, 70, 133),
+(139, 17, 106),
+(18, 63, 21),
+(141, 89, 134),
+(46, 43, 15),
+(84, 100, 52),
+(59, 98, 16),
+(125, 47, 70),
+(241, 67, 127),
+(189, 10, 66),
+(103, 49, 16),
+(165, 10, 89),
+(87, 1, 102),
+(49, 60, 19),
+(201, 18, 66),
+(91, 34, 20),
+(89, 100, 122),
+(135, 58, 79),
+(179, 80, 10),
+(123, 7, 42),
+(72, 28, 132),
+(233, 79, 128),
+(150, 69, 29),
+(111, 72, 87),
+(177, 97, 15),
+(176, 38, 53),
+(207, 93, 58),
+(122, 72, 111),
+(229, 20, 115),
+(99, 50, 129),
+(223, 78, 56),
+(110, 87, 50),
+(7, 18, 40),
+(243, 49, 115),
+(113, 22, 104),
+(175, 28, 6),
+(100, 84, 65),
+(115, 71, 50),
+(88, 74, 45),
+(226, 65, 27),
+(198, 39, 126),
+(60, 56, 127),
+(185, 13, 46),
+(28, 40, 70),
+(24, 53, 122),
+(138, 23, 129),
+(223, 78, 5),
+(133, 25, 13),
+(170, 7, 16),
+(134, 54, 74),
+(94, 13, 134),
+(181, 70, 131),
+(242, 34, 1),
+(186, 27, 45),
+(152, 7, 45),
+(44, 17, 133),
+(85, 53, 113),
+(12, 91, 76),
+(109, 94, 10),
+(187, 55, 106),
+(59, 98, 82),
+(184, 84, 109),
+(79, 88, 27),
+(61, 62, 37),
+(166, 16, 117),
+(124, 99, 61),
+(8, 42, 43),
+(247, 30, 104),
+(66, 65, 71),
+(109, 94, 99),
+(119, 84, 38),
+(240, 6, 74),
+(114, 43, 85),
+(106, 9, 52),
+(143, 18, 118),
+(182, 67, 11),
+(204, 72, 9),
+(203, 94, 50),
+(34, 82, 2),
+(236, 62, 90),
+(208, 83, 122),
+(214, 17, 45),
+(56, 81, 80),
+(232, 65, 102),
+(140, 78, 84),
+(175, 28, 49),
+(36, 67, 134),
+(108, 44, 93),
+(116, 31, 31),
+(160, 2, 24),
+(155, 70, 103),
+(103, 49, 82),
+(101, 93, 36),
+(116, 31, 56),
+(137, 56, 1),
+(107, 87, 123),
+(105, 63, 63),
+(78, 33, 96),
+(196, 75, 74),
+(82, 14, 122),
+(77, 54, 3),
+(92, 23, 74),
+(52, 49, 123),
+(128, 48, 72),
+(32, 77, 126),
+(222, 63, 23),
+(228, 34, 35),
+(149, 86, 130),
+(4, 61, 81),
+(9, 12, 109),
+(96, 57, 61),
+(22, 74, 16),
+(6, 90, 128),
+(98, 52, 14),
+(64, 1, 27),
+(95, 18, 49),
+(112, 21, 76),
+(76, 84, 38),
+(120, 5, 95),
+(86, 64, 111),
+(91, 34, 64),
+(230, 99, 71),
+(41, 92, 98),
+(35, 92, 15),
+(48, 43, 116),
+(34, 82, 84),
+(100, 84, 46),
+(239, 47, 37),
+(133, 25, 70),
+(121, 78, 47),
+(190, 59, 13),
+(65, 45, 67),
+(37, 77, 14),
+(2, 88, 129),
+(106, 9, 25),
+(77, 54, 28),
+(142, 44, 113),
+(146, 87, 62),
+(246, 1, 76),
+(51, 25, 76),
+(200, 4, 4),
+(11, 48, 36),
+(223, 78, 31),
+(245, 45, 120),
+(27, 2, 98),
+(18, 63, 73),
+(234, 18, 119),
+(124, 99, 47),
+(158, 90, 29),
+(145, 80, 13),
+(242, 34, 100),
+(206, 11, 8),
+(221, 60, 119),
+(47, 29, 66),
+(156, 14, 87),
+(185, 13, 65),
+(215, 80, 59),
+(22, 74, 82),
+(161, 100, 28),
+(167, 72, 25),
+(160, 2, 57),
+(102, 76, 39),
+(58, 100, 65),
+(238, 30, 74),
+(20, 34, 66),
+(183, 66, 119),
+(58, 100, 46),
+(144, 71, 114),
+(65, 45, 8),
+(67, 6, 40),
+(41, 92, 42),
+(78, 33, 4),
+(227, 75, 14),
+(23, 83, 42),
+(96, 57, 47),
+(33, 14, 39),
+(68, 67, 73),
+(211, 71, 51),
+(95, 18, 6),
+(1, 36, 14),
+(179, 80, 60),
+(160, 2, 66),
+(219, 29, 13),
+(129, 22, 121),
+(159, 54, 128),
+(68, 67, 21),
+(173, 9, 76),
+(151, 67, 106),
+(205, 74, 21),
+(119, 84, 97),
+(132, 51, 53),
+(39, 34, 34),
+(189, 10, 57),
+(126, 98, 6),
+(114, 43, 91),
+(109, 94, 60),
+(118, 58, 114),
+(219, 29, 70),
+(69, 88, 107),
+(201, 18, 57),
+(189, 10, 24);
+-- -----------------------------------------------------
+-- Potrebni alati
+-- (alat mora biti u istoj laboratoriji kao izvodjenje)
+-- -----------------------------------------------------
+
+SET FOREIGN_KEY_CHECKS=1;
 SET FOREIGN_KEY_CHECKS=1;
 -- =============================================
 -- Kraj punjenja podataka

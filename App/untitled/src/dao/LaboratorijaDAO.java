@@ -24,7 +24,8 @@ public class LaboratorijaDAO {
                 Laboratorija laboratorija = new Laboratorija(
                         resultSet.getInt("id_laboratorija"),
                         resultSet.getString("naziv"),
-                        resultSet.getString("lokacija"),
+                        resultSet.getString("adresa"),
+                        resultSet.getString("grad"),
                         resultSet.getString("tip"),
                         resultSet.getInt("kapacitet")
                 );

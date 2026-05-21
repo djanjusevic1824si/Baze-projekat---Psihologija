@@ -103,14 +103,15 @@ public class LaboratorijaFrame extends JFrame {
         LaboratorijaDAO laboratorijaDAO = new LaboratorijaDAO();
         List<Laboratorija> laboratorije = laboratorijaDAO.getAllLaboratorije();
 
-        String[] columns = {"ID", "Naziv", "Lokacija", "Tip", "Kapacitet"};
+        String[] columns = {"ID", "Naziv", "Adresa", "Grad", "Tip", "Kapacitet"};
         DefaultTableModel model = new DefaultTableModel(columns, 0);
 
         for(Laboratorija l : laboratorije) {
             Object[] row = {
                     l.getId(),
                     l.getNaziv(),
-                    l.getLokacija(),
+                    l.getAdresa(),
+                    l.getGrad(),
                     l.getTip(),
                     l.getKapacitet()
             };

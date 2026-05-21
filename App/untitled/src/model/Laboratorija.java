@@ -3,21 +3,23 @@ package model;
 public class Laboratorija {
     private int id;
     private String naziv;
-    private String lokacija;
+    private String adresa;
+    private String grad;
     private String tip;
     private int kapacitet;
 
-    public Laboratorija(int id, String naziv, String lokacija, String tip, int kapacitet) {
+    public Laboratorija(int id, String naziv, String adresa,  String grad, String tip, int kapacitet) {
         this.id = id;
         this.naziv = naziv;
-        this.lokacija = lokacija;
+        this.adresa = adresa;
+        this.grad = grad;
         this.tip = tip;
         this.kapacitet = kapacitet;
     }
 
     @Override
     public String toString() {
-        return id + " | " + naziv + " | " + lokacija + " | " + tip + " | " + kapacitet;
+        return id + " | " + naziv + " | " + adresa + " | " + grad + " | " + tip + " | " + kapacitet;
     }
 
     public int getId() {
@@ -28,8 +30,12 @@ public class Laboratorija {
         return naziv;
     }
 
-    public String getLokacija() {
-        return lokacija;
+    public String getAdresa() {
+        return adresa;
+    }
+
+    public String getGrad() {
+        return grad;
     }
 
     public String getTip() {
