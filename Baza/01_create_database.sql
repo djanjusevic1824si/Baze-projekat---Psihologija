@@ -339,7 +339,7 @@ DROP TABLE IF EXISTS `test_baza`.`rezultat_sesije` ;
 
 CREATE TABLE IF NOT EXISTS `test_baza`.`rezultat_sesije` (
   `rb_rez_sesije` INT NOT NULL,
-  `ostvarene_vrednosti` VARCHAR(100) NOT NULL,
+  `ostvarene_vrednosti` DECIMAL(6,2) NOT NULL,
   `opis` VARCHAR(1000) NOT NULL,
   `datum_unosa` DATE NOT NULL,
   `napomena` VARCHAR(1000) NULL DEFAULT NULL,
