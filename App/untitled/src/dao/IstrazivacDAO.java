@@ -25,13 +25,13 @@ public class IstrazivacDAO {
                     "    i.oblast,\n" +
                     "    i.kvalifikacije,\n" +
                     "    i.iskustvo\n" +
-                    "FROM Laboratorija l\n" +
-                    "JOIN Izvodjenje izv \n" +
+                    "FROM laboratorija l\n" +
+                    "JOIN izvodjenje izv \n" +
                     "    ON l.id_laboratorija = izv.id_laboratorija\n" +
-                    "JOIN Angazovanje_izvodjaca ai \n" +
+                    "JOIN angazovanje_izvodjaca ai \n" +
                     "    ON ai.rb_izvodjenja = izv.rb_izvodjenja\n" +
                     "   AND ai.id_ekspriment = izv.id_ekspriment\n" +
-                    "JOIN Istrazivac i\n" +
+                    "JOIN istrazivac i\n" +
                     "    ON i.id_istrazivac = ai.id_istrazivac\n" +
                     "WHERE l.id_laboratorija = ?;";
 

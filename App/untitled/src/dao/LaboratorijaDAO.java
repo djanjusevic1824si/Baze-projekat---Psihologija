@@ -16,7 +16,7 @@ public class LaboratorijaDAO {
 
         try {
             Connection connection = DataBaseConnection.getConnection();
-            String query = "SELECT * FROM Laboratorija";
+            String query = "SELECT * FROM laboratorija";
             Statement statement = connection.createStatement();
             ResultSet resultSet = statement.executeQuery(query);
 
