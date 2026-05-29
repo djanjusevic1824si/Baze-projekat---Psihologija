@@ -51,7 +51,9 @@ public class LoginFrame extends JFrame {
 
             if(success) {
                 this.dispose();
-                new LaboratorijaFrame(username, "users.txt");
+                LaboratorijaFrame laboratorijaFrame = new LaboratorijaFrame(username, "users.txt");
+                laboratorijaFrame.setLocationRelativeTo(null);
+                laboratorijaFrame.setVisible(true);
             } else {
                 JOptionPane.showMessageDialog(
                         this,
