@@ -22,6 +22,7 @@ public class LaboratorijaFrame extends JFrame {
     private final String usersFilePath;
     private JButton deleteAccountButton;
     private JButton logoutButton;
+    private JButton mongoButton;
 
     public LaboratorijaFrame(String currentUsername, String usersFilePath) {
         this.usersFilePath = usersFilePath;
@@ -45,6 +46,7 @@ public class LaboratorijaFrame extends JFrame {
         updateAccountButton = new JButton("Azuriranje korisnickog naloga");
         deleteAccountButton = new JButton("Brisanje korisnickog naloga");
         logoutButton = new JButton("Logout");
+        mongoButton = new JButton("Zavrseni eksperimenti");
 
         splitPane.setDividerLocation(350);
 
@@ -54,6 +56,7 @@ public class LaboratorijaFrame extends JFrame {
 
         bottomPanel.add(updateAccountButton);
         bottomPanel.add(deleteAccountButton);
+        bottomPanel.add(mongoButton);
         bottomPanel.add(logoutButton);
 
         this.add(bottomPanel, BorderLayout.SOUTH);
@@ -64,14 +67,12 @@ public class LaboratorijaFrame extends JFrame {
             @Override
             public void mouseClicked(MouseEvent e) {
                 int selectedRow = laboratorijaTable.getSelectedRow();
-
-                if(selectedRow != -1) {
+                if (selectedRow != -1) {
                     int labId = (int) laboratorijaTable.getValueAt(selectedRow, 0);
                     loadIstraivaciForLabId(labId);
                 }
             }
         });
-
 
         deleteAccountButton.addActionListener(e -> {
             DeleteAccountFrame frame = new DeleteAccountFrame(
@@ -82,11 +83,11 @@ public class LaboratorijaFrame extends JFrame {
             frame.setVisible(true);
         });
 
-
         logoutButton.addActionListener(e -> {
-            dispose(); // zatvara LaboratorijaFrame
-            new LoginFrame().setVisible(true); // vraća na početni login
+            dispose();
+            new LoginFrame().setVisible(true);
         });
+
         updateAccountButton.addActionListener(e -> {
             UpdateAccountFrame frame = new UpdateAccountFrame(
                     LaboratorijaFrame.this.currentUsername,
@@ -95,6 +96,8 @@ public class LaboratorijaFrame extends JFrame {
             );
             frame.setVisible(true);
         });
+
+        mongoButton.addActionListener(e -> new EksperimentiMongoFrame());
 
         this.setVisible(true);
     }
@@ -106,7 +109,7 @@ public class LaboratorijaFrame extends JFrame {
         String[] columns = {"ID", "Naziv", "Adresa", "Grad", "Tip", "Kapacitet"};
         DefaultTableModel model = new DefaultTableModel(columns, 0);
 
-        for(Laboratorija l : laboratorije) {
+        for (Laboratorija l : laboratorije) {
             Object[] row = {
                     l.getId(),
                     l.getNaziv(),
@@ -115,7 +118,6 @@ public class LaboratorijaFrame extends JFrame {
                     l.getTip(),
                     l.getKapacitet()
             };
-
             model.addRow(row);
         }
 
@@ -129,7 +131,7 @@ public class LaboratorijaFrame extends JFrame {
         String[] columns = {"ID", "Ime", "Prezime", "Email", "Zvanje", "Oblast", "Kvalifikacije", "Iskustvo"};
         DefaultTableModel model = new DefaultTableModel(columns, 0);
 
-        for(Istrazivac i : istrazivaci) {
+        for (Istrazivac i : istrazivaci) {
             Object[] row = {
                     i.getId(),
                     i.getIme(),
@@ -140,7 +142,6 @@ public class LaboratorijaFrame extends JFrame {
                     i.getKvalifikacije(),
                     i.getIskustvo()
             };
-
             model.addRow(row);
         }
 
